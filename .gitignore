@@ -2,8 +2,7 @@
 __pycache__/
 *.pyc
 output/
-data/pdfs/
-data/*.db
+data/
 *.db
 *.sqlite
 *.sqlite3
@@ -12,12 +11,15 @@ data/*.db
 logs/
 .secrets/
 
-# All student-provided data and permissions stay out of Git.
+# Keep downloaded contact data and permissions local only.
+inputs/exports/
+inputs/permissions/
 inputs/*.csv
-!inputs/authorized_contacts_template.csv
 inputs/*.xlsx
 inputs/*.xls
 inputs/*.db
-inputs/source_manifest.json
-inputs/source_permissions.json
-inputs/permissions/
+config/source_registry.json
+
+# Safe examples/templates may be committed.
+!inputs/*.example.csv
+!inputs/*_template.csv
