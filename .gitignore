@@ -3,8 +3,21 @@ __pycache__/
 *.pyc
 output/
 data/pdfs/
-inputs/authorized_contacts.csv
-.env
-*.env
 data/*.db
 *.db
+*.sqlite
+*.sqlite3
+.env
+*.env
+logs/
+.secrets/
+
+# All student-provided data and permissions stay out of Git.
+inputs/*.csv
+!inputs/authorized_contacts_template.csv
+inputs/*.xlsx
+inputs/*.xls
+inputs/*.db
+inputs/source_manifest.json
+inputs/source_permissions.json
+inputs/permissions/

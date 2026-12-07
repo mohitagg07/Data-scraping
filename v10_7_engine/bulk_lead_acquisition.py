@@ -64,6 +64,15 @@ def utc_now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def _is_granted(value: Any) -> bool:
+    """Fail closed unless the source records explicit affirmative consent."""
+    return normalize_text(value).strip().lower() in {"1", "true", "yes", "granted", "consented", "opted_in"}
+
+
+def _is_verified(value: Any, expected: str) -> bool:
+    return normalize_text(value).strip().lower() == expected
+
+
 def normalize_text(val: Any) -> str:
     if val is None or pd.isna(val):
         return ""
@@ -163,7 +172,14 @@ class MultiSourceLeadPipeline:
         "passing_year": ["passing_year", "graduation_year", "batch_year", "year_of_completion", "passing year", "year"],
         "university": ["university", "university_affiliation", "board", "institution_parent"],
         "permission_basis": ["permission_basis", "consent_basis", "permission_type", "authorization_type"],
-        "permission_reference": ["permission_reference", "mou_reference", "contract_reference", "consent_reference", "opt_in_id"]
+        "permission_reference": ["permission_reference", "mou_reference", "contract_reference", "consent_reference", "opt_in_id"],
+        "email_consent": ["email_consent", "email_marketing_consent"],
+        "phone_consent": ["phone_consent", "phone_or_messaging_consent", "mobile_consent"],
+        "email_verification_status": ["email_verification_status", "email_verified_status"],
+        "phone_verification_status": ["phone_verification_status", "mobile_verification_status"],
+        "consent_timestamp": ["consent_timestamp", "consented_at"],
+        "consent_text_version": ["consent_text_version", "consent_version"],
+        "consent_record_reference": ["consent_record_reference", "consent_evidence_id", "lead_id"]
     }
 
     def __init__(
@@ -215,66 +231,46 @@ class MultiSourceLeadPipeline:
         return {}
 
     def discover_input_sources(self) -> List[Dict[str, Any]]:
-        """Discover all available input sources across inputs/ and database."""
+        """Authorize external files only through an explicit, reviewed source manifest."""
         sources: List[Dict[str, Any]] = []
         manifest = self.load_source_manifest()
-
-        # 1. Check all files in inputs/
         if self.inputs_dir.exists():
             for fp in sorted(self.inputs_dir.iterdir()):
-                if fp.is_file():
-                    fname = fp.name
-                    suffix = fp.suffix.lower()
-                    if suffix in [".csv", ".xlsx", ".xls", ".db"] and not fname.startswith("."):
-                        meta = manifest.get(fname, {})
-                        source_type = meta.get("source_type") or self._infer_source_type(fname)
-                        perm_ref = meta.get("permission_reference") or meta.get("permission_basis") or self._infer_permission_ref(fname)
-                        sources.append({
-                            "source_name": fname,
-                            "source_type": source_type,
-                            "file_path": fp,
-                            "file_type": suffix[1:],
-                            "permission_reference": perm_ref,
-                            "is_authorized": bool(perm_ref or meta.get("is_authorized", False))
-                        })
-
-        # 2. Check voluntary registration database (data/leads.db)
+                if not fp.is_file() or fp.suffix.lower() not in {'.csv', '.xlsx', '.xls', '.db'} or fp.name.startswith('.'):
+                    continue
+                meta = manifest.get(fp.name, {})
+                if not isinstance(meta, dict):
+                    meta = {}
+                allowed_use = meta.get('allowed_use', [])
+                if isinstance(allowed_use, str):
+                    allowed_use = [allowed_use]
+                allowed_use = {str(x).strip().lower() for x in allowed_use if str(x).strip()}
+                permission_reference = str(meta.get('permission_reference') or '').strip()
+                evidence_reference = str(meta.get('evidence_reference') or '').strip()
+                manifest_valid = bool(
+                    meta.get('is_authorized') is True
+                    and permission_reference and evidence_reference
+                    and 'mba_marketing' in allowed_use
+                    and meta.get('share_with_client') is True
+                    and str(meta.get('reviewed_by') or '').strip()
+                    and str(meta.get('reviewed_at') or '').strip()
+                )
+                sources.append({
+                    'source_name': fp.name, 'source_type': str(meta.get('source_type') or 'unverified_external_import'),
+                    'file_path': fp, 'file_type': fp.suffix.lower()[1:],
+                    'permission_reference': permission_reference,
+                    'manifest_evidence_reference': evidence_reference,
+                    'is_authorized': manifest_valid
+                })
         if self.db_path.exists():
             sources.append({
-                "source_name": "data/leads.db:leads",
-                "source_type": "voluntary_student_opt_in",
-                "file_path": self.db_path,
-                "file_type": "sqlite",
-                "permission_reference": "STUDENT_VOLUNTARY_FORM_OPT_IN",
-                "is_authorized": True
+                'source_name': 'data/leads.db:leads', 'source_type': 'student_opt_in_portal',
+                'file_path': self.db_path, 'file_type': 'sqlite',
+                'permission_reference': 'STUDENT_SUBMITTED_CONSENT',
+                'manifest_evidence_reference': 'leads.consent_timestamp + consent_text_version',
+                'is_authorized': True
             })
-
         return sources
-
-    def _infer_source_type(self, filename: str) -> str:
-        fn = filename.lower()
-        if "tpo" in fn or "placement" in fn or "college_partner" in fn:
-            return "institution_tpo_partnership"
-        if "client" in fn or "authorized" in fn:
-            return "client_authorized_dataset"
-        if "licensed" in fn or "partner" in fn:
-            return "licensed_provider_api"
-        if "sample" in fn:
-            return "unverified_sample_dataset"
-        if "without_contact" in fn or "without contact" in fn:
-            return "public_academic_registry"
-        return "external_import_dataset"
-
-    def _infer_permission_ref(self, filename: str) -> str:
-        fn = filename.lower()
-        if "tpo" in fn or "placement" in fn or "college_partner" in fn:
-            return "COLLEGE_TPO_PARTNERSHIP_AGREEMENT"
-        if "authorized_contacts" in fn and "sample" not in fn and "template" not in fn:
-            return "DOCUMENTED_STUDENT_CONSENT_MOU"
-        if "licensed" in fn:
-            return "COMMERCIAL_PROVIDER_DATA_LICENSE"
-        return ""
-
     def read_records_from_source(self, source: Dict[str, Any]) -> List[Dict[str, Any]]:
         """Read and map raw records from a discovered source file."""
         fp = Path(source["file_path"])
@@ -333,6 +329,13 @@ class MultiSourceLeadPipeline:
                 "raw_college": row.get(mapping.get("college_name")),
                 "raw_passing_year": row.get(mapping.get("passing_year")),
                 "raw_university": row.get(mapping.get("university")),
+                "raw_email_consent": row.get(mapping.get("email_consent")),
+                "raw_phone_consent": row.get(mapping.get("phone_consent")),
+                "raw_email_verification_status": row.get(mapping.get("email_verification_status")),
+                "raw_phone_verification_status": row.get(mapping.get("phone_verification_status")),
+                "raw_consent_timestamp": row.get(mapping.get("consent_timestamp")),
+                "raw_consent_text_version": row.get(mapping.get("consent_text_version")),
+                "raw_consent_record_reference": row.get(mapping.get("consent_record_reference")),
                 "permission_basis": perm_val,
                 "source_row_index": idx + 1
             }
@@ -442,7 +445,23 @@ class MultiSourceLeadPipeline:
                 row_perm = str(rec.get("permission_basis") or src_perm or "").strip()
                 if row_perm.lower() in ("nan", "none", "null", ""):
                     row_perm = ""
-                is_row_authorized = bool(is_authorized or row_perm)
+                email_consent_value = rec.get("email_consent", rec.get("raw_email_consent"))
+                phone_consent_value = rec.get("phone_or_messaging_consent", rec.get("phone_consent", rec.get("raw_phone_consent")))
+                email_verification_value = rec.get("email_verification_status", rec.get("raw_email_verification_status"))
+                phone_verification_value = rec.get("phone_verification_status", rec.get("raw_phone_verification_status"))
+                consent_timestamp = rec.get("consent_timestamp", rec.get("raw_consent_timestamp"))
+                consent_text_version = rec.get("consent_text_version", rec.get("raw_consent_text_version"))
+                consent_record_reference = rec.get("consent_record_reference", rec.get("raw_consent_record_reference")) or rec.get("lead_id")
+                record_has_required_proof = bool(
+                    _is_granted(email_consent_value)
+                    and _is_granted(phone_consent_value)
+                    and _is_verified(email_verification_value, "verified_token_confirmed")
+                    and _is_verified(phone_verification_value, "verified_otp_confirmed")
+                    and normalize_text(consent_timestamp)
+                    and normalize_text(consent_text_version)
+                    and normalize_text(consent_record_reference)
+                )
+                is_row_authorized = bool(is_authorized and row_perm and record_has_required_proof)
 
                 # Build base provenance row
                 prov_entry = {
@@ -549,7 +568,7 @@ class MultiSourceLeadPipeline:
                         "mobile_number": mobile,
                         "college_name": college,
                         "passing_year": passing_year,
-                        "quarantine_reason": "NO_DOCUMENTED_PERMISSION_OR_REDISTRIBUTION_RIGHTS",
+                        "quarantine_reason": "MISSING_REVIEWED_SOURCE_MANIFEST_OR_CHANNEL_CONSENT_OR_VERIFIED_CONTACT_OWNERSHIP_OR_CONSENT_EVIDENCE",
                         "source_name": src_name,
                         "source_file": str(src.get("file_path", src_name))
                     })

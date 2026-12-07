@@ -533,57 +533,61 @@ def register_lead(req: RegistrationRequest, request: Request):
     clean_phone = phone_res["normalized_number"]
     now_iso = utc_now_iso()
 
-    # 3. Duplicate and Collision Check
+    if not (req.email_consent or req.phone_consent):
+        raise HTTPException(status_code=400, detail="Select at least one communication consent to register as an MBA prospect.")
+
+    # 3. Duplicate check. Never overwrite or reactivate an opted-out record.
     conn = get_db_connection()
     existing = conn.execute(
         "SELECT * FROM leads WHERE lower(email) = ? OR mobile_number = ?",
         (clean_email, clean_phone)
     ).fetchone()
-
     if existing:
-        existing_lead_id = existing["lead_id"]
-        # Update details without creating duplicate identity spam
-        with conn:
-            conn.execute("""
-                UPDATE leads
-                SET full_name = ?,
-                    university = COALESCE(NULLIF(?, ''), university),
-                    college_name = ?,
-                    course = COALESCE(NULLIF(?, ''), course),
-                    graduation_year = ?,
-                    consent_timestamp = ?,
-                    opt_out_status = 'active'
-                WHERE lead_id = ?
-            """, (req.full_name, (req.university or "").strip(), req.college_name, (req.course or "").strip(), req.graduation_year, now_iso, existing_lead_id))
         conn.close()
+        if str(existing["opt_out_status"]).strip().lower() != "active":
+            raise HTTPException(status_code=409, detail="This contact is opted out or erased and cannot be reactivated by duplicate registration.")
         return {
             "status": "already_registered",
-            "lead_id": existing_lead_id,
+            "lead_id": existing["lead_id"],
             "email_verification_status": existing["email_verification_status"],
             "phone_verification_status": existing["phone_verification_status"],
-            "verification_notice": "Registration record on file. Details and preferences updated.",
+            "verification_notice": "A registration already exists. Existing consent and preferences were not changed.",
         }
 
     lead_id = f"LEAD-OPT-{secrets.token_hex(4).upper()}"
-
-    # Determine public base URL for links dispatched to students
     public_base_url = (
         os.environ.get("PUBLIC_BASE_URL") or
         os.environ.get("APP_BASE_URL") or
         "https://admissions.educationinitiative.org.in"
     ).rstrip("/")
 
-    # Issue tokens
-    token = issue_email_verification_token(lead_id, req.email)
-    otp = issue_phone_otp(lead_id, phone_res["digits_10"])
+    token = None
+    otp = None
+    em_log = None
+    ph_log = None
+    em_status = "consent_not_granted"
+    ph_status = "consent_not_granted"
 
-    # Dispatch checks
-    em_log = dispatch_email_verification(lead_id, req.email, token, public_base_url=public_base_url)
-    ph_log = dispatch_phone_otp(lead_id, phone_res["digits_10"], otp)
+    # Send verification only for the channel the student explicitly selected.
+    if req.email_consent:
+        token = issue_email_verification_token(lead_id, req.email)
+        em_log = dispatch_email_verification(lead_id, req.email, token, public_base_url=public_base_url)
+        if em_log.result_status == "verification_email_dispatched":
+            em_status = "pending_verification"
+        elif em_log.execution_mode == "development_mode_unverified":
+            em_status = "pending_verification_unverified"
+        else:
+            em_status = "verification_dispatch_failed"
 
-    # Initial verification statuses (Never falsely mark verified!)
-    em_status = "pending_verification" if req.email_consent else "consent_not_granted"
-    ph_status = "pending_verification" if req.phone_consent else "consent_not_granted"
+    if req.phone_consent:
+        otp = issue_phone_otp(lead_id, phone_res["digits_10"])
+        ph_log = dispatch_phone_otp(lead_id, phone_res["digits_10"], otp)
+        if ph_log.result_status == "otp_dispatched":
+            ph_status = "pending_verification"
+        elif ph_log.execution_mode == "development_mode_unverified":
+            ph_status = "pending_verification_unverified"
+        else:
+            ph_status = "verification_dispatch_failed"
 
     with conn:
         conn.execute("""
@@ -600,36 +604,30 @@ def register_lead(req: RegistrationRequest, request: Request):
             ph_status, "granted" if req.email_consent else "not_granted",
             "granted" if req.phone_consent else "not_granted", now_iso,
             CONSENT_TEXT_VERSION, req.campaign_id or "CAMP_DIRECT",
-            "student_opt_in_web_form", f"reg_portal_token_{token[:8]}",
+            "student_opt_in_web_form", "student_registration_form",
             "student_opt_in", DEFAULT_PURPOSE, "active", now_iso
         ))
 
-        # Record verification audit logs
-        conn.execute("""
-            INSERT INTO verifications (
-                audit_id, lead_id, contact_type, contact_value_redacted,
-                verification_check, provider_used, execution_mode, result_status,
-                failure_reason, timestamp
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """, (
-            em_log.audit_id, em_log.lead_id, em_log.contact_type, em_log.contact_value_redacted,
-            em_log.verification_check, em_log.provider_used, em_log.execution_mode,
-            em_log.result_status, em_log.failure_reason, em_log.timestamp
-        ))
-        conn.execute("""
-            INSERT INTO verifications (
-                audit_id, lead_id, contact_type, contact_value_redacted,
-                verification_check, provider_used, execution_mode, result_status,
-                failure_reason, timestamp
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """, (
-            ph_log.audit_id, ph_log.lead_id, ph_log.contact_type, ph_log.contact_value_redacted,
-            ph_log.verification_check, ph_log.provider_used, ph_log.execution_mode,
-            ph_log.result_status, ph_log.failure_reason, ph_log.timestamp
-        ))
+        # Audit only the channels for which the student gave consent.
+        for verification_log in (em_log, ph_log):
+            if verification_log is None:
+                continue
+            conn.execute("""
+                INSERT INTO verifications (
+                    audit_id, lead_id, contact_type, contact_value_redacted,
+                    verification_check, provider_used, execution_mode, result_status,
+                    failure_reason, timestamp
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                verification_log.audit_id, verification_log.lead_id,
+                verification_log.contact_type, verification_log.contact_value_redacted,
+                verification_log.verification_check, verification_log.provider_used,
+                verification_log.execution_mode, verification_log.result_status,
+                verification_log.failure_reason, verification_log.timestamp
+            ))
     conn.close()
 
-    notice = "Verification tokens generated. Contacts marked pending verification."
+    notice = "Only consented channels were sent verification requests. Contacts remain unverified until the student completes confirmation."
     resp_data = {
         "status": "success",
         "lead_id": lead_id,
@@ -640,8 +638,10 @@ def register_lead(req: RegistrationRequest, request: Request):
     # Security requirement: In production, never disclose OTPs or email verification tokens in API responses.
     # Only provide them if explicitly requested in isolated test environments.
     if os.environ.get("ALLOW_DEV_TOKENS_FOR_TESTS", "").strip().lower() == "true":
-        resp_data["dev_email_token"] = token
-        resp_data["dev_phone_otp"] = otp
+        if token:
+            resp_data["dev_email_token"] = token
+        if otp:
+            resp_data["dev_phone_otp"] = otp
     return resp_data
 
 
@@ -691,15 +691,20 @@ def verify_otp(lead_id: str = Body(...), otp: str = Body(...)):
 def opt_out(identifier: str = Body(...), reason: Optional[str] = Body("User requested consent withdrawal")):
     """Self-service opt-out endpoint ensuring excluded contacts cannot re-enter outreach exports."""
     clean_id = identifier.strip().lower()
+    if "@" not in clean_id:
+        phone_result = check_phone_format(clean_id)
+        if not phone_result["is_valid_format"]:
+            raise HTTPException(status_code=400, detail="Provide the exact email address or a valid Indian mobile number.")
+        clean_id = phone_result["normalized_number"]
     now_iso = utc_now_iso()
 
     conn = get_db_connection()
     with conn:
-        # Check if identifier matches email or phone
+        # Exact matching avoids suppressing unrelated numbers by substring.
         conn.execute("""
             UPDATE leads SET opt_out_status = 'opted_out'
-            WHERE lower(email) = ? OR mobile_number LIKE ?
-        """, (clean_id, f"%{clean_id}%"))
+            WHERE lower(email) = ? OR mobile_number = ?
+        """, (clean_id, clean_id))
 
         conn.execute("""
             INSERT OR REPLACE INTO opt_outs (
@@ -722,13 +727,18 @@ def delete_lead(
 ):
     """Section 12 DPDP Act Right to Erasure: Permanently redacts/erases student PII."""
     clean_id = identifier.strip().lower()
+    if "@" not in clean_id:
+        phone_result = check_phone_format(clean_id)
+        if not phone_result["is_valid_format"]:
+            raise HTTPException(status_code=400, detail="Provide the exact email address or a valid Indian mobile number.")
+        clean_id = phone_result["normalized_number"]
     now_iso = utc_now_iso()
 
     conn = get_db_connection()
     with conn:
         matching = conn.execute(
-            "SELECT lead_id FROM leads WHERE lower(email) = ? OR mobile_number LIKE ?",
-            (clean_id, f"%{clean_id}%")
+            "SELECT lead_id FROM leads WHERE lower(email) = ? OR mobile_number = ?",
+            (clean_id, clean_id)
         ).fetchall()
 
         for row in matching:
@@ -809,7 +819,15 @@ def get_admin_leads(authorized: bool = Depends(verify_admin_key)):
 def export_leads_csv(authorized: bool = Depends(verify_admin_key)):
     """Export deduplicated active student leads to CSV (Secured via Admin API Key)."""
     conn = get_db_connection()
-    rows = conn.execute("SELECT * FROM leads WHERE opt_out_status = 'active' ORDER BY created_at DESC").fetchall()
+    rows = conn.execute("""
+        SELECT * FROM leads
+        WHERE opt_out_status = 'active'
+          AND email_consent = 'granted'
+          AND phone_or_messaging_consent = 'granted'
+          AND email_verification_status = 'verified_token_confirmed'
+          AND phone_verification_status = 'verified_otp_confirmed'
+        ORDER BY created_at DESC
+    """).fetchall()
     conn.close()
 
     output = io.StringIO()

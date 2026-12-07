@@ -1,0 +1,12 @@
+{
+  "authorized_student_export.csv": {
+    "source_type": "institutional_student_opt_in_export",
+    "is_authorized": false,
+    "permission_reference": "<signed agreement or consent programme reference>",
+    "evidence_reference": "<restricted evidence document stored outside Git>",
+    "allowed_use": ["mba_marketing"],
+    "share_with_client": false,
+    "reviewed_by": "<reviewer name or role>",
+    "reviewed_at": "<YYYY-MM-DD>"
+  }
+}

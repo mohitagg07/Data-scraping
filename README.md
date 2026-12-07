@@ -1,210 +1,107 @@
-# BCU + Bangalore University Automated Lead Acquisition & Research Pipeline
+# Student Lead Research & Opt-In Acquisition
 
-This repository automates compliant student lead acquisition, official academic research, and college outreach for:
-1. **Bengaluru City University (BCU)** (Central College campus)
-2. **Bangalore University (BU)**, Jnana Bharathi campus
+This repository contains public academic research tooling for Bengaluru City University (BCU) and Bangalore University (BU), plus a voluntary student-registration workflow for an online MBA counselling campaign.
 
-It upgrades the previous academic research scraper into an end-to-end, privacy-compliant lead acquisition, verification, and college outreach pipeline strictly respecting India's **Digital Personal Data Protection (DPDP) Act, 2023** and **TRAI Telecom Commercial Communications Customer Preference Regulations (TCCCPR), 2018**.
+## What this project does
 
----
+- Maintains university, college and official academic-source references.
+- Parses public university notices and academic PDFs for research purposes.
+- Helps institutions, student coordinators and permitted community administrators circulate campaign-specific registration links and QR codes.
+- Lets interested students submit their own details and choose email and phone/WhatsApp communications separately.
+- Records contact source, consent, verification status and campaign attribution.
+- Validates and exports only records that meet the configured source-permission, consent and verification checks.
 
-## Key System Features
+## What this project does not do
 
-1. **Official Institutional Source Discovery:**
-   - Catalogues 484 accredited affiliated colleges (294 BU colleges, 190 BCU colleges) across Bengaluru Urban, Bengaluru Rural, and Ramanagara districts.
-   - Segregates confirmed institutional attributes from unverified direct contacts in [`output/college_master_audited.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/college_master_audited.csv) and [`output/unresolved_college_contacts.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/unresolved_college_contacts.csv).
-   - Maintains a verified official source inventory across authoritative government and university portals.
-2. **Source-Backed Academic Record Discovery:**
-   - Extracts undergraduate candidate records from official university omnibus merit lists and admission records.
-   - Assigns explicit provenance statuses (`affiliation_confirmed`, `graduation_year_confirmed`, `source_extracted`, `manual_review_required`).
-   - Keeps Within Karnataka (WK) candidates segregated from target BU/BCU totals.
-3. **Student Opt-In Registration Portal (FastAPI):**
-   - Modern, responsive web portal for voluntary student registrations (`/register`).
-   - Captures required fields: full name, university, college, course, graduation year, email, mobile number, and course interest.
-   - Features autocomplete datalist for the 484 colleges.
-   - Features statutory DPDP Act 2023 notice and **separate, unchecked affirmative consent checkboxes** for Email and Phone/WhatsApp communications.
-   - Dynamic QR code generator (`/qr`) enforcing public HTTPS URLs (strictly rejecting localhost for student-facing codes).
-   - Rate limiting (10 req/min per IP) and duplicate collision protection.
-4. **Contact Verification Engine:**
-   - Single-use, cryptographically secure email verification tokens (`/verify-email?token=...`).
-   - 6-digit numeric SMS/WhatsApp OTP verification (`/api/verify-otp`).
-   - **Real Service Integrations:** Live SMTP email dispatch and live SMS HTTP gateway dispatch implemented.
-   - **Zero Contact Fabrication Guarantee:** Operates in documented development mode when production SMTP/SMS gateways are unconfigured, marking contacts as `pending_verification_unverified`. Contacts are never falsely labeled verified.
-   - **Persistent Storage:** Tokens and OTPs persisted in SQLite `verification_tokens` table.
-   - **Statutory Rights:** Self-service opt-out endpoint (`/api/opt-out`) and DPDP Section 12 Right to Erasure (`/api/delete-lead`).
-5. **College Outreach Automation:**
-   - Prepares professional, reviewable outreach email drafts addressed to College Principals and TPOs in [`output/college_outreach_queue.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/college_outreach_queue.csv).
-   - 20-column schema tracking campaign IDs, college-specific links, QR codes, `delivery_status`, `reply_status`, and registered lead counts.
-   - Default is strictly **review-before-send** (`DRAFT_REVIEWABLE_OPERATOR_APPROVAL_REQUIRED`).
-   - Preview drafts via `/admin/outreach/preview?college_code=...`.
-   - Controlled dispatch via `/admin/outreach/dispatch` (requires explicit operator approval).
+- It does not scrape LinkedIn member profiles, Naukri resumes, private groups or logged-in directories.
+- It does not infer student email addresses or mobile numbers from names, college affiliations or profile URLs.
+- It does not treat a public academic list as a permission to collect personal contact details for MBA marketing.
+- It does not treat syntax or number-format validation as proof of contact ownership.
+- It does not treat a filename or arbitrary permission string as evidence of authorization.
 
----
+LinkedIn's User Agreement prohibits crawlers, scripts, bots and other automated processes from scraping/copying profiles and other member data:
+https://www.linkedin.com/legal/user-agreement
 
-## Windows Commands Guide
+LinkedIn Lead Gen Forms are a user-submitted lead capture option. Creating, downloading and syncing forms requires the appropriate advertising-account and Page permissions. API access is separate and is not a profile-scraping API:
+- https://www.linkedin.com/help/linkedin/answer/a423447/linkedin-lead-gen-forms-overview
+- https://www.linkedin.com/help/linkedin/answer/a421620/permissions-for-lead-gen-forms
+- https://learn.microsoft.com/en-us/linkedin/marketing/lead-sync/leadsync
 
-### 1. Install Dependencies
-```cmd
-python -m pip install -r requirements.txt
+Naukri's published terms say recruiters may download resumes subject to jobseeker consent and preferences. Resdex is presented as a recruiter resume-search product; access is not blanket permission to repurpose jobseeker contact details for an unrelated MBA-marketing campaign:
+- https://my.naukri.com/StaticPages/guidelines
+- https://www.naukri.com/recruit/resume-database-access-resdex
+
+## No-paid-API acquisition channels
+
+1. Ask college placement / department offices to circulate a campaign-specific link or QR code to appropriate final-year and recent-graduate cohorts.
+2. Ask student coordinators, alumni groups and student clubs to share the link voluntarily.
+3. Publish clear course information in communities where educational announcements are allowed.
+4. Use institution-approved registration or lead exports only where the documented permission covers MBA marketing and sharing with the named client.
+5. Use source-specific campaign identifiers to measure which distribution channels generate actual registrations.
+
+Public academic notices may help identify relevant programmes and cohorts. They rarely provide a complete student contact directory, and they do not establish MBA interest or marketing consent.
+
+## Contact verification levels
+
+- `format_checked`: syntax and/or numbering-plan checks only.
+- `email_owner_verified`: student completed a single-use verification link sent to the email.
+- `phone_owner_verified`: student completed a real OTP or another explicitly documented owner-confirmation process.
+- `pending_verification_unverified`: no genuine external confirmation has occurred.
+- `consent_not_granted`: this channel must not be used for promotional communication.
+
+Without a real external delivery provider, the app must leave the channel pending/unverified. Development tokens must never be exposed in production responses.
+
+## External import requirements
+
+External files are fail-closed. A local `inputs/source_manifest.json` entry must contain:
+- `is_authorized: true`
+- a permission reference and a separate evidence reference
+- `allowed_use` containing `mba_marketing`
+- `share_with_client: true`
+- reviewer identity and review date
+
+Each imported row must also include affirmative consent for both channels, confirmed email and phone verification statuses, consent timestamp, consent-text version and a consent-record reference. A free-text permission string alone is insufficient.
+
+See:
+- [Student lead acquisition operating guide](docs/STUDENT_LEAD_ACQUISITION.md)
+- [Source manifest example](inputs/source_manifest.example.json)
+
+## Setup (Windows)
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+py -m pip install -r requirements.txt
+Copy-Item .env.example .env
 ```
 
-### 2. Run Full Regression & Integration Test Suite (99 Tests)
-Executes all 99 unit and end-to-end integration tests:
-```cmd
-run_tests.bat
-```
-*Or directly via Python:*
-```cmd
-python -m unittest discover -s tests -v
+Set a long random `ADMIN_API_KEY` and the required SMTP settings in `.env`. Never commit `.env`, API keys, student contact exports, SQLite databases, permission documents or production contact datasets.
+
+Run tests:
+
+```powershell
+py -m unittest discover -s tests -v
 ```
 
-### 3. Run Lead Acquisition & Outreach Pipeline
-Executes official college discovery, academic extraction, deduplication, and outreach generation:
-```cmd
-run_lead_acquisition.bat
-```
-*Or via Python directly:*
-```cmd
-python -m lead_acquisition.pipeline
+Run the registration app locally:
+
+```powershell
+py -m uvicorn lead_acquisition.app:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-### 4. Start the Student Opt-In Web Application
-Starts the FastAPI web server on `http://127.0.0.1:8000`:
-```cmd
-run_app.bat
-```
-*Or via Uvicorn directly:*
-```cmd
-python -m uvicorn lead_acquisition.app:app --host 127.0.0.1 --port 8000 --reload
-```
-- **Registration Web UI:** [http://127.0.0.1:8000/register](http://127.0.0.1:8000/register)
-- **Interactive API Documentation:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-- **Dynamic QR Code Generator:** [http://127.0.0.1:8000/qr?campaign=CAMP2026](http://127.0.0.1:8000/qr?campaign=CAMP2026)
+Open `http://127.0.0.1:8000/register`. Do not publish a student-facing QR code until the app has been deployed on the correct HTTPS domain and the MBA provider, awarding university, recognition, mode of delivery, fees and eligibility have been independently confirmed.
 
-### 5. Test Email & Phone Verification
-- **Email Verification:** When a student registers, open the verification link with the generated token:
-  ```
-  http://127.0.0.1:8000/verify-email?token=<TOKEN>
-  ```
-- **Phone OTP Verification:** Send a POST request to `/api/verify-otp`:
-  ```cmd
-  curl -X POST "http://127.0.0.1:8000/api/verify-otp" -H "Content-Type: application/json" -d "{\"lead_id\": \"LEAD-OPT-XXXX\", \"otp\": \"123456\"}"
-  ```
+## India communications and privacy references
 
-### 6. Export Verified Sourced Leads (Secured via Admin API Key)
-```cmd
-curl -H "X-Admin-API-Key: bcu_bu_admin_secret_2026" -o output/student_opt_in_leads.csv "http://127.0.0.1:8000/admin/export-csv"
-```
+- TRAI advice to senders: https://trai.gov.in/advice-to-senders
+- DPDP Act commencement notification, G.S.R. 843(E), 13 November 2025: https://egazette.gov.in/WriteReadData/2025/267647.pdf
 
-### 7. Preview College Outreach Email Draft
-```cmd
-curl -H "X-Admin-API-Key: bcu_bu_admin_secret_2026" "http://127.0.0.1:8000/admin/outreach/preview?college_code=A20GAV0020"
-```
+TRAI's sender guidance describes Principal Entity registration, registered headers, registered content templates and applicable consent registration/acquisition for commercial communications. Confirm the live requirements with the responsible telecom provider before running campaigns.
 
-### 8. Exercise DPDP Act Section 12 Right to Erasure
-Permanently redacts personal identifiers from the lead database and logs an opt-out tombstone:
-```cmd
-curl -X POST "http://127.0.0.1:8000/api/delete-lead" -H "Content-Type: application/json" -d "{\"identifier\": \"student@example.com\", \"reason\": \"Data Principal requested deletion under Section 12\"}"
-```
+The DPDP Act has staggered commencement. The notification schedules the main processing provisions in Sections 3–17 to commence eighteen months after 13 November 2025, i.e. 13 May 2027. The system is designed to prepare for those requirements; do not describe this repository as legally compliant solely because consent fields exist. Obtain legal review of the actual campaign and data-sharing arrangement.
 
-### 9. Audit College Master Records
-Audits all 484 college records and generates audited and unresolved contact lists:
-```cmd
-python scratch/audit_college_master.py
-```
+## Repository hygiene
 
-### 10. Run V10 Automated Student Contact Discovery & Extraction Pipeline
-Executes the comprehensive V10 upstream data acquisition and extraction pipeline across BCU and BU for all undergraduate disciplines (2025 & 2026 batches):
-```cmd
-run_v10_pipeline.bat
-```
-*Or directly via Python:*
-```cmd
-python bcu_bu_v10_pipeline.py
-```
-*Run V10 Automated Regression & Quality Test Suite:*
-```cmd
-python -m unittest tests/test_v10_pipeline.py -v
-```
-
----
-
-## Deliverables & Documentation Map
-
-### V10 Deliverables (`output/v10/`)
-
-| Deliverable | Description |
-|---|---|
-| [`output/v10/bcu_contacts_2025.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/bcu_contacts_2025.csv) | BCU undergraduate 2025 graduates with source provenance (17 columns). |
-| [`output/v10/bcu_contacts_2026.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/bcu_contacts_2026.csv) | BCU undergraduate 2026 graduates with source provenance (17 columns). |
-| [`output/v10/bu_contacts_2025.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/bu_contacts_2025.csv) | BU undergraduate 2025 graduates with source provenance (17 columns). |
-| [`output/v10/bu_contacts_2026.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/bu_contacts_2026.csv) | BU undergraduate 2026 graduates with source provenance (17 columns). |
-| [`output/v10/combined_bcu_bu_contacts.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/combined_bcu_bu_contacts.csv) | Combined master of 546 verified BCU + BU undergraduate candidates across BA, B.Sc, B.Com, BBA. |
-| [`output/v10/source_inventory.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/source_inventory.csv) | 16 verified official university portals, notification URLs, and directory sources. |
-| [`output/v10/provider_coverage_matrix.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/provider_coverage_matrix.csv) | Due diligence audit of 6 provider categories (Unstop, Superset, Internshala, Apollo, MoUs, Brokers). |
-| [`output/v10/extraction_audit.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/extraction_audit.csv) | Row-level extraction provenance for all 558 raw extracted student candidate records. |
-| [`output/v10/identity_match_audit.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/identity_match_audit.csv) | Identity matching results across candidates and authorized inputs. |
-| [`output/v10/contact_quality_report.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/contact_quality_report.csv) | Syntax, domain, numbering plan, and tier quality separation audit. |
-| [`output/v10/duplicate_contacts.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/duplicate_contacts.csv) | Cross-department duplicate application ID audit log. |
-| [`output/v10/ambiguous_records.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/ambiguous_records.csv) | Isolated potential candidate name collisions preserved without merging. |
-| [`output/v10/rejected_records.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/rejected_records.csv) | Non-target university candidates segregated from target pool. |
-| [`output/v10/V10_FINAL_REPORT.md`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/V10_FINAL_REPORT.md) | Exhaustive technical report detailing methodology, actual counts, and regulatory findings. |
-
-### System & Architecture Documentation
-
-| Document | Purpose & Content Highlights |
-|---|---|
-| [`IMPLEMENTATION_AUDIT.md`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/IMPLEMENTATION_AUDIT.md) | Exhaustive audit of all modules, college master, database status, and enhancements. |
-| [`PRODUCTION_READINESS_REPORT.md`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/PRODUCTION_READINESS_REPORT.md) | Production scorecard, deployment requirements, secrets management, and checklist. |
-| [`MISSING_FEATURES.md`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/MISSING_FEATURES.md) | Granular inventory of completed features, external credentials required, and roadmap. |
-| [`TEST_RESULTS.md`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/TEST_RESULTS.md) | Detailed report of 99 passed unit and integration tests (100% pass rate). |
-| [`output/college_master_audited.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/college_master_audited.csv) | Audited directory separating confirmed affiliations from unverified contact slugs. |
-| [`output/unresolved_college_contacts.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/unresolved_college_contacts.csv) | List of colleges where source documents do not publish direct contact landlines/emails. |
-| [`output/college_outreach_queue.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/college_outreach_queue.csv) | 20-column reviewable institutional outreach queue with public QR and tracking links. |
-| [`output/student_opt_in_leads.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/student_opt_in_leads.csv) | Clean, deduplicated 21-column student lead master with DPDP consent timestamps. |
-
----
-
-## Environment Configuration (`.env`)
-
-See `.env.example` for available configuration parameters:
-
-```bash
-# Web Application Settings
-APP_HOST=127.0.0.1
-APP_PORT=8000
-APP_BASE_URL=http://127.0.0.1:8000
-
-# Public Accessible Domain for Student-Facing QR Codes & Email Links
-# In production, replace with your verified live public domain.
-PUBLIC_BASE_URL=https://admissions.educationinitiative.org.in
-
-# Administrative Authentication Key (Required for /admin/* endpoints)
-ADMIN_API_KEY=bcu_bu_admin_secret_2026
-
-# Email Verification (SMTP)
-# Leave blank to run in development mode (tokens logged to DB, status pending_verification)
-SMTP_HOST=
-SMTP_PORT=587
-SMTP_USER=
-SMTP_PASS=
-SMTP_FROM_EMAIL=admissions@educationinitiative.org.in
-SMTP_USE_TLS=true
-
-# SMS / WhatsApp OTP Verification Gateway
-# Leave blank to run in development mode (OTPs logged to DB, status pending_verification)
-SMS_GATEWAY_URL=
-SMS_API_KEY=
-SMS_SENDER_ID=EDUINI
-```
-
-When credentials are not set, the pipeline operates safely in **development mode**, logging verification tokens and OTPs to SQLite without making false verification claims.
-
----
-
-## Data Privacy & Legal Principles
-
-- **DPDP Act 2023 Compliance:** Personal contacts are collected only through explicit, voluntary affirmative opt-in with full statutory notice.
-- **No Scraping of Personal Contacts:** Universities do not publish unmasked student contact details; the pipeline never scrapes personal numbers or emails from arbitrary websites.
-- **Strict Disqualification of Grey-Market Datasets:** Bulk lists from commercial telemarketing brokers are disqualified due to statutory penalties up to INR 250 Crores under Section 6 of the DPDP Act.
-- **Suppression & Erasure Assurance:** Students can revoke consent via `/api/opt-out` or request complete erasure via `/api/delete-lead`.
+- Generated research outputs belong in local, ignored `output/` folders, not Git.
+- Student contact exports, databases, permission evidence and manifests belong outside Git and must be access-controlled.
+- If personal data has been committed to a public repository, deleting it from the current branch is not enough. Previous commits, forks, caches and clones may retain copies. Make the repository private and perform a coordinated history rewrite.
