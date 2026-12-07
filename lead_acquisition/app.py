@@ -40,7 +40,7 @@ app = FastAPI(
 )
 
 CONSENT_TEXT_VERSION = "DPDP_CONSENT_V2_2026_10"
-DEFAULT_PURPOSE = "Educational course counseling, skill development masterclasses, and certified career updates."
+DEFAULT_PURPOSE = "Online MBA programme enquiry, eligibility, curriculum, fee information, and admission counselling."
 
 # Rate limiting storage (client IP -> timestamps)
 IP_REGISTRATION_TIMESTAMPS: Dict[str, List[float]] = defaultdict(list)
@@ -347,8 +347,15 @@ def get_registration_form(
 
     <form id="regForm" onsubmit="handleRegistration(event)">
       <input type="hidden" id="campaign_id" name="campaign_id" value="ONLINE_MBA_ORGANIC">
-      <input type="hidden" id="university" name="university" value="Bengaluru Undergraduate">
-      <input type="hidden" id="course" name="course" value="Bachelor Graduate">
+      <div class="form-group">
+        <label for="university">University *</label>
+        <input type="text" id="university" name="university" required placeholder="Enter your actual university name">
+      </div>
+
+      <div class="form-group">
+        <label for="course">Current / completed degree *</label>
+        <input type="text" id="course" name="course" required placeholder="e.g. B.Com, BBA, BCA, B.Sc or BA">
+      </div>
       <input type="hidden" id="course_interest" name="course_interest" value="Online MBA Programme">
 
       <div class="form-group">
@@ -375,16 +382,18 @@ def get_registration_form(
       <div class="form-group">
         <label for="graduation_year">Passing Year *</label>
         <select id="graduation_year" required>
-          <option value="2026" selected>2026 (Final Year / Passing Out)</option>
-          <option value="2025">2025 (Recent Graduate)</option>
-          <option value="2027">2027 (Pre-Final Year)</option>
-          <option value="2024">2024 (Alumni)</option>
+          <option value="" selected disabled>Select your passing year</option>
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+          <option value="2026">2026</option>
+          <option value="2027">2027</option>
+          <option value="2028">2028</option>
         </select>
       </div>
 
       <div class="privacy-box">
-        <strong>Statutory Notice under the Digital Personal Data Protection (DPDP) Act, 2023:</strong><br>
-        Your personal details are collected voluntarily and solely for Online MBA curriculum inquiries, admission counseling, and fee structure details. We strictly prohibit unauthorized onward sharing or selling of your data. You may withdraw consent at any time.
+        <strong>Privacy notice:</strong><br>
+        Your details are requested to respond to your Online MBA enquiry. Before this form is published, the programme provider must identify the organisation collecting the data, any organisation receiving it, the specific purpose, retention period, and how to withdraw consent or request deletion.
       </div>
 
       <div class="consent-group">

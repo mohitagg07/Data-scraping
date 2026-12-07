@@ -185,6 +185,16 @@
         <input type="hidden" id="campaign_id" name="campaign_id" value="ONLINE_MBA_ORGANIC">
 
         <div class="form-group">
+          <label for="university">University *</label>
+          <input type="text" id="university" required placeholder="Enter your actual university name">
+        </div>
+
+        <div class="form-group">
+          <label for="course">Current / completed degree *</label>
+          <input type="text" id="course" required placeholder="e.g. B.Com, BBA, BCA, B.Sc or BA">
+        </div>
+
+        <div class="form-group">
           <label for="full_name">Student Full Name *</label>
           <input type="text" id="full_name" required placeholder="As per academic records (e.g. Ramesh Kumar)">
         </div>
@@ -459,16 +469,18 @@
         <div class="form-group">
           <label for="graduation_year">Passing Year *</label>
           <select id="graduation_year" required>
-            <option value="2026" selected>2026 (Final Year / Passing Out)</option>
-            <option value="2025">2025 (Recent Graduate)</option>
-            <option value="2027">2027 (Pre-Final Year)</option>
-            <option value="2024">2024 (Alumni)</option>
+            <option value="" selected disabled>Select your passing year</option>
+            <option value="2024">2024</option>
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
           </select>
         </div>
 
         <div class="privacy-box">
-          <strong>Statutory Notice under the Digital Personal Data Protection (DPDP) Act, 2023:</strong><br>
-          Your personal contact details are collected voluntarily and solely for Online MBA curriculum inquiries, fee payment options, and admission counseling. We strictly prohibit unauthorized onward sharing or selling of your data. You may withdraw consent at any time.
+          <strong>Privacy notice:</strong><br>
+          Your details are requested to respond to your Online MBA enquiry. Before publication, the programme provider must identify the organisation collecting the data, any organisation receiving it, the specific purpose, retention period, and how to withdraw consent or request deletion.
         </div>
 
         <div class="consent-group">
@@ -503,9 +515,9 @@
 
       const payload = {
         full_name: document.getElementById('full_name').value.trim(),
-        university: 'Bengaluru Undergraduate',
+        university: document.getElementById('university').value.trim(),
         college_name: document.getElementById('college_name').value.trim(),
-        course: 'Bachelor Graduate',
+        course: document.getElementById('course').value.trim(),
         graduation_year: document.getElementById('graduation_year').value,
         email: document.getElementById('email').value.trim(),
         mobile_number: document.getElementById('mobile_number').value.trim(),
