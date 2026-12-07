@@ -1,107 +1,84 @@
-# Student Lead Research & Opt-In Acquisition
+# Prospect Data Engine
 
-This repository contains public academic research tooling for Bengaluru City University (BCU) and Bangalore University (BU), plus a voluntary student-registration workflow for an online MBA counselling campaign.
+A data-only ingestion and quality pipeline for permitted MBA-prospect datasets. The canonical entry point is `prospect_engine`; it imports authorised exports and submitted lead-form responses, normalises fields, classifies student records only where academic attributes are explicit, deduplicates repeat refreshes, and creates local audit-friendly outputs.
 
-## What this project does
+It does **not** scrape LinkedIn profiles, Naukri resumes, private groups or student portals; it does not guess email addresses or make calls/send SMS; and it does not treat vendor status labels or phone-number shape as proof of contact ownership.
 
-- Maintains university, college and official academic-source references.
-- Parses public university notices and academic PDFs for research purposes.
-- Helps institutions, student coordinators and permitted community administrators circulate campaign-specific registration links and QR codes.
-- Lets interested students submit their own details and choose email and phone/WhatsApp communications separately.
-- Records contact source, consent, verification status and campaign attribution.
-- Validates and exports only records that meet the configured source-permission, consent and verification checks.
+## Active components
 
-## What this project does not do
+- **CSV / JSONL import:** provider or institutional exports whose actual licence permits MBA-marketing use and sharing with the named client.
+- **Apify dataset import:** retrieves an already-created dataset through the Apify Dataset Items API. It does not launch an Actor. API access does not grant a downstream marketing licence.
+- **LinkedIn Lead Sync:** retrieves responses people already submitted through forms owned by the authorised client account. Separate LinkedIn Lead Sync approval, OAuth scope, account role and owner URN are required. It is not a member-profile search endpoint.
 
-- It does not scrape LinkedIn member profiles, Naukri resumes, private groups or logged-in directories.
-- It does not infer student email addresses or mobile numbers from names, college affiliations or profile URLs.
-- It does not treat a public academic list as a permission to collect personal contact details for MBA marketing.
-- It does not treat syntax or number-format validation as proof of contact ownership.
-- It does not treat a filename or arbitrary permission string as evidence of authorization.
+## Key source finding
 
-LinkedIn's User Agreement prohibits crawlers, scripts, bots and other automated processes from scraping/copying profiles and other member data:
-https://www.linkedin.com/legal/user-agreement
+The demo workbook's column patterns resemble outputs from Apify B2B contact-finder actors. This resemblance is a lead for source investigation, not proof of which actor produced the workbook. The currently inspected `code_crafter/leads-finder` actor describes itself as B2B prospecting; `pipelinelabs/lead-scraper-apollo-zoominfo-lusha` explicitly says B2B prospecting only. Do not use these outputs for consumer/student MBA marketing unless the provider gives written permission for that exact purpose and client sharing. See [Demo source review](docs/DEMO_SOURCE_REVIEW.md).
 
-LinkedIn Lead Gen Forms are a user-submitted lead capture option. Creating, downloading and syncing forms requires the appropriate advertising-account and Page permissions. API access is separate and is not a profile-scraping API:
-- https://www.linkedin.com/help/linkedin/answer/a423447/linkedin-lead-gen-forms-overview
-- https://www.linkedin.com/help/linkedin/answer/a421620/permissions-for-lead-gen-forms
-- https://learn.microsoft.com/en-us/linkedin/marketing/lead-sync/leadsync
+For a direct student-lead source, IndiaStudyChannel describes voluntarily submitted, course-specific higher-education leads, including MBA, and says it exposes APIs to approved educational agencies/institutions. Its published rules limit use to admissions for the institute represented and prohibit onward sharing. The client must qualify as the represented institute or obtain written approval for the actual data flow; this is not a generic resale feed.
 
-Naukri's published terms say recruiters may download resumes subject to jobseeker consent and preferences. Resdex is presented as a recruiter resume-search product; access is not blanket permission to repurpose jobseeker contact details for an unrelated MBA-marketing campaign:
-- https://my.naukri.com/StaticPages/guidelines
-- https://www.naukri.com/recruit/resume-database-access-resdex
-
-## No-paid-API acquisition channels
-
-1. Ask college placement / department offices to circulate a campaign-specific link or QR code to appropriate final-year and recent-graduate cohorts.
-2. Ask student coordinators, alumni groups and student clubs to share the link voluntarily.
-3. Publish clear course information in communities where educational announcements are allowed.
-4. Use institution-approved registration or lead exports only where the documented permission covers MBA marketing and sharing with the named client.
-5. Use source-specific campaign identifiers to measure which distribution channels generate actual registrations.
-
-Public academic notices may help identify relevant programmes and cohorts. They rarely provide a complete student contact directory, and they do not establish MBA interest or marketing consent.
-
-## Contact verification levels
-
-- `format_checked`: syntax and/or numbering-plan checks only.
-- `email_owner_verified`: student completed a single-use verification link sent to the email.
-- `phone_owner_verified`: student completed a real OTP or another explicitly documented owner-confirmation process.
-- `pending_verification_unverified`: no genuine external confirmation has occurred.
-- `consent_not_granted`: this channel must not be used for promotional communication.
-
-Without a real external delivery provider, the app must leave the channel pending/unverified. Development tokens must never be exposed in production responses.
-
-## External import requirements
-
-External files are fail-closed. A local `inputs/source_manifest.json` entry must contain:
-- `is_authorized: true`
-- a permission reference and a separate evidence reference
-- `allowed_use` containing `mba_marketing`
-- `share_with_client: true`
-- reviewer identity and review date
-
-Each imported row must also include affirmative consent for both channels, confirmed email and phone verification statuses, consent timestamp, consent-text version and a consent-record reference. A free-text permission string alone is insufficient.
-
-See:
-- [Student lead acquisition operating guide](docs/STUDENT_LEAD_ACQUISITION.md)
-- [Source manifest example](inputs/source_manifest.example.json)
-
-## Setup (Windows)
+## Install (Windows PowerShell)
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 py -m pip install -r requirements.txt
 Copy-Item .env.example .env
+Copy-Item config/source_registry.example.json config/source_registry.json
 ```
 
-Set a long random `ADMIN_API_KEY` and the required SMTP settings in `.env`. Never commit `.env`, API keys, student contact exports, SQLite databases, permission documents or production contact datasets.
+Edit the local `config/source_registry.json` only after checking the source contract/consent and sharing rights. Keep API tokens in `.env` or a deployment secret manager, never in Git.
 
-Run tests:
+## Configure a source
+
+Each source is disabled by default. To enable one, the local registry entry must include all of:
+
+- `enabled: true`
+- `is_authorized: true`
+- `allowed_purposes` containing `mba_marketing`
+- `share_with_client: true` only where the contract/notice permits sharing with the named client
+- a permission reference, evidence reference, reviewer and review date
+
+For LinkedIn, map exact `field_question_ids` and `consent_ids` from the client's own form. Do not assume consent. The form must tell people who collects the data, the MBA purpose and which organisation receives it.
+
+For Apify, set `dataset_id` only after the specific Actor, data provenance, downstream use and client-sharing rights have been reviewed. The two B2B actors identified during demo research are not approved student-marketing sources by default.
+
+## Run
 
 ```powershell
-py -m unittest discover -s tests -v
+$env:LINKEDIN_ACCESS_TOKEN = "<client-authorised-token>"
+$env:LINKEDIN_VERSION = "202610"
+$env:APIFY_API_TOKEN = "<apify-token>"
+py -m prospect_engine.cli --registry config/source_registry.json --base-dir . --output-dir output/prospect_engine
 ```
 
-Run the registration app locally:
+Only credentials for configured source types are required. Do not copy credentials into the JSON registry.
 
-```powershell
-py -m uvicorn lead_acquisition.app:app --host 127.0.0.1 --port 8000 --reload
-```
+## Output files
 
-Open `http://127.0.0.1:8000/register`. Do not publish a student-facing QR code until the app has been deployed on the correct HTTPS domain and the MBA provider, awarding university, recognition, mode of delivery, fees and eligibility have been independently confirmed.
+- `master_records.csv`: cumulative exact-deduplicated master.
+- `new_records.csv`: unique records added on this run.
+- `student_candidates.csv`: rows explicitly carrying degree, college, university and graduation year, and passing the MBA-purpose source and record checks.
+- `mba_marketing_candidates.csv`: rows whose source permission, client-sharing right and record-level MBA consent are present; unconsented channel values are blanked.
+- `fully_verified_candidates.csv`: subset with consent for both channels and explicit owner-verification flags for both email and mobile.
+- `duplicates.csv`: exact email/phone duplicate audit.
+- `quarantine.csv`: rows that cannot be treated as usable MBA-marketing prospects.
+- `run_report.json`: source-level counts, blocked-source reasons and data-quality totals.
 
-## India communications and privacy references
+## Quality definitions
 
-- TRAI advice to senders: https://trai.gov.in/advice-to-senders
-- DPDP Act commencement notification, G.S.R. 843(E), 13 November 2025: https://egazette.gov.in/WriteReadData/2025/267647.pdf
+- Email syntax and Indian mobile-number shape are formatting checks only.
+- Provider values such as `deliverable`, `validated` or `verified` remain in separate provider-status columns. They are never promoted to ownership verification.
+- A person is classified as a `student` only if degree, college, university and graduation year are all present explicitly. An intern/entry-level job title does not establish current student status.
+- Invalid email and Indian mobile formats are removed from client-facing contact fields and recorded in quality flags.
+- Exact email/phone matching is used for dedupe. Similar names are not merged without a reliable identifier.
 
-TRAI's sender guidance describes Principal Entity registration, registered headers, registered content templates and applicable consent registration/acquisition for commercial communications. Confirm the live requirements with the responsible telecom provider before running campaigns.
+## Legacy code
 
-The DPDP Act has staggered commencement. The notification schedules the main processing provisions in Sections 3–17 to commence eighteen months after 13 November 2025, i.e. 13 May 2027. The system is designed to prepare for those requirements; do not describe this repository as legally compliant solely because consent fields exist. Obtain legal review of the actual campaign and data-sharing arrangement.
+`lead_acquisition/` (the BCU/BU-branded registration/outreach app) and `v10_7_engine/` (the older monolithic importer) are retained temporarily for migration/reference but are **not** the canonical pipeline. New functionality belongs in `prospect_engine/`. They can be removed after any existing deployment or data dependency has been confirmed migrated.
 
-## Repository hygiene
+## Security and operations
 
-- Generated research outputs belong in local, ignored `output/` folders, not Git.
-- Student contact exports, databases, permission evidence and manifests belong outside Git and must be access-controlled.
-- If personal data has been committed to a public repository, deleting it from the current branch is not enough. Previous commits, forks, caches and clones may retain copies. Make the repository private and perform a coordinated history rewrite.
+- Never commit contact exports, raw student records, databases, `.env`, provider credentials or permission evidence.
+- Make the GitHub repository private before keeping production-derived data in its history; deleting a file from the latest tree does not remove previous commits, forks, caches or clones.
+- Rotate any credential that was ever committed to the public repository.
+- Do not describe a dataset as student leads unless the education fields support that classification.
