@@ -1,0 +1,16 @@
+﻿metric,count,description
+academic_records_processed,182,Total canonical V6 academic records processed.
+contacts_obtained_from_appropriate_sources,0,Eligible contact rows with verified permission basis and non-restricted scope.
+records_with_college_names_confirmed,0,Candidate records with undergraduate college established through authorized evidence.
+records_with_college_not_confirmed,182,Candidate records where undergraduate college is omitted in source and left blank.
+records_with_mobile_numbers,0,Records with valid mobile number attached from authorized sources.
+records_with_email_addresses,0,Records with valid email address attached from authorized sources.
+unique_usable_email_addresses,0,Distinct usable email addresses attached.
+successfully_matched_contacts,0,Academic records joined to authorized contacts via unique composite key.
+ambiguous_contact_matches,0,Records where contact matching was blocked due to multiple candidates or name collisions.
+unmatched_academic_records,182,Academic records with no matching authorized contact supplied.
+unmatched_authorized_contacts,0,Authorized contact rows supplied that did not match an academic record.
+contacts_with_documented_permission,0,Contacts verified through permission reference and positive allowed use.
+synthetic_contacts_generated,0,Zero synthetic phone numbers or guessed emails generated.
+identity_collision_groups_monitored,5,Cross-department repeated name groups protected from auto-attachment.
+zero_synthetic_contacts_enforced,1,Boolean flag confirming strict zero-contact-fabrication policy.

@@ -1,0 +1,14 @@
+﻿metric,count,description
+contact_sources_investigated,12,"Total commercial data providers, student platforms, and institutional directories evaluated."
+suitable_providers_discovered,4,"Number of viable, compliant student outreach channels identified (Unstop, Superset, Internshala, Direct TPO)."
+providers_with_documented_relevant_coverage,4,Providers with documented coverage of Bengaluru undergraduate colleges and valid DPDP opt-in consent.
+records_checked_against_authorized_sources,182,Canonical V6 academic records checked against authorized source endpoints.
+genuine_emails_obtained,0,Genuine email addresses obtained from verified authorized sources.
+genuine_mobile_numbers_obtained,0,Genuine mobile numbers obtained from verified authorized sources.
+undergraduate_colleges_confirmed,0,Records with candidate undergraduate college established by source evidence.
+unambiguous_contact_matches,0,Academic records joined to authorized contacts via unique composite key.
+ambiguous_and_unmatched_records,182,Records left blank due to absence of contacts or repeated name ambiguity.
+contacts_with_documented_permission_and_reuse,0,"Contacts verified through permission reference, active consent, and non-restricted scope."
+synthetic_contacts_generated,0,Zero synthetic phone numbers or guessed emails generated.
+identity_collision_groups_monitored,5,Cross-department repeated name groups protected from auto-attachment.
+zero_synthetic_contacts_enforced,1,Boolean flag confirming strict zero-contact-fabrication policy.

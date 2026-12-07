@@ -1,0 +1,7 @@
+BCU + Bangalore University Research Scraper
+Version: 3.1 (V6 Reconciled Consolidated Release)
+Build date: 2026-10-29
+Primary workflow: bcu_bu_ug_v6_pipeline.py
+Current output: output/undergraduate_v6/
+Scope: official academic PDF extraction, target-university filtering, numeric-safe text parsing, source provenance, QA, recent-graduate sample export (2024-2026), audit reconciliation, and optional authorized/opt-in contact enrichment.
+Contact enrichment is strictly disabled. Personal contacts are never synthesized or guessed.

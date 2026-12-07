@@ -1,0 +1,1 @@
+Contact enrichment was not run. Mobile/email fields are blank. Do not treat a missing field as a verified contact. Use authorized_contact_enrichment.py only with a source/permission-documented opt-in or authorised contact file.

@@ -1,0 +1,14 @@
+﻿metric,count,percentage,description
+total_verified_undergraduate_records,232,100.0%,Total genuine undergraduate records extracted from official BU and BCU documents
+sample_50_ug_exported_count,50,21.6%,Undergraduate sample capped at 50 unique records
+bangalore_university_ug_records,198,85.3%,Bangalore University undergraduate records
+bengaluru_city_university_ug_records,34,14.7%,Bengaluru City University undergraduate records
+b_sc_undergraduate_records,198,85.3%,Bachelor of Science (B.Sc) verified records
+b_com_undergraduate_records,33,14.2%,Bachelor of Commerce (B.Com) verified records
+bba_undergraduate_records,1,0.4%,Bachelor of Business Administration (BBA) verified records
+recent_graduates_2026_passouts,200,86.2%,Undergraduate students who passed out in 2026
+recent_graduates_2025_passouts,16,6.9%,Undergraduate students who passed out in 2025
+recent_graduates_2024_passouts,7,3.0%,Undergraduate students who passed out in 2024
+records_with_confirmed_source_evidence,232,100.0%,"Records with official PDF title, page number, and score/rank evidence"
+records_with_genuine_source_backed_contacts,0,0.0%,Personal contacts published by public state universities (0 due to UGC privacy regulations)
+total_rejected_records,258,N/A,"Total non-UG, outside affiliation, or unverified records rejected and logged in QA report"

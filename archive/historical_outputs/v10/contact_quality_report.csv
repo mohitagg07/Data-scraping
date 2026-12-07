@@ -1,0 +1,559 @@
+﻿record_id,full_name,university,graduation_year,email_found,email_format_valid,email_source_verified,email_provider_verified,email_ownership_verified,phone_found,phone_format_valid,phone_source_verified,phone_provider_verified,phone_ownership_verified,quality_tier
+AR-AAD4EDEFB937E68A,Likith R,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-FB34A0B6F6154FBF,Navya L,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-24A99F58475EFE8C,Zaiba Khanum,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-1A148BA3156D542F,Tanzima Khanum,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-9D2D6C2B94FCD461,Kavya S A,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-16EF8BDA44B2E096,Vinutha M,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-F2142A4A7244E3AC,Zuleqa Bee,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-E1F4314D8DDB4C3F,Ananya M Chandawar,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-AA51479462564448,Nayeema Shifath,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-C5C94867045CADA1,Priyanka A,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-636C34101799B0D0,Niveditha L,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-6DC0F3490445FE6C,Vanitha D,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-2C0629445CD0563A,Thrisha M,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-DF46F9DE9D93A9FF,Varshitha R,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-2389B20EDC563BC9,Harshitha Francis,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-82D24DF9FD8DC639,Sahana T,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-58AD4911FC967E48,Abhishek V,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-4F0C23577D33A8FA,Chandana B,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-061994BBB038B2BB,Gayathri D,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-0AA1C2C0D9C21458,Sushmitha G B,Bengaluru City University (BCU),2024,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-9CDA8063A6F42D19,Bhargavi M,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-857F04629170235B,Shreya S,Bengaluru City University (BCU),2021,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-300B465398580DFD,Shravana K M,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-2CD218D658ABF051,Y R Ganavi,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-DC5EEAE9B14C5AB1,Chandana C S,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-4DCA04911AD976C6,Sagar Naik B N,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-1B484E7ADD9A4285,Aishwarya,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-9A0F62620AFBEC7F,Shamvel T,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-ECF7F47B06500A47,Kavana H,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-E02418F027AB93E6,Sandhya R,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-CAF487B58551861A,Adiba Mehavish I,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-9FEB874BCD3BEDA7,Bhoomika K,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-DE2FF025648D7B0E,Pranathi R,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-21957341932DA0B1,Darshan M,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-A434B18C92C79F87,Dinesha T,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-2A468A2B96EC43F6,Rahul R,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-EC5291C5729F5C5B,Lakshmi SR,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-77598BC785039ED6,Maseera,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-6BA08CB868888780,Mahendra E,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-77E5B4005570B68B,Bhargavi Mc,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-848A44D71BBA3B9B,Sharath Kumar S,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BF7DD7DD36BD17B6,Mary Beulah N,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-4CEDE394BFEFCF04,Nithin L,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-0F9012E8CF8A615C,Thrisha K,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-5BFA653C3BFA82D0,Archana L,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-36B1EEF54633625A,Kasthuri PV,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-E8C73FADFA605D8B,Shwetha S,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-79F867797282CE56,Suresha B,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-C1292478456EC55C,L Pavithra S,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-92AD9D98E0E2D152,Fareeha Tarannum,Bengaluru City University (BCU),2025,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-693954D72710F22C,Vijeth Kumar KR,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-F04A781CE462E188,Krithika B,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-1EE2BB5EC8C9149A,Neetha,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-2741622D2C904C37,Noor Mahammed A,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-7D327D40BADC1959,Haripriya M,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-E75D43592A23657D,Indu Madhi K,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-C79E2FA95A1FB516,Ganesha S,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-6127303DCAC457B1,Muskan Begum,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-6806C5D770B8668D,Nandan Kumar S,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-42830942D07BACC2,Bhavana A,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-1C6EF43169D55083,Karthik H V,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-1B045FB6FCE41FF1,Harshitha S,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-544C43A7B1C8D7A2,Sneha R,Bengaluru City University (BCU),2024,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-0A62108A88DDA110,Rachana KR,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-97A24F811106448E,Sindhu M,Bengaluru City University (BCU),2024,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-9E0095377AFC7221,R Kaushik,Bengaluru City University (BCU),2024,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-3882014D5037E254,Harini S K,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-A442F8530203B2F7,Lekhana S,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-8A577ECDE63A82D9,Ramya S,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-3E2341077755874A,Arbaz Khan,Bengaluru City University (BCU),2025,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-3A7941C91DF5EC54,Manjunath K,Bengaluru City University (BCU),2025,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-AD0AFA44E84B1F3A,Lohith Chandan C,Bengaluru City University (BCU),2024,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-C228A4E2EFC9E2D1,Abhinava S,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-CEF0479C2726F116,Sakthivel G,Bengaluru City University (BCU),2025,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-6BFEDB396095EBC0,Madhan S,Bengaluru City University (BCU),2025,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-380009C72F52B669,Priyadarshini S,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-ACBF4055B9E3E3E5,Vinith K,Bengaluru City University (BCU),2025,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-3C1B07F436F6F8D1,Sheshadri V,Bengaluru City University (BCU),2025,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-96BE080F5405102E,Pushpalatha B,Bengaluru City University (BCU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-B34B553BB8B5E188,Gokul V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-3B9115E94FB54EF0,Kusuma C,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-3E4B29810F89277F,Kalpana,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-F0422DC2E7022D00,Srujan R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-87D6A35D704EC068,Varshitha S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-36EF7A0DD7D108F4,Pallavibai R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-B1E91348558ED14F,Chandana R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-E2E9FD3EB0CCB8EE,Sinchitha H V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-7F6D8846BB5D654A,Munesh Gowda,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-D7EDC562E49CE270,Nandisha K S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-A6A153FE7E414A29,Jeeshnav Arjun Rao D S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-195086AD2C45FBD4,Divyashree M B,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-C0E926310BB93A2B,Rakshitha N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-882E98625C1211EE,Eashaprabhu,Bangalore University (BU),2023,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-1DFF1C3D32AD12F2,Poornima R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-74CE33902409383F,Sachin S P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-E1AFD09B5223CC6F,Monalisa S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-687003359138878B,Vijay,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-34EA62A886641ECE,Umesha M S,Bangalore University (BU),2025,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BE52C77FFC12453F,Vikas Gowda P N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-A74B7D4EBB045E92,Niveditha Y B,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-8ABB0C1991B40AA8,Gowni Bindhu,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-81E06F0F2F9FB8EA,Harshitha B N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-1A1B388CB7CEAAF0,Likhitha M B,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-C7259BB87FDF9DB8,Vidya G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-CB800D0A426B01EC,Bindu C,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-370E4DF1C05E9A30,Nishchitha V R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-DBE5A45B2980802A,Ranjushree M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-F9DE0DC378EC9695,Yogeshwar R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-1B60DE516D44781B,Sandhya S,Bangalore University (BU),2025,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-94F0782D6C07B7E1,Mayur Prakash,Bangalore University (BU),2025,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-92B557A30532FF5A,Kirana V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-03C48A5BF4FFBD9A,Ravi,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-7D376197CF2A37EE,Partha Naika,Bangalore University (BU),2025,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BCF4A6785BC41E4D,Nagendrarao Y K,Bangalore University (BU),2017,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-D8A5A2984FFBF62B,Vikas V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-86E9DAB5581C1631,Lakshmi M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-CDFEA8ACE74C7344,Harshitha V,Bangalore University (BU),2020,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-CC258F6D6FF4FC67,Sudha D,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-7BB47806AFBAB148,Likhitha G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-2E22478CD8074ED6,Amrutha V S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-06C2BBE12A0068AB,Pallavi S M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-6F1A9B2273CA62E6,Bindu C,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-465B4DAE9D28AF30,Aliya Naaz,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-86078C1C2AF650A4,Bhavya S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-C5D92437B7418FC3,Supreeth K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-4C49BAA6E57735CC,Roushni Suman,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-8E9560C776D55541,Nandita,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-4711B6F2DF4F6ED0,Kavya K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-270BC87FAC86FCDE,Usha K,Bangalore University (BU),2024,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-0374F9BE3EE53144,A Vaishnavi,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BF038B5DF195FF51,Priyanka G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-FC25ACFE121DF7C5,Venna V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-4D7FC535B69846BC,Bhoomika L S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-DA1F0652C7697B4B,Thanuja Shree C M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-1A4AEE753BEA1D83,Akarsh Sanjay Kumar K A,Bangalore University (BU),2025,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-B6055F2682CD505A,Yashu B,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-5BB8F108E39DF57A,Deekshitha R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-60608C09C98973B8,Akash V Gowda,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-0FEB94D9C9F3BDA7,Aravinda M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-47FF25620F65161C,Keerthana D,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-0299FEFAD3B5A32E,Dhanush P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-85ACA91BB8285F0A,Babu C B,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-CE1B86E1297B5D6F,Nisarga V,Bangalore University (BU),2025,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-616D6D6DC536286E,Rakshitha H,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-B1CD3E3B0281975E,Rakshitha R K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-838292335DD07827,Anjan H V,Bangalore University (BU),2024,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-5F68CEFC4B851EA5,Shivamadu B S,Bangalore University (BU),2023,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BA90096D77AD1CE2,Shwetha J N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-7CD89BD308A99DFE,Jayashree S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-A76D2DA539801897,Varsha D L,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-F86FCA230948944A,Gagana H S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-CCEFA77676564CF8,Anushree B,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-E657FC09197CE754,Gayithri,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-ACDC33B4271044A6,Bharath Prahlad Karegar,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-1707390A8EF162EE,Mahammad Yunus Rajesab Nadaf,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-DF6EEA120E3C7120,Aishwarya A,Bangalore University (BU),2025,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-EC0581E02C984AA8,Lakshmi A,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-D54200A69DC89A24,Chaithanya G K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-A7A49701B0E9F8AF,Jagruthi G K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-081C2C5E0B52D9BF,Mourya R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-C92BB3A130A09663,Mahalakshmi S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-36DBCC4B9CC15534,Asha S M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-0FF86E19BE29CD42,Pavithra,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-8DA63E5A07E51C92,Harshitha M S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-9EE4026F83609AC2,Ashwini Bai B D,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-6709990E6726402C,Abhinaya M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-A19CEC13F3961CD8,Uma Urs H M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-170C030605E94231,Srinidhi H R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-B474E48234673A54,Dhanush P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-70EAFA952A0026D5,Prakruthi H P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-0E2259D4255B26E9,Chandana C R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-C79B9315EBE7B83E,Jagruthi G K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-15A9F8FB667E38B2,Thimmegowda A L,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-15B0309792E3A6B0,Keerthana T S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-240C54565FEF8960,Arpitha Shekhappa M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-7463ECCC35B3B068,Meena B N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-5D7107DC54B41296,Akarsh Sanjay Kumar K A,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-754F223BD05A4691,Manjula B C,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-901F023FD2547015,Navyashree N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-C03DD71F05FB4763,Manoj Kumar C,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-C5EB053F644A2605,Sandhya S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-85721E29B6604D20,Deepika J M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-340EFBF57313,Sathisha L,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-8F29AFAF40AD,Navya R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-12880F87E6E0,Megha,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-BC4E0FB3363D,Megha,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-4C6ACE4E51DF,Praveen R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-87EB198BF5A1,Bhavya R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-C61B268272A8,Lakshmi P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-1B30D27B43A1,Vinod Kumar A,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-029FA704E01B,Mouna N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-D4FA9CA27C40,Varsha G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-6EDFA66EAEA2,Kavyashree H R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-36637C66B0DD,Vishwaraj,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-60E95F5F067D,Kiran Kumar,Bangalore University (BU),2026,True,True,True,False,False,True,True,True,False,False,SOURCE_ENRICHED_CONTACT
+AR-BU-ECON-736C3821788D,Monika B M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-63414ECCBCCD,Poojashree C D,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-E1969E80C853,Anushree M N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-D34310704FE6,Ranjitha H S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-0C74AF82EF78,Sahana,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-9C89B4D7BD6A,Chandu V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-BCE7B69516DE,Sandeepa M R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-2E96762AEED4,Divya V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-6F782C362BD4,Aliya H,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-99CF9FC78B97,Varalakshmi N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-E0FE68C69D98,Tazeen Taj,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-0D73748F368E,Uzma Naheeda,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-079D0B2E09E8,Vidya V K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-1745F9D4EBA6,Chandana CS,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-063E75D0FFF5,Ravindra Y,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-DBBFA52FA8A5,Sindhu M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-612B9BC1E8F3,Kusuma Bai,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-A50DC01F8392,Meghana K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-92B9CC67DB4C,Punya B K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-CB71DB586A82,Sumiya Banu,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-C79AB40D8C9A,Mamatha G S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-53D97DDE5CC9,Bharathi H N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-E9371E2913D3,Venu R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-54E5EC46A3AF,Spoorthi S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-DAF5E3AE2D5C,Varshini R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-615D106A4A8A,Bindu M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-854A68228AFB,Vijay G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-0E16C2E47A30,Harisha E,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-4E9E55DDC8B0,Anushree P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-1D88EBB81958,Nandini M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-3B2E5B3C4728,Maruthi K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-5FD411294C57,Impana M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-03BFEE559BDE,Likitha D V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-E1D092DCEB19,Lavanya N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-1FDEAF2416E3,Santhosh M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-4A7E9C51F704,Kuruba Sathish,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-1E81677A6B2B,Manasa D,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-B3D17C4D88EC,Ramya Ramesh Puttannarvar,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-36E69B7F3425,Spandana B,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-694C1790D36D,Devagiri M T,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-E404D7D9C339,Ramanjaneya B K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-3C5EFD6C731A,Shivakumar L,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-F530E8D88FAE,Srinivasa V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-0340E4D16FA1,Kashinath,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-4EE873ECD2A9,Kashinath,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-F389F2237190,Tejas R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-3963F3A42230,Vineeth,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-12CE7108532F,Mahendra K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-ECFCAE250104,Syeeda Farhat Ambar,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-579AAB3737FC,Roopa N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-AA12621F114B,N Ashoka,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-CDA663177BBB,Savitha R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-D4A2C02E2C3A,Chaithra D N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-EE6DE9FC6E43,Niranjan N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-502EFBE0D813,Nayana S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-7AF54E917B57,Thejaswini S G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-1EC28DBD6FB0,Divya,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-17526695E972,Kavya D S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-5C7EA35457CB,Manasa S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-5D8436E9F224,Madhu H N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-E10C75B19E3C,Chandu M C,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-029849F53972,R Paramesha,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-FC90516C6F2E,Nithya C,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-659374CF806F,Abhinand Chandrashekar Awati,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-962132EFC482,Anitha K G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-99CFAEAE1A2C,Sagara,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-039F16FAE74F,Saniya Banu,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-875D6E65D898,Chandana O,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-B7763263CEAA,Manoj,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-A7A0341B8871,Hemanth Naik D,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-74F35872593B,Lakshmammanni,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-F7B891818507,Madiha Taskeen,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-B7F532997C3E,Monika S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-6DA531E98772,Anju R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-ECON-9A7ACD8A0526,Rohit,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-CB046A7E71D9,Navya R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-15E2E1E1BA01,Mallamma Yankanchi,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-CA0BF467E177,Akash K R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-6CC2BBBA237F,Yashodha B,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-05B4224667CD,Sandeepa M R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-4CD43C5E37D1,Soujanya K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-4F9929BDE7BA,Netravathi G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-CFD2B7FBCFAF,Richa,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-4DEAB418DCB7,Mantesh P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-8B5B1B3B2633,Sneha T M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-0E7FAD75A703,Nirmitha T C,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-ADDD99E89895,Prajwal D,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-BF4CA336D1B1,Gangadhara S B,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-CF9592CA04E2,Sagar,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-6621C80D875D,Naveen H N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-4C7D2E9D0E80,Vijayakumar Goudar,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-771A28A8FE74,Summiya Banu,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-2B8E091F1943,Kusuma C,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-944AE6082813,Nandini R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-460B11F0E7EF,Yashaswini R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-F1D886E2D765,Harish T K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-086B6A669738,Vidyadhar,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-7A64B501B506,Hemanth Y,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-35616A7DC874,Suneetha R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-E2A5288577D0,Hanumantharaju N M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-CE85BB47BBB8,Gangothri R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-724BABED643F,Subramani V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-4922775A79A1,R Vivekananda,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-E12202D1CD2E,Gaganashree G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-7A98C54CBA25,Spoorthi S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-3087D801A754,Dhanush N S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-08D81C5DA58A,Sharath Kumar B S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-E911F21393CA,Darshan G K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-8DCC3B009599,Kusuma,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-5EBCFE5DB6E4,Shashikumara Somanagouda Biradara,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-C3665AF7E021,R Paramesha,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-C0B8D145A68D,Punith G S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-4D8EE7194EEE,Kushal N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-AA94F60785AC,Venu V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-5DC680C1052F,Praveen Naik,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-36FCC66254C4,Anjanamma,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-6AFF9B5A2496,Nagaraja,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-671FCB0E429D,Mallikarjun,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-76009C21BF29,Praveen K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-78E8049258CE,Sharada,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-699F11281923,Jinnu Bai D,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-2197BAE46644,Shreya B C,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-DB26CC94C7E5,Arpitha S K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-06049F5A3594,Shabbir S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-POL-2F742D9328F6,Manjunath G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-03ED2B6F4A4D,Tejaswini V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-581F3A4C371E,Kavya N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-4FDDF51CB8B1,Priyanka S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-17632783DC8D,Latha R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-1F4173BA1E4A,Gunashree G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-64F27FD3228E,Dhanalakshmi R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-71C7FF47081C,Sandhya M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-8282CF686A1A,Bhavya L,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-808DC4F3CBE4,Shashikumar H L,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-6B5B8ABAF9D5,Prajwal D,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-6B10F56C59FD,Amrutha R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-68A58CD904B2,Chandana G S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-DF02436F63FB,Mahalakshmi,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-01DE619DDA81,Monika M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-18C04EE78892,Arshin Saba,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-273C0C08E631,Vinutha TC,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-6139572D7CB2,Kavana J,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-01114B2E4C70,Lalit C Soyal,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-7B70A6F87F8C,Pavithra S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-52A86D66BF0C,Padmini R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-2208849164F5,Veena V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-F5744282F5DE,Likhitha T P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-4B4A728787B4,Deepashree N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-8C11012C2DE3,Charan S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-B9B89A1C5E55,Sneha M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-1459B544DAD7,Bhagyashree B,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-A1B4B78182B5,Shobha V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-CADB5FF1890C,Prerana M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-641EF50D962C,Sowmya M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-59BEE69B34D1,Tejashree C,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-52FC2A130B4B,Sunitha K S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-18B4EA7F58A8,Nisha P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-7575DF7D12D8,Lakshmi B V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-77DDCF2AD959,Shivakumar H,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-49817F75F5AD,Harshitha R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-32453452BAD3,Manasa YR,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-F1C25365BB41,Gagana R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-CD7F0D12CA7A,Varshitha HR Gowda,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-AEF4B831C9FA,Ramya B R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-09F0B5586997,Ramya R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-170A14AFFE07,Chethan B R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-6BD361AB97F4,Krupa Ramakanth,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-B17AD665DBCA,Gagana M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-11EE080F1F61,Nandini,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-5D42E00BC221,Vinutha V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-74D74C461E1B,Namratha C S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-FF826B935AAE,Pushpalatha KR,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-2152ADCFDCB2,M R Ashwini,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-C93E9B2972F0,Meghana L,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-766002E1FF6B,Yashawanth S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-1F1CEF86FA19,Vikas K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-3EC42E234A3B,Naveen Kumar C,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-F1A853C72071,Kavya K N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-15BBD822D00B,Bheemaraya D,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-5089FB0AD9D3,Sheethal R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-779104EA92C2,Jyothi A,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-4A362D462E9C,Pavana M D,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-A15D6D23A2B5,Kishore Rao S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-1E64FD6D67AC,Mahalakshmi R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-52DB8767AD9B,Bhoomika G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-FE542C777A6E,Divya S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-3C3B2603DCEB,Kavitha M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-5EB300DCBF17,D Tejashree,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-249301F6B3AB,S Ramya,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-78F075867FB4,Deepika A,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-FD58184CA448,Umme Shaziya,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-9A69E90CF539,Keerthana R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-DB631410FE0F,Harshitha C S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-BDBE57679F29,Monisha Shrinivas,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-F675D68E0FE6,Chaithra S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-EE745D8A3446,Navya H B,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-DE1C3B065B82,Geetha M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-04AECE0CF9E2,Namratha C L,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-05BC5817D8D3,Harshitha Bai,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-2DC88C4FC52A,Swamy BS,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-4A3D11C1F1B3,Darshan Murthy K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-C7142C7D8E9D,Varshini VC,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-5FBD980AD6AF,Devraj R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-0CC8E99BB2A2,Shirisha Y R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-E24256C9651A,Dikshitha S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-06CFEEF96E22,Harshitha H,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-19409CFC11B8,Hemalatha M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-76945A6DBA31,Mounashree P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-59E81159F755,Priyanka M H,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-F935DB291BA8,Vinutha M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-5CB4B1494566,Aishwarya V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-DC61BDC49252,Kavya HN,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-2F91F425370D,Sanjana Mary A,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-23ABB42EE444,Rakshitha K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-169F170925A0,Abhinaya P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-506F35F4F506,Renukamma V R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-08A9A8BDF249,Sanjana,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-FAE9E9426A4D,Maheshwari M M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-F1A05808BE8D,Niveditha G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-8BDC50B0DCAC,Anitha B,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-1F639FF67F1B,Sujata Mailarappa Hombaradi,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-5314A627684C,Aysha Muskan,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-E349BAF6A779,Ayesha Siddique,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-0F9136E91AFC,Shambhavi BN,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-54758F7724F7,Lakshmi Sagar M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-C2A577B95A36,Tejas Kuamr NM,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-F574B6A3581A,Shalini S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-7CA565F982E0,Bharath Kumar G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-25FCCA703999,Prem A N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-930D3D44FF57,Shashikala,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-7488A5E380C0,Sumanth Gowda N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-9B113620ABD0,Nagalakshmi B,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-B8BBC354835C,Sinchana Y,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-7491A368FAF1,Chandrashekar R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-5C63A655F610,Bhoomika J,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-D686C1E31625,Varshitha,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-0561E97AC70D,Vijayalakshmi R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-EE51E9ABF252,Nageshwari G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-E9C0EC77C798,Keerthana R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-BDD5E90F6C5D,Ramya N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-56EDD61431C7,Bhavya G S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-97293BE7B4E0,Chandrika T L,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-4C19A668F88E,Sumalatha P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-94463C892A92,Kumarswamy,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-379626D1F5BF,Gowtham L S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-457815540CE6,Sahana R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-7FCDAB88FE0F,Ambika SG,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-CD9579272F21,Surya DS,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-A1B4E8F71D7D,Rahul A,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-489133B726A5,Madhushree S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-8F22BF7BB4CA,Rakshitha K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-24619C9DF866,Varshitha S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-CBA7A453CD7E,Anjan A,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-295412D14E06,Padmabai H,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-BFBBFBAAADF2,Priya C K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-9BDA09204F36,Zareena K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-90094A109897,Kruthik Roshan,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-9F5D299F887A,Bharathi M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-404ED7A33B1A,Bhoomika CK,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-6A56D5BAB97F,Nagaveni,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-908EF2BC009C,Mithun Kumar G S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-6307360236FC,Sanjana R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-FE58B63E9EDC,Bhoomika M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-2B9649270E42,Mamatha R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-4CE4D106612A,Rakshitha P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-4F76B551CF3C,Shashank C,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-DAB27AD3860D,Rakshitha A,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-68DF4A6C0A6E,Jaibhim,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-3D4D2670FA9D,Sanjana B R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-8BA033C86A23,Poornima B A,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-0B0CF909AA60,Dhanush C L,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-E9928CC8F1E0,Spoorthi P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-3FBE84980125,Gagan S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-F0205AF4235C,Bhavya P C,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-B890E10F5FCC,Vanuja HN,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-28D7B78B5D4F,Shamitha B,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-CB6C3E382FBE,Kiran BV,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-EEDB1225FB70,Manasa M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-06553B956A22,Namratha L,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-8326D13B8DD6,Nithyashree S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-6033B5905EF4,Karthik R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-B2FCA1E2B766,Arjun R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-D0E6FBCF7319,Chandhan D S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-3E16F9D6E236,Santhosh Gowda S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-6B3B51D7FA70,Vinodha SN,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-2E5A789DEBD6,Yashodha C R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-4113BB41B43B,Gangothri H N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-7E989E70D147,Rakshitha S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-CD45F8B1C11C,Nithin Gowda PS,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-98D4AA62DFF9,Jairaj KM,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-FE5EB592739B,Gagan M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-55C50AA82207,Latha N R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-CC98C8F1437E,Sharath Gowda S P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-384EF71ABA19,Siddaraju N A,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-24C4FCFE65D8,Vedhe Gowda,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-6EF16FFF148B,Vamshi B R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-6C1DF7D1EF83,Rachana,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-44BAD8A04AFD,Santhosh R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-6B79D2CF7ACB,Chethan N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-F8954D412B5C,Manichethan M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-7BF9ED11F02B,Saraswathi R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-106B6F2E4276,Chandrashekha R H K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-C307E26AE578,Pradeepa P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-BEF9EC0503A6,Amulya L,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-2AE113631D21,Sneha HD,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-82618BF521AE,Kiran Kumar V K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-2E112F494B0F,Nikhil HK,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-95210AD96ED5,Prathibha R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-5449EF36EEC8,Triveni K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-B450CE5ADE20,Lakshmi K A,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-0CA69DD04EBD,Syeda Ambar Zuha,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-1F4FD1C477EE,Chaithra M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-F85A264E4CCA,Sanjay N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-5C8A227EDF0F,Venkatesh R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-17BEAEEB6C7B,Bibi Ameena,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-94DF61FD8E52,Lavanya N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-6E47D48BB49E,Rakshitha B C,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-A84837322AAE,Soujanya S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-00C7E0A5362F,Prema J,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-23DED1AA36A0,Lokesh K K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-EBFF5E10DF2A,Shiva Perumal S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-23D8CC87DF4A,Spoorthi M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-1FD40B058E5F,Punith P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-8BB4E52D761D,Akasha H,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-9E47433B2640,Sanjay G L,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-DDBC81DA1765,Kavya R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-DCA14E736EA7,Sahana L S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-F705D095C121,Gamya V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-D9D13F4458FC,Raju Y,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-5403B55A2C8A,Ranjitha B,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-63B6AB067DC3,Anjushree H,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-AC9B6CDF6F27,Chaithanya R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-071E256B5FF0,Ramya N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-815D8124C69B,Chandana P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-579BFFED1F9E,Geetha P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-A928CF4706FE,Shilpa N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-CC1E5451112C,Usha M N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-28DB632304A2,Shivakumara M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-244D99B750D7,Lakshmi Priya S,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-5EEDBC6AA520,Vishrutha G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-6E29BA2FE2DF,Arpitha N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-DDD4D0E38E2F,Padmapriya H,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-AB05563CE35C,Asha S N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-BBE21536FF5C,Sowjanya,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-463107390E41,Syed Ibrahim Nawaz,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-DBD492363801,Ammu V,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-00F17275DED3,Rakshitha P R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-A3580627D626,Tejashwini R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-97BE92526C1D,Rashmitha P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-C0312C9BEAD5,Jyothi Gyanappa Hulamani,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-053DA0D3D8D9,Sri Lakshmi,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-020F9E85D724,Harshitha PS,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-6171BBA7F5F4,Pooja BG,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-032BDDACD4BE,Teju P,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-120B2250705C,Tilak Kumar SV,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-983344ED2B6C,Rakshitha UK,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-5110D5AAF0FE,Shreenivasa,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-MCOM-20C26851711C,Pavan Kumar M,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-FA-47FBC16C619B,Divya K,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-FA-9215B62C8B33,Vishrutha G,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-FA-8781F100EB0F,Kavya R,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-FA-116505C8753A,Umme Hani,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED
+AR-BU-FA-85451A426892,Kavya K N,Bangalore University (BU),2026,False,False,False,False,False,False,False,False,False,False,ACADEMIC_EXTRACT_CONTACT_SUPPRESSED

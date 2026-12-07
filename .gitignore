@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+output/
+data/pdfs/
+inputs/authorized_contacts.csv
+.env
+*.env
+data/*.db
+*.db

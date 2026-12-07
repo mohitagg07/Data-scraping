@@ -1,0 +1,541 @@
+﻿canonical_candidate_id,full_name,university,course_primary,courses_applied,graduation_year,graduation_year_status,source_record_ids,application_ids,multi_program_applicant,total_source_entries,has_authorized_contact
+CAND-BU-0001,Dhanush P,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0058; STU-BU-0084,[Blank],True,2,False
+CAND-BU-0002,Jagruthi G K,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0074; STU-BU-0087,[Blank],True,2,False
+CAND-BU-0003,Megha,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0100; STU-BU-0101,[Blank],True,2,False
+CAND-BU-0004,Kashinath,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0154; STU-BU-0155,[Blank],True,2,False
+CAND-BU-0005,Kavya K N,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com); Bachelor of Commerce (B.Com Financial Analysis),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0288; STU-BU-0473,[Blank],True,2,False
+CAND-BU-0006,Vishrutha G,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com); Bachelor of Commerce (B.Com Financial Analysis),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0450; STU-BU-0470,[Blank],True,2,False
+CAND-BCU-0007,Likith R,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0001,[Blank],False,1,False
+CAND-BCU-0008,Navya L,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0002,[Blank],False,1,False
+CAND-BCU-0009,Zaiba Khanum,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0003,[Blank],False,1,False
+CAND-BCU-0010,Tanzima Khanum,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0004,[Blank],False,1,False
+CAND-BCU-0011,Kavya S A,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0005,[Blank],False,1,False
+CAND-BCU-0012,Vinutha M,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0006,[Blank],False,1,False
+CAND-BCU-0013,Zuleqa Bee,Bengaluru City University (BCU),Bachelor of Business Administration (BBA),Bachelor of Business Administration (BBA),2026,CONFIRMED_2026,STU-BCU-0007,[Blank],False,1,False
+CAND-BCU-0014,Ananya M Chandawar,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0008,[Blank],False,1,False
+CAND-BCU-0015,Nayeema Shifath,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0009,[Blank],False,1,False
+CAND-BCU-0016,Priyanka A,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0010,[Blank],False,1,False
+CAND-BCU-0017,Niveditha L,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0011,[Blank],False,1,False
+CAND-BCU-0018,Vanitha D,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0012,[Blank],False,1,False
+CAND-BCU-0019,Thrisha M,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0013,[Blank],False,1,False
+CAND-BCU-0020,Varshitha R,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0014,[Blank],False,1,False
+CAND-BCU-0021,Harshitha Francis,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0015,[Blank],False,1,False
+CAND-BCU-0022,Sahana T,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0016,[Blank],False,1,False
+CAND-BCU-0023,Abhishek V,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0017,[Blank],False,1,False
+CAND-BCU-0024,Chandana B,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0018,[Blank],False,1,False
+CAND-BCU-0025,Gayathri D,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0019,[Blank],False,1,False
+CAND-BCU-0026,Bhargavi M,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0020,[Blank],False,1,False
+CAND-BCU-0027,Shravana K M,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0021,[Blank],False,1,False
+CAND-BCU-0028,Y R Ganavi,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0022,[Blank],False,1,False
+CAND-BCU-0029,Chandana C S,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0023,[Blank],False,1,False
+CAND-BCU-0030,Sagar Naik B N,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0024,[Blank],False,1,False
+CAND-BCU-0031,Aishwarya,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0025,[Blank],False,1,False
+CAND-BCU-0032,Shamvel T,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0026,[Blank],False,1,False
+CAND-BCU-0033,Kavana H,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0027,[Blank],False,1,False
+CAND-BCU-0034,Sandhya R,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0028,[Blank],False,1,False
+CAND-BCU-0035,Adiba Mehavish I,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0029,[Blank],False,1,False
+CAND-BCU-0036,Bhoomika K,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0030,[Blank],False,1,False
+CAND-BCU-0037,Pranathi R,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0031,[Blank],False,1,False
+CAND-BCU-0038,Darshan M,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0032,[Blank],False,1,False
+CAND-BCU-0039,Dinesha T,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0033,[Blank],False,1,False
+CAND-BCU-0040,Rahul R,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0034,[Blank],False,1,False
+CAND-BCU-0041,Lakshmi SR,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0035,[Blank],False,1,False
+CAND-BCU-0042,Maseera,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0036,[Blank],False,1,False
+CAND-BCU-0043,Mahendra E,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0037,[Blank],False,1,False
+CAND-BCU-0044,Bhargavi Mc,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0038,[Blank],False,1,False
+CAND-BCU-0045,Sharath Kumar S,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0039,[Blank],False,1,False
+CAND-BCU-0046,Mary Beulah N,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0040,[Blank],False,1,False
+CAND-BCU-0047,Nithin L,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0041,[Blank],False,1,False
+CAND-BCU-0048,Thrisha K,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0042,[Blank],False,1,False
+CAND-BCU-0049,Archana L,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0043,[Blank],False,1,False
+CAND-BCU-0050,Kasthuri PV,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0044,[Blank],False,1,False
+CAND-BCU-0051,Shwetha S,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0045,[Blank],False,1,False
+CAND-BCU-0052,Suresha B,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0046,[Blank],False,1,False
+CAND-BCU-0053,L Pavithra S,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0047,[Blank],False,1,False
+CAND-BCU-0054,Fareeha Tarannum,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2025,CONFIRMED_2025,STU-BCU-0048,[Blank],False,1,False
+CAND-BCU-0055,Vijeth Kumar KR,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0049,[Blank],False,1,False
+CAND-BCU-0056,Krithika B,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0050,[Blank],False,1,False
+CAND-BCU-0057,Neetha,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0051,[Blank],False,1,False
+CAND-BCU-0058,Noor Mahammed A,Bengaluru City University (BCU),Bachelor of Business Administration (BBA),Bachelor of Business Administration (BBA),2026,CONFIRMED_2026,STU-BCU-0052,[Blank],False,1,False
+CAND-BCU-0059,Haripriya M,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0053,[Blank],False,1,False
+CAND-BCU-0060,Indu Madhi K,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0054,[Blank],False,1,False
+CAND-BCU-0061,Ganesha S,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0055,[Blank],False,1,False
+CAND-BCU-0062,Muskan Begum,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0056,[Blank],False,1,False
+CAND-BCU-0063,Nandan Kumar S,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0057,[Blank],False,1,False
+CAND-BCU-0064,Bhavana A,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0058,[Blank],False,1,False
+CAND-BCU-0065,Karthik H V,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0059,[Blank],False,1,False
+CAND-BCU-0066,Harshitha S,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0060,[Blank],False,1,False
+CAND-BCU-0067,Rachana KR,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0061,[Blank],False,1,False
+CAND-BCU-0068,Harini S K,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0062,[Blank],False,1,False
+CAND-BCU-0069,Lekhana S,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0063,[Blank],False,1,False
+CAND-BCU-0070,Ramya S,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0064,[Blank],False,1,False
+CAND-BCU-0071,Arbaz Khan,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2025,CONFIRMED_2025,STU-BCU-0065,[Blank],False,1,False
+CAND-BCU-0072,Manjunath K,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2025,CONFIRMED_2025,STU-BCU-0066,[Blank],False,1,False
+CAND-BCU-0073,Abhinava S,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0067,[Blank],False,1,False
+CAND-BCU-0074,Sakthivel G,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2025,CONFIRMED_2025,STU-BCU-0068,[Blank],False,1,False
+CAND-BCU-0075,Madhan S,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2025,CONFIRMED_2025,STU-BCU-0069,[Blank],False,1,False
+CAND-BCU-0076,Priyadarshini S,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0070,[Blank],False,1,False
+CAND-BCU-0077,Vinith K,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2025,CONFIRMED_2025,STU-BCU-0071,[Blank],False,1,False
+CAND-BCU-0078,Sheshadri V,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2025,CONFIRMED_2025,STU-BCU-0072,[Blank],False,1,False
+CAND-BCU-0079,Pushpalatha B,Bengaluru City University (BCU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),2026,CONFIRMED_2026,STU-BCU-0073,[Blank],False,1,False
+CAND-BU-0080,Gokul V,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0001,[Blank],False,1,False
+CAND-BU-0081,Kusuma C,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0002,[Blank],False,1,False
+CAND-BU-0082,Kalpana,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0003,[Blank],False,1,False
+CAND-BU-0083,Srujan R,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0004,[Blank],False,1,False
+CAND-BU-0084,Varshitha S,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0005,[Blank],False,1,False
+CAND-BU-0085,Pallavibai R,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0006,[Blank],False,1,False
+CAND-BU-0086,Chandana R,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0007,[Blank],False,1,False
+CAND-BU-0087,Sinchitha H V,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0008,[Blank],False,1,False
+CAND-BU-0088,Munesh Gowda,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0009,[Blank],False,1,False
+CAND-BU-0089,Nandisha K S,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0010,[Blank],False,1,False
+CAND-BU-0090,Jeeshnav Arjun Rao D S,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0011,[Blank],False,1,False
+CAND-BU-0091,Divyashree M B,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0012,[Blank],False,1,False
+CAND-BU-0092,Rakshitha N,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0013,[Blank],False,1,False
+CAND-BU-0093,Poornima R,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0014,[Blank],False,1,False
+CAND-BU-0094,Sachin S P,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0015,[Blank],False,1,False
+CAND-BU-0095,Monalisa S,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0016,[Blank],False,1,False
+CAND-BU-0096,Vijay,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0017,[Blank],False,1,False
+CAND-BU-0097,Umesha M S,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2025,CONFIRMED_2025,STU-BU-0018,[Blank],False,1,False
+CAND-BU-0098,Vikas Gowda P N,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0019,[Blank],False,1,False
+CAND-BU-0099,Niveditha Y B,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0020,[Blank],False,1,False
+CAND-BU-0100,Gowni Bindhu,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0021,[Blank],False,1,False
+CAND-BU-0101,Harshitha B N,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0022,[Blank],False,1,False
+CAND-BU-0102,Likhitha M B,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0023,[Blank],False,1,False
+CAND-BU-0103,Vidya G,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0024,[Blank],False,1,False
+CAND-BU-0104,Bindu C,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0025,[Blank],False,1,False
+CAND-BU-0105,Nishchitha V R,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0026,[Blank],False,1,False
+CAND-BU-0106,Ranjushree M,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0027,[Blank],False,1,False
+CAND-BU-0107,Yogeshwar R,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0028,[Blank],False,1,False
+CAND-BU-0108,Sandhya S,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2025,CONFIRMED_2025,STU-BU-0029,[Blank],False,1,False
+CAND-BU-0109,Mayur Prakash,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2025,CONFIRMED_2025,STU-BU-0030,[Blank],False,1,False
+CAND-BU-0110,Kirana V,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0031,[Blank],False,1,False
+CAND-BU-0111,Ravi,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0032,[Blank],False,1,False
+CAND-BU-0112,Partha Naika,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2025,CONFIRMED_2025,STU-BU-0033,[Blank],False,1,False
+CAND-BU-0113,Vikas V,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0034,[Blank],False,1,False
+CAND-BU-0114,Lakshmi M,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0035,[Blank],False,1,False
+CAND-BU-0115,Sudha D,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0036,[Blank],False,1,False
+CAND-BU-0116,Likhitha G,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0037,[Blank],False,1,False
+CAND-BU-0117,Amrutha V S,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0038,[Blank],False,1,False
+CAND-BU-0118,Pallavi S M,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0039,[Blank],False,1,False
+CAND-BU-0119,Bindu C,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0040,[Blank],False,1,False
+CAND-BU-0120,Aliya Naaz,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0041,[Blank],False,1,False
+CAND-BU-0121,Bhavya S,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0042,[Blank],False,1,False
+CAND-BU-0122,Supreeth K,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0043,[Blank],False,1,False
+CAND-BU-0123,Roushni Suman,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0044,[Blank],False,1,False
+CAND-BU-0124,Nandita,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0045,[Blank],False,1,False
+CAND-BU-0125,Kavya K,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0046,[Blank],False,1,False
+CAND-BU-0126,A Vaishnavi,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0047,[Blank],False,1,False
+CAND-BU-0127,Priyanka G,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0048,[Blank],False,1,False
+CAND-BU-0128,Venna V,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0049,[Blank],False,1,False
+CAND-BU-0129,Bhoomika L S,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0050,[Blank],False,1,False
+CAND-BU-0130,Thanuja Shree C M,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0051,[Blank],False,1,False
+CAND-BU-0131,Akarsh Sanjay Kumar K A,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2025,CONFIRMED_2025,STU-BU-0052,[Blank],False,1,False
+CAND-BU-0132,Yashu B,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0053,[Blank],False,1,False
+CAND-BU-0133,Deekshitha R,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0054,[Blank],False,1,False
+CAND-BU-0134,Akash V Gowda,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0055,[Blank],False,1,False
+CAND-BU-0135,Aravinda M,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0056,[Blank],False,1,False
+CAND-BU-0136,Keerthana D,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0057,[Blank],False,1,False
+CAND-BU-0137,Babu C B,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0059,[Blank],False,1,False
+CAND-BU-0138,Nisarga V,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2025,CONFIRMED_2025,STU-BU-0060,[Blank],False,1,False
+CAND-BU-0139,Rakshitha H,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0061,[Blank],False,1,False
+CAND-BU-0140,Rakshitha R K,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0062,[Blank],False,1,False
+CAND-BU-0141,Shwetha J N,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0063,[Blank],False,1,False
+CAND-BU-0142,Jayashree S,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0064,[Blank],False,1,False
+CAND-BU-0143,Varsha D L,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0065,[Blank],False,1,False
+CAND-BU-0144,Gagana H S,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0066,[Blank],False,1,False
+CAND-BU-0145,Anushree B,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0067,[Blank],False,1,False
+CAND-BU-0146,Gayithri,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0068,[Blank],False,1,False
+CAND-BU-0147,Bharath Prahlad Karegar,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0069,[Blank],False,1,False
+CAND-BU-0148,Mahammad Yunus Rajesab Nadaf,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0070,[Blank],False,1,False
+CAND-BU-0149,Aishwarya A,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2025,CONFIRMED_2025,STU-BU-0071,[Blank],False,1,False
+CAND-BU-0150,Lakshmi A,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0072,[Blank],False,1,False
+CAND-BU-0151,Chaithanya G K,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0073,[Blank],False,1,False
+CAND-BU-0152,Mourya R,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0075,[Blank],False,1,False
+CAND-BU-0153,Mahalakshmi S,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0076,[Blank],False,1,False
+CAND-BU-0154,Asha S M,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0077,[Blank],False,1,False
+CAND-BU-0155,Pavithra,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0078,[Blank],False,1,False
+CAND-BU-0156,Harshitha M S,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0079,[Blank],False,1,False
+CAND-BU-0157,Ashwini Bai B D,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),2026,CONFIRMED_2026,STU-BU-0080,[Blank],False,1,False
+CAND-BU-0158,Abhinaya M,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0081,[Blank],False,1,False
+CAND-BU-0159,Uma Urs H M,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0082,[Blank],False,1,False
+CAND-BU-0160,Srinidhi H R,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0083,[Blank],False,1,False
+CAND-BU-0161,Prakruthi H P,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0085,[Blank],False,1,False
+CAND-BU-0162,Chandana C R,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0086,[Blank],False,1,False
+CAND-BU-0163,Thimmegowda A L,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0088,[Blank],False,1,False
+CAND-BU-0164,Keerthana T S,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0089,[Blank],False,1,False
+CAND-BU-0165,Arpitha Shekhappa M,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0090,[Blank],False,1,False
+CAND-BU-0166,Meena B N,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0091,[Blank],False,1,False
+CAND-BU-0167,Akarsh Sanjay Kumar K A,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0092,[Blank],False,1,False
+CAND-BU-0168,Manjula B C,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0093,[Blank],False,1,False
+CAND-BU-0169,Navyashree N,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0094,[Blank],False,1,False
+CAND-BU-0170,Manoj Kumar C,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0095,[Blank],False,1,False
+CAND-BU-0171,Sandhya S,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0096,[Blank],False,1,False
+CAND-BU-0172,Deepika J M,Bangalore University (BU),Bachelor of Science (B.Sc),Bachelor of Science (B.Sc),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0097,[Blank],False,1,False
+CAND-BU-0173,Sathisha L,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0098,[Blank],False,1,False
+CAND-BU-0174,Navya R,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0099,[Blank],False,1,False
+CAND-BU-0175,Praveen R,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0102,[Blank],False,1,False
+CAND-BU-0176,Bhavya R,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0103,[Blank],False,1,False
+CAND-BU-0177,Lakshmi P,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0104,[Blank],False,1,False
+CAND-BU-0178,Vinod Kumar A,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0105,[Blank],False,1,False
+CAND-BU-0179,Mouna N,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0106,[Blank],False,1,False
+CAND-BU-0180,Varsha G,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0107,[Blank],False,1,False
+CAND-BU-0181,Kavyashree H R,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0108,[Blank],False,1,False
+CAND-BU-0182,Vishwaraj,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0109,[Blank],False,1,False
+CAND-BU-0183,Kiran Kumar,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0110,[Blank],False,1,False
+CAND-BU-0184,Monika B M,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0111,[Blank],False,1,False
+CAND-BU-0185,Poojashree C D,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0112,[Blank],False,1,False
+CAND-BU-0186,Anushree M N,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0113,[Blank],False,1,False
+CAND-BU-0187,Ranjitha H S,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0114,[Blank],False,1,False
+CAND-BU-0188,Sahana,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0115,[Blank],False,1,False
+CAND-BU-0189,Chandu V,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0116,[Blank],False,1,False
+CAND-BU-0190,Sandeepa M R,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0117,[Blank],False,1,False
+CAND-BU-0191,Divya V,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0118,[Blank],False,1,False
+CAND-BU-0192,Aliya H,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0119,[Blank],False,1,False
+CAND-BU-0193,Varalakshmi N,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0120,[Blank],False,1,False
+CAND-BU-0194,Tazeen Taj,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0121,[Blank],False,1,False
+CAND-BU-0195,Uzma Naheeda,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0122,[Blank],False,1,False
+CAND-BU-0196,Vidya V K,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0123,[Blank],False,1,False
+CAND-BU-0197,Chandana CS,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0124,[Blank],False,1,False
+CAND-BU-0198,Ravindra Y,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0125,[Blank],False,1,False
+CAND-BU-0199,Sindhu M,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0126,[Blank],False,1,False
+CAND-BU-0200,Kusuma Bai,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0127,[Blank],False,1,False
+CAND-BU-0201,Meghana K,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0128,[Blank],False,1,False
+CAND-BU-0202,Punya B K,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0129,[Blank],False,1,False
+CAND-BU-0203,Sumiya Banu,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0130,[Blank],False,1,False
+CAND-BU-0204,Mamatha G S,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0131,[Blank],False,1,False
+CAND-BU-0205,Bharathi H N,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0132,[Blank],False,1,False
+CAND-BU-0206,Venu R,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0133,[Blank],False,1,False
+CAND-BU-0207,Spoorthi S,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0134,[Blank],False,1,False
+CAND-BU-0208,Varshini R,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0135,[Blank],False,1,False
+CAND-BU-0209,Bindu M,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0136,[Blank],False,1,False
+CAND-BU-0210,Vijay G,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0137,[Blank],False,1,False
+CAND-BU-0211,Harisha E,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0138,[Blank],False,1,False
+CAND-BU-0212,Anushree P,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0139,[Blank],False,1,False
+CAND-BU-0213,Nandini M,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0140,[Blank],False,1,False
+CAND-BU-0214,Maruthi K,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0141,[Blank],False,1,False
+CAND-BU-0215,Impana M,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0142,[Blank],False,1,False
+CAND-BU-0216,Likitha D V,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0143,[Blank],False,1,False
+CAND-BU-0217,Lavanya N,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0144,[Blank],False,1,False
+CAND-BU-0218,Santhosh M,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0145,[Blank],False,1,False
+CAND-BU-0219,Kuruba Sathish,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0146,[Blank],False,1,False
+CAND-BU-0220,Manasa D,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0147,[Blank],False,1,False
+CAND-BU-0221,Ramya Ramesh Puttannarvar,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0148,[Blank],False,1,False
+CAND-BU-0222,Spandana B,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0149,[Blank],False,1,False
+CAND-BU-0223,Devagiri M T,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0150,[Blank],False,1,False
+CAND-BU-0224,Ramanjaneya B K,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0151,[Blank],False,1,False
+CAND-BU-0225,Shivakumar L,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0152,[Blank],False,1,False
+CAND-BU-0226,Srinivasa V,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0153,[Blank],False,1,False
+CAND-BU-0227,Tejas R,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0156,[Blank],False,1,False
+CAND-BU-0228,Vineeth,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0157,[Blank],False,1,False
+CAND-BU-0229,Mahendra K,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0158,[Blank],False,1,False
+CAND-BU-0230,Syeeda Farhat Ambar,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0159,[Blank],False,1,False
+CAND-BU-0231,Roopa N,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0160,[Blank],False,1,False
+CAND-BU-0232,N Ashoka,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0161,[Blank],False,1,False
+CAND-BU-0233,Savitha R,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0162,[Blank],False,1,False
+CAND-BU-0234,Chaithra D N,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0163,[Blank],False,1,False
+CAND-BU-0235,Niranjan N,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0164,[Blank],False,1,False
+CAND-BU-0236,Nayana S,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0165,[Blank],False,1,False
+CAND-BU-0237,Thejaswini S G,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0166,[Blank],False,1,False
+CAND-BU-0238,Divya,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0167,[Blank],False,1,False
+CAND-BU-0239,Kavya D S,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0168,[Blank],False,1,False
+CAND-BU-0240,Manasa S,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0169,[Blank],False,1,False
+CAND-BU-0241,Madhu H N,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0170,[Blank],False,1,False
+CAND-BU-0242,Chandu M C,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0171,[Blank],False,1,False
+CAND-BU-0243,R Paramesha,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0172,[Blank],False,1,False
+CAND-BU-0244,Nithya C,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0173,[Blank],False,1,False
+CAND-BU-0245,Abhinand Chandrashekar Awati,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0174,[Blank],False,1,False
+CAND-BU-0246,Anitha K G,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0175,[Blank],False,1,False
+CAND-BU-0247,Sagara,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0176,[Blank],False,1,False
+CAND-BU-0248,Saniya Banu,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0177,[Blank],False,1,False
+CAND-BU-0249,Chandana O,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0178,[Blank],False,1,False
+CAND-BU-0250,Manoj,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0179,[Blank],False,1,False
+CAND-BU-0251,Hemanth Naik D,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0180,[Blank],False,1,False
+CAND-BU-0252,Lakshmammanni,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0181,[Blank],False,1,False
+CAND-BU-0253,Madiha Taskeen,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0182,[Blank],False,1,False
+CAND-BU-0254,Monika S,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0183,[Blank],False,1,False
+CAND-BU-0255,Anju R,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0184,[Blank],False,1,False
+CAND-BU-0256,Rohit,Bangalore University (BU),Bachelor of Arts (B.A. Economics),Bachelor of Arts (B.A. Economics),2026,CONFIRMED_2026,STU-BU-0185,[Blank],False,1,False
+CAND-BU-0257,Navya R,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0186,[Blank],False,1,False
+CAND-BU-0258,Mallamma Yankanchi,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0187,[Blank],False,1,False
+CAND-BU-0259,Akash K R,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0188,[Blank],False,1,False
+CAND-BU-0260,Yashodha B,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0189,[Blank],False,1,False
+CAND-BU-0261,Sandeepa M R,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0190,[Blank],False,1,False
+CAND-BU-0262,Soujanya K,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0191,[Blank],False,1,False
+CAND-BU-0263,Netravathi G,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0192,[Blank],False,1,False
+CAND-BU-0264,Richa,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0193,[Blank],False,1,False
+CAND-BU-0265,Mantesh P,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0194,[Blank],False,1,False
+CAND-BU-0266,Sneha T M,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0195,[Blank],False,1,False
+CAND-BU-0267,Nirmitha T C,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0196,[Blank],False,1,False
+CAND-BU-0268,Prajwal D,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0197,[Blank],False,1,False
+CAND-BU-0269,Gangadhara S B,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0198,[Blank],False,1,False
+CAND-BU-0270,Sagar,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0199,[Blank],False,1,False
+CAND-BU-0271,Naveen H N,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0200,[Blank],False,1,False
+CAND-BU-0272,Vijayakumar Goudar,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0201,[Blank],False,1,False
+CAND-BU-0273,Summiya Banu,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0202,[Blank],False,1,False
+CAND-BU-0274,Kusuma C,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0203,[Blank],False,1,False
+CAND-BU-0275,Nandini R,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0204,[Blank],False,1,False
+CAND-BU-0276,Yashaswini R,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0205,[Blank],False,1,False
+CAND-BU-0277,Harish T K,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0206,[Blank],False,1,False
+CAND-BU-0278,Vidyadhar,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0207,[Blank],False,1,False
+CAND-BU-0279,Hemanth Y,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0208,[Blank],False,1,False
+CAND-BU-0280,Suneetha R,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0209,[Blank],False,1,False
+CAND-BU-0281,Hanumantharaju N M,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0210,[Blank],False,1,False
+CAND-BU-0282,Gangothri R,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0211,[Blank],False,1,False
+CAND-BU-0283,Subramani V,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0212,[Blank],False,1,False
+CAND-BU-0284,R Vivekananda,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0213,[Blank],False,1,False
+CAND-BU-0285,Gaganashree G,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0214,[Blank],False,1,False
+CAND-BU-0286,Spoorthi S,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0215,[Blank],False,1,False
+CAND-BU-0287,Dhanush N S,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0216,[Blank],False,1,False
+CAND-BU-0288,Sharath Kumar B S,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0217,[Blank],False,1,False
+CAND-BU-0289,Darshan G K,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0218,[Blank],False,1,False
+CAND-BU-0290,Kusuma,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0219,[Blank],False,1,False
+CAND-BU-0291,Shashikumara Somanagouda Biradara,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0220,[Blank],False,1,False
+CAND-BU-0292,R Paramesha,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0221,[Blank],False,1,False
+CAND-BU-0293,Punith G S,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0222,[Blank],False,1,False
+CAND-BU-0294,Kushal N,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0223,[Blank],False,1,False
+CAND-BU-0295,Venu V,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0224,[Blank],False,1,False
+CAND-BU-0296,Praveen Naik,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0225,[Blank],False,1,False
+CAND-BU-0297,Anjanamma,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0226,[Blank],False,1,False
+CAND-BU-0298,Nagaraja,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0227,[Blank],False,1,False
+CAND-BU-0299,Mallikarjun,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0228,[Blank],False,1,False
+CAND-BU-0300,Praveen K,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0229,[Blank],False,1,False
+CAND-BU-0301,Sharada,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0230,[Blank],False,1,False
+CAND-BU-0302,Jinnu Bai D,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0231,[Blank],False,1,False
+CAND-BU-0303,Shreya B C,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0232,[Blank],False,1,False
+CAND-BU-0304,Arpitha S K,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0233,[Blank],False,1,False
+CAND-BU-0305,Shabbir S,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0234,[Blank],False,1,False
+CAND-BU-0306,Manjunath G,Bangalore University (BU),Bachelor of Arts (B.A. Political Science),Bachelor of Arts (B.A. Political Science),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0235,[Blank],False,1,False
+CAND-BU-0307,Tejaswini V,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0236,[Blank],False,1,False
+CAND-BU-0308,Kavya N,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0237,[Blank],False,1,False
+CAND-BU-0309,Priyanka S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0238,[Blank],False,1,False
+CAND-BU-0310,Latha R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0239,[Blank],False,1,False
+CAND-BU-0311,Gunashree G,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0240,[Blank],False,1,False
+CAND-BU-0312,Dhanalakshmi R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0241,[Blank],False,1,False
+CAND-BU-0313,Sandhya M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0242,[Blank],False,1,False
+CAND-BU-0314,Bhavya L,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0243,[Blank],False,1,False
+CAND-BU-0315,Shashikumar H L,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0244,[Blank],False,1,False
+CAND-BU-0316,Prajwal D,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0245,[Blank],False,1,False
+CAND-BU-0317,Amrutha R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0246,[Blank],False,1,False
+CAND-BU-0318,Chandana G S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0247,[Blank],False,1,False
+CAND-BU-0319,Mahalakshmi,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0248,[Blank],False,1,False
+CAND-BU-0320,Monika M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0249,[Blank],False,1,False
+CAND-BU-0321,Arshin Saba,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0250,[Blank],False,1,False
+CAND-BU-0322,Vinutha TC,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0251,[Blank],False,1,False
+CAND-BU-0323,Kavana J,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0252,[Blank],False,1,False
+CAND-BU-0324,Lalit C Soyal,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0253,[Blank],False,1,False
+CAND-BU-0325,Pavithra S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0254,[Blank],False,1,False
+CAND-BU-0326,Padmini R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0255,[Blank],False,1,False
+CAND-BU-0327,Veena V,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0256,[Blank],False,1,False
+CAND-BU-0328,Likhitha T P,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0257,[Blank],False,1,False
+CAND-BU-0329,Deepashree N,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0258,[Blank],False,1,False
+CAND-BU-0330,Charan S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0259,[Blank],False,1,False
+CAND-BU-0331,Sneha M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0260,[Blank],False,1,False
+CAND-BU-0332,Bhagyashree B,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0261,[Blank],False,1,False
+CAND-BU-0333,Shobha V,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0262,[Blank],False,1,False
+CAND-BU-0334,Prerana M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0263,[Blank],False,1,False
+CAND-BU-0335,Sowmya M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0264,[Blank],False,1,False
+CAND-BU-0336,Tejashree C,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0265,[Blank],False,1,False
+CAND-BU-0337,Sunitha K S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0266,[Blank],False,1,False
+CAND-BU-0338,Nisha P,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0267,[Blank],False,1,False
+CAND-BU-0339,Lakshmi B V,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0268,[Blank],False,1,False
+CAND-BU-0340,Shivakumar H,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0269,[Blank],False,1,False
+CAND-BU-0341,Harshitha R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0270,[Blank],False,1,False
+CAND-BU-0342,Manasa YR,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0271,[Blank],False,1,False
+CAND-BU-0343,Gagana R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0272,[Blank],False,1,False
+CAND-BU-0344,Varshitha HR Gowda,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0273,[Blank],False,1,False
+CAND-BU-0345,Ramya B R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0274,[Blank],False,1,False
+CAND-BU-0346,Ramya R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0275,[Blank],False,1,False
+CAND-BU-0347,Chethan B R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0276,[Blank],False,1,False
+CAND-BU-0348,Krupa Ramakanth,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0277,[Blank],False,1,False
+CAND-BU-0349,Gagana M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0278,[Blank],False,1,False
+CAND-BU-0350,Nandini,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0279,[Blank],False,1,False
+CAND-BU-0351,Vinutha V,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0280,[Blank],False,1,False
+CAND-BU-0352,Namratha C S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0281,[Blank],False,1,False
+CAND-BU-0353,Pushpalatha KR,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0282,[Blank],False,1,False
+CAND-BU-0354,M R Ashwini,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0283,[Blank],False,1,False
+CAND-BU-0355,Meghana L,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0284,[Blank],False,1,False
+CAND-BU-0356,Yashawanth S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0285,[Blank],False,1,False
+CAND-BU-0357,Vikas K,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0286,[Blank],False,1,False
+CAND-BU-0358,Naveen Kumar C,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0287,[Blank],False,1,False
+CAND-BU-0359,Bheemaraya D,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0289,[Blank],False,1,False
+CAND-BU-0360,Sheethal R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0290,[Blank],False,1,False
+CAND-BU-0361,Jyothi A,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0291,[Blank],False,1,False
+CAND-BU-0362,Pavana M D,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0292,[Blank],False,1,False
+CAND-BU-0363,Kishore Rao S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0293,[Blank],False,1,False
+CAND-BU-0364,Mahalakshmi R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0294,[Blank],False,1,False
+CAND-BU-0365,Bhoomika G,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0295,[Blank],False,1,False
+CAND-BU-0366,Divya S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0296,[Blank],False,1,False
+CAND-BU-0367,Kavitha M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0297,[Blank],False,1,False
+CAND-BU-0368,D Tejashree,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0298,[Blank],False,1,False
+CAND-BU-0369,S Ramya,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0299,[Blank],False,1,False
+CAND-BU-0370,Deepika A,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0300,[Blank],False,1,False
+CAND-BU-0371,Umme Shaziya,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0301,[Blank],False,1,False
+CAND-BU-0372,Keerthana R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0302,[Blank],False,1,False
+CAND-BU-0373,Harshitha C S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0303,[Blank],False,1,False
+CAND-BU-0374,Monisha Shrinivas,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0304,[Blank],False,1,False
+CAND-BU-0375,Chaithra S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0305,[Blank],False,1,False
+CAND-BU-0376,Navya H B,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0306,[Blank],False,1,False
+CAND-BU-0377,Geetha M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0307,[Blank],False,1,False
+CAND-BU-0378,Namratha C L,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0308,[Blank],False,1,False
+CAND-BU-0379,Harshitha Bai,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0309,[Blank],False,1,False
+CAND-BU-0380,Swamy BS,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0310,[Blank],False,1,False
+CAND-BU-0381,Darshan Murthy K,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0311,[Blank],False,1,False
+CAND-BU-0382,Varshini VC,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0312,[Blank],False,1,False
+CAND-BU-0383,Devraj R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0313,[Blank],False,1,False
+CAND-BU-0384,Shirisha Y R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0314,[Blank],False,1,False
+CAND-BU-0385,Dikshitha S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0315,[Blank],False,1,False
+CAND-BU-0386,Harshitha H,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0316,[Blank],False,1,False
+CAND-BU-0387,Hemalatha M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0317,[Blank],False,1,False
+CAND-BU-0388,Mounashree P,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0318,[Blank],False,1,False
+CAND-BU-0389,Priyanka M H,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0319,[Blank],False,1,False
+CAND-BU-0390,Vinutha M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0320,[Blank],False,1,False
+CAND-BU-0391,Aishwarya V,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0321,[Blank],False,1,False
+CAND-BU-0392,Kavya HN,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0322,[Blank],False,1,False
+CAND-BU-0393,Sanjana Mary A,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0323,[Blank],False,1,False
+CAND-BU-0394,Rakshitha K,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0324,[Blank],False,1,False
+CAND-BU-0395,Abhinaya P,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0325,[Blank],False,1,False
+CAND-BU-0396,Renukamma V R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0326,[Blank],False,1,False
+CAND-BU-0397,Sanjana,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0327,[Blank],False,1,False
+CAND-BU-0398,Maheshwari M M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0328,[Blank],False,1,False
+CAND-BU-0399,Niveditha G,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0329,[Blank],False,1,False
+CAND-BU-0400,Anitha B,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0330,[Blank],False,1,False
+CAND-BU-0401,Sujata Mailarappa Hombaradi,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0331,[Blank],False,1,False
+CAND-BU-0402,Aysha Muskan,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0332,[Blank],False,1,False
+CAND-BU-0403,Ayesha Siddique,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0333,[Blank],False,1,False
+CAND-BU-0404,Shambhavi BN,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0334,[Blank],False,1,False
+CAND-BU-0405,Lakshmi Sagar M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0335,[Blank],False,1,False
+CAND-BU-0406,Tejas Kuamr NM,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0336,[Blank],False,1,False
+CAND-BU-0407,Shalini S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0337,[Blank],False,1,False
+CAND-BU-0408,Bharath Kumar G,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0338,[Blank],False,1,False
+CAND-BU-0409,Prem A N,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0339,[Blank],False,1,False
+CAND-BU-0410,Shashikala,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0340,[Blank],False,1,False
+CAND-BU-0411,Sumanth Gowda N,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0341,[Blank],False,1,False
+CAND-BU-0412,Nagalakshmi B,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0342,[Blank],False,1,False
+CAND-BU-0413,Sinchana Y,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0343,[Blank],False,1,False
+CAND-BU-0414,Chandrashekar R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0344,[Blank],False,1,False
+CAND-BU-0415,Bhoomika J,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0345,[Blank],False,1,False
+CAND-BU-0416,Varshitha,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0346,[Blank],False,1,False
+CAND-BU-0417,Vijayalakshmi R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0347,[Blank],False,1,False
+CAND-BU-0418,Nageshwari G,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0348,[Blank],False,1,False
+CAND-BU-0419,Keerthana R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0349,[Blank],False,1,False
+CAND-BU-0420,Ramya N,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0350,[Blank],False,1,False
+CAND-BU-0421,Bhavya G S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0351,[Blank],False,1,False
+CAND-BU-0422,Chandrika T L,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0352,[Blank],False,1,False
+CAND-BU-0423,Sumalatha P,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0353,[Blank],False,1,False
+CAND-BU-0424,Kumarswamy,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0354,[Blank],False,1,False
+CAND-BU-0425,Gowtham L S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0355,[Blank],False,1,False
+CAND-BU-0426,Sahana R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0356,[Blank],False,1,False
+CAND-BU-0427,Ambika SG,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0357,[Blank],False,1,False
+CAND-BU-0428,Surya DS,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0358,[Blank],False,1,False
+CAND-BU-0429,Rahul A,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0359,[Blank],False,1,False
+CAND-BU-0430,Madhushree S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0360,[Blank],False,1,False
+CAND-BU-0431,Rakshitha K,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0361,[Blank],False,1,False
+CAND-BU-0432,Varshitha S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0362,[Blank],False,1,False
+CAND-BU-0433,Anjan A,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0363,[Blank],False,1,False
+CAND-BU-0434,Padmabai H,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0364,[Blank],False,1,False
+CAND-BU-0435,Priya C K,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0365,[Blank],False,1,False
+CAND-BU-0436,Zareena K,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0366,[Blank],False,1,False
+CAND-BU-0437,Kruthik Roshan,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0367,[Blank],False,1,False
+CAND-BU-0438,Bharathi M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0368,[Blank],False,1,False
+CAND-BU-0439,Bhoomika CK,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0369,[Blank],False,1,False
+CAND-BU-0440,Nagaveni,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0370,[Blank],False,1,False
+CAND-BU-0441,Mithun Kumar G S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0371,[Blank],False,1,False
+CAND-BU-0442,Sanjana R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0372,[Blank],False,1,False
+CAND-BU-0443,Bhoomika M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0373,[Blank],False,1,False
+CAND-BU-0444,Mamatha R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0374,[Blank],False,1,False
+CAND-BU-0445,Rakshitha P,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0375,[Blank],False,1,False
+CAND-BU-0446,Shashank C,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0376,[Blank],False,1,False
+CAND-BU-0447,Rakshitha A,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0377,[Blank],False,1,False
+CAND-BU-0448,Jaibhim,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0378,[Blank],False,1,False
+CAND-BU-0449,Sanjana B R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0379,[Blank],False,1,False
+CAND-BU-0450,Poornima B A,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0380,[Blank],False,1,False
+CAND-BU-0451,Dhanush C L,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0381,[Blank],False,1,False
+CAND-BU-0452,Spoorthi P,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0382,[Blank],False,1,False
+CAND-BU-0453,Gagan S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0383,[Blank],False,1,False
+CAND-BU-0454,Bhavya P C,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0384,[Blank],False,1,False
+CAND-BU-0455,Vanuja HN,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0385,[Blank],False,1,False
+CAND-BU-0456,Shamitha B,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0386,[Blank],False,1,False
+CAND-BU-0457,Kiran BV,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0387,[Blank],False,1,False
+CAND-BU-0458,Manasa M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0388,[Blank],False,1,False
+CAND-BU-0459,Namratha L,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0389,[Blank],False,1,False
+CAND-BU-0460,Nithyashree S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0390,[Blank],False,1,False
+CAND-BU-0461,Karthik R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0391,[Blank],False,1,False
+CAND-BU-0462,Arjun R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0392,[Blank],False,1,False
+CAND-BU-0463,Chandhan D S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0393,[Blank],False,1,False
+CAND-BU-0464,Santhosh Gowda S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0394,[Blank],False,1,False
+CAND-BU-0465,Vinodha SN,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0395,[Blank],False,1,False
+CAND-BU-0466,Yashodha C R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0396,[Blank],False,1,False
+CAND-BU-0467,Gangothri H N,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0397,[Blank],False,1,False
+CAND-BU-0468,Rakshitha S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0398,[Blank],False,1,False
+CAND-BU-0469,Nithin Gowda PS,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0399,[Blank],False,1,False
+CAND-BU-0470,Jairaj KM,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0400,[Blank],False,1,False
+CAND-BU-0471,Gagan M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0401,[Blank],False,1,False
+CAND-BU-0472,Latha N R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0402,[Blank],False,1,False
+CAND-BU-0473,Sharath Gowda S P,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0403,[Blank],False,1,False
+CAND-BU-0474,Siddaraju N A,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0404,[Blank],False,1,False
+CAND-BU-0475,Vedhe Gowda,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0405,[Blank],False,1,False
+CAND-BU-0476,Vamshi B R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0406,[Blank],False,1,False
+CAND-BU-0477,Rachana,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0407,[Blank],False,1,False
+CAND-BU-0478,Santhosh R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0408,[Blank],False,1,False
+CAND-BU-0479,Chethan N,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0409,[Blank],False,1,False
+CAND-BU-0480,Manichethan M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0410,[Blank],False,1,False
+CAND-BU-0481,Saraswathi R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0411,[Blank],False,1,False
+CAND-BU-0482,Chandrashekha R H K,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0412,[Blank],False,1,False
+CAND-BU-0483,Pradeepa P,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0413,[Blank],False,1,False
+CAND-BU-0484,Amulya L,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0414,[Blank],False,1,False
+CAND-BU-0485,Sneha HD,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0415,[Blank],False,1,False
+CAND-BU-0486,Kiran Kumar V K,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0416,[Blank],False,1,False
+CAND-BU-0487,Nikhil HK,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0417,[Blank],False,1,False
+CAND-BU-0488,Prathibha R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0418,[Blank],False,1,False
+CAND-BU-0489,Triveni K,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0419,[Blank],False,1,False
+CAND-BU-0490,Lakshmi K A,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0420,[Blank],False,1,False
+CAND-BU-0491,Syeda Ambar Zuha,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0421,[Blank],False,1,False
+CAND-BU-0492,Chaithra M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0422,[Blank],False,1,False
+CAND-BU-0493,Sanjay N,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0423,[Blank],False,1,False
+CAND-BU-0494,Venkatesh R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0424,[Blank],False,1,False
+CAND-BU-0495,Bibi Ameena,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0425,[Blank],False,1,False
+CAND-BU-0496,Lavanya N,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0426,[Blank],False,1,False
+CAND-BU-0497,Rakshitha B C,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0427,[Blank],False,1,False
+CAND-BU-0498,Soujanya S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0428,[Blank],False,1,False
+CAND-BU-0499,Prema J,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0429,[Blank],False,1,False
+CAND-BU-0500,Lokesh K K,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0430,[Blank],False,1,False
+CAND-BU-0501,Shiva Perumal S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0431,[Blank],False,1,False
+CAND-BU-0502,Spoorthi M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0432,[Blank],False,1,False
+CAND-BU-0503,Punith P,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0433,[Blank],False,1,False
+CAND-BU-0504,Akasha H,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0434,[Blank],False,1,False
+CAND-BU-0505,Sanjay G L,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0435,[Blank],False,1,False
+CAND-BU-0506,Kavya R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0436,[Blank],False,1,False
+CAND-BU-0507,Sahana L S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0437,[Blank],False,1,False
+CAND-BU-0508,Gamya V,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0438,[Blank],False,1,False
+CAND-BU-0509,Raju Y,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0439,[Blank],False,1,False
+CAND-BU-0510,Ranjitha B,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0440,[Blank],False,1,False
+CAND-BU-0511,Anjushree H,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0441,[Blank],False,1,False
+CAND-BU-0512,Chaithanya R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0442,[Blank],False,1,False
+CAND-BU-0513,Ramya N,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0443,[Blank],False,1,False
+CAND-BU-0514,Chandana P,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0444,[Blank],False,1,False
+CAND-BU-0515,Geetha P,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0445,[Blank],False,1,False
+CAND-BU-0516,Shilpa N,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0446,[Blank],False,1,False
+CAND-BU-0517,Usha M N,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0447,[Blank],False,1,False
+CAND-BU-0518,Shivakumara M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0448,[Blank],False,1,False
+CAND-BU-0519,Lakshmi Priya S,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0449,[Blank],False,1,False
+CAND-BU-0520,Arpitha N,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0451,[Blank],False,1,False
+CAND-BU-0521,Padmapriya H,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0452,[Blank],False,1,False
+CAND-BU-0522,Asha S N,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0453,[Blank],False,1,False
+CAND-BU-0523,Sowjanya,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0454,[Blank],False,1,False
+CAND-BU-0524,Syed Ibrahim Nawaz,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0455,[Blank],False,1,False
+CAND-BU-0525,Ammu V,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0456,[Blank],False,1,False
+CAND-BU-0526,Rakshitha P R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0457,[Blank],False,1,False
+CAND-BU-0527,Tejashwini R,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0458,[Blank],False,1,False
+CAND-BU-0528,Rashmitha P,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0459,[Blank],False,1,False
+CAND-BU-0529,Jyothi Gyanappa Hulamani,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0460,[Blank],False,1,False
+CAND-BU-0530,Sri Lakshmi,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0461,[Blank],False,1,False
+CAND-BU-0531,Harshitha PS,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0462,[Blank],False,1,False
+CAND-BU-0532,Pooja BG,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0463,[Blank],False,1,False
+CAND-BU-0533,Teju P,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0464,[Blank],False,1,False
+CAND-BU-0534,Tilak Kumar SV,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0465,[Blank],False,1,False
+CAND-BU-0535,Rakshitha UK,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0466,[Blank],False,1,False
+CAND-BU-0536,Shreenivasa,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0467,[Blank],False,1,False
+CAND-BU-0537,Pavan Kumar M,Bangalore University (BU),Bachelor of Commerce (B.Com),Bachelor of Commerce (B.Com),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0468,[Blank],False,1,False
+CAND-BU-0538,Divya K,Bangalore University (BU),Bachelor of Commerce (B.Com Financial Analysis),Bachelor of Commerce (B.Com Financial Analysis),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0469,[Blank],False,1,False
+CAND-BU-0539,Kavya R,Bangalore University (BU),Bachelor of Commerce (B.Com Financial Analysis),Bachelor of Commerce (B.Com Financial Analysis),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0471,[Blank],False,1,False
+CAND-BU-0540,Umme Hani,Bangalore University (BU),Bachelor of Commerce (B.Com Financial Analysis),Bachelor of Commerce (B.Com Financial Analysis),,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,STU-BU-0472,[Blank],False,1,False

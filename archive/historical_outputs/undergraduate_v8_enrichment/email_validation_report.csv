@@ -1,0 +1,2 @@
+﻿email_address,syntax_valid,domain_part,mx_check_status,mailbox_deliverability_status,ownership_status,evaluation_notes
+NO_EMAILS_ATTACHED,False,,NOT_APPLICABLE,NOT_APPLICABLE,NOT_APPLICABLE,Zero email addresses attached in this run. Contacts remain blank to prevent synthetic attribution.

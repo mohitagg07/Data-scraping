@@ -1,0 +1,16 @@
+﻿metric,count,percentage,status,evidence_notes
+Total Academic Source Records (Denominator A),546,100.0%,VERIFIED_ACADEMIC_EXTRACT,"16 official PDF gazettes (73 BCU, 473 BU)."
+Academic Records Confirmed 2025,14,2.6%,CONFIRMED_2025,Explicit 2025 passing year established in source gazettes.
+Academic Records Confirmed 2026,227,41.6%,CONFIRMED_2026,Explicit 2026 passing year established in source gazettes.
+Academic Records Merit Eligible / Year Unconfirmed,305,55.9%,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,Passing year not explicitly stated; PG merit admission eligibility preserved.
+Unique Student Candidates (Denominator B),540,100.0%,CANONICAL_DEDUPLICATED,Consolidated 6 multi-program / quota duplicate pairs (12 rows -> 6 candidates).
+Unique Candidates Confirmed 2025,14,2.6%,CONFIRMED_2025,14 unique candidates with confirmed 2025 graduation year.
+Unique Candidates Confirmed 2026,225,41.7%,CONFIRMED_2026,225 unique candidates (227 rows minus 2 duplicate rows: Megha and Kashinath).
+Unique Candidates Merit Eligible / Year Unconfirmed,301,55.7%,MERIT_ELIGIBLE_YEAR_UNCONFIRMED,301 unique candidates (305 rows minus 4 duplicate rows).
+Unique Evaluated Prospective Leads,2,N/A,AUDITED_FIXTURES,Exactly 2 contact entities: BCU Administrative PBX and Kiran Kumar dummy sample.
+Pairwise Identity Evaluations Executed,1092,100.0%,EXHAUSTIVE_EVALUATION,"546 students x 2 evaluated contact entities = 1,092 pairwise evaluations."
+Candidate Pairwise Matches Rejected,1092,100.0%,REJECTED_ZERO_TOLERANCE,"All 1,092 comparisons rejected under 8-attribute scoring and consent rules."
+Genuine Personal Emails Verified,0,0.0%,CONFIRMED_ZERO,Zero personal student emails discovered in public gazettes.
+Genuine Personal Mobile Numbers Verified,0,0.0%,CONFIRMED_ZERO,Zero personal student mobile numbers discovered in public gazettes.
+Synthetic or Inferred Contacts Generated,0,0.0%,ZERO_TOLERANCE_PASS,Strict prohibition against fabricating emails or phones verified.
+Unverified Contact Attachments to Students,0,0.0%,CLEAN_ISOLATION,Zero non-consented contacts attached to student records.

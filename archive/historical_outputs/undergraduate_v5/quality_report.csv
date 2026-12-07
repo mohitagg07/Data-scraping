@@ -1,0 +1,27 @@
+﻿metric,count,description
+source_records_reparsed,279,Rows extracted by the current v5 parser from the four bundled official PDFs.
+accepted_target_university_records,182,Records explicitly labelled BCU or BU in the source-section/university mapping.
+accepted_bcu_records,79,BCU-target records in the accepted data pool.
+accepted_bu_records,103,BU-target records in the accepted data pool; excludes the 97 WK-section candidates.
+non_target_wk_records_separate,97,"Within Karnataka (WK) candidates kept separately, not counted as BCU/BU."
+affiliation_pending_review_records,97,Non-target Karnataka university records separated for affiliation review.
+rejected_records,150,"Rows rejected by the source-specific parser, with reasons."
+unresolved_records,24,Rows requiring manual/source-document review.
+sample_rows,50,Balanced sample rows generated without padding or fake records.
+sample_bcu_rows,25,BCU rows in the sample.
+sample_bu_rows,25,BU rows in the sample.
+records_with_supported_graduation_year_evidence,182,Target records with supported graduation-year evidence in academic evidence.
+unique_normalized_name_strings_in_target_pool,177,"Distinct normalized name strings, not a confirmed count of unique people."
+repeated_name_groups_in_target_pool,5,Repeated normalized name groups requiring identity review.
+records_in_repeated_name_groups,10,"Records in repeated normalized name groups, preserved separately."
+records_with_complete_name,182,Target records with complete candidate name.
+records_with_undergraduate_college_name,0,Official merit-list documents do not identify the specific undergraduate college for these rows.
+records_with_mobile,0,No contact enrichment performed.
+records_with_email,0,No contact enrichment performed.
+records_with_contact_enrichment_run,0,Contact enrichment was not run in v5.
+source_inventory_entries,789,Discovered endpoints retained from the prior inventory.
+source_inventory_rows_with_http_status_recorded,44,Status observed in the previous inventory; the v5 finalizer does not refetch every URL.
+source_inventory_rows_without_http_status,745,Not live-verified in this v5 run.
+source_urls_record_contributing,4,Number of official academic PDF source URLs that directly contribute records.
+qa_structural_checks_pass,182,Structural checks passed; does not replace manual source-document review.
+qa_review_required,0,At least one structural rule requires review.

@@ -1,0 +1,13 @@
+﻿metric,count,percentage,status,evidence_notes
+Total Academic Records Investigated,546,100.0%,VERIFIED_ACADEMIC_EXTRACT,Official university gazettes across BCU Central College and BU Jnana Bharathi.
+Unique Student Candidates,540,98.90%,RECONCILED,Reconciles multi-program applicants down to 540 unique individuals.
+Potential Contact Matches Discovered,0,0.0%,AWAITING_CLIENT_OPT_IN_FILE,No authorized client opt-in file present in inputs/authorized_contacts.csv.
+Candidate Contacts Rejected,91,N/A,REJECTED_ZERO_TOLERANCE,"Name-only matches, reserved domains, and institutional switchboards rejected."
+Contacts Quarantined for Manual Review,0,N/A,QUARANTINED,Ambiguous candidates preserved in review queue; zero merged automatically.
+Genuine Personal Emails Verified,0,0.0%,CONFIRMED_ZERO,The inspected public university documents do not publish student personal phone numbers or email addresses.
+Genuine Personal Mobile Numbers Verified,0,0.0%,CONFIRMED_ZERO,The inspected public university documents do not publish student personal phone numbers or email addresses.
+Contacts with Verified Student Ownership,0,0.0%,CONFIRMED_ZERO,Zero unconsented or inferred ownership claims.
+Contacts with Documented Authorization,0,0.0%,CONFIRMED_ZERO,Requires client MoU or student opt-in ingestion.
+Contacts Eligible for Intended Outreach,0,0.0%,CONFIRMED_ZERO,Commercial outreach to unconsented public candidates barred under DPDPA 2023.
+Synthetic or Inferred Contacts Generated,0,0.0%,ZERO_TOLERANCE_PASS,Strict commitment: zero synthetic contact generation.
+Production Sample Fixture Fallback,0,0.0%,PERMANENTLY_DISABLED,Automatic fallback to authorized_contacts_sample.csv strictly barred in production.
