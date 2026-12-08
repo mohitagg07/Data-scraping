@@ -225,9 +225,19 @@ GENERIC_DIRECTORY_LINKS = {
     "home", "about", "about us", "contact", "contact us", "login", "logout",
     "read more", "click here", "view more", "more", "next", "previous",
     "search", "download", "website", "official website", "college official website",
-    "official college website", "visit college website",
-    "click the link to visit respective college website", "affiliated colleges",
-    "list of affiliated colleges", "college directory", "constituent colleges",
+    "official college website", "visit college website", "know more",
+    "click the link to visit respective college website", "affiliated college",
+    "affiliated colleges", "list of affiliated colleges", "college directory",
+    "constituent college", "constituent colleges", "college development council",
+    "college portal", "college login", "colleges", "college", "institutes",
+    "institute", "schools", "school", "campus", "university",
+    "university departments", "university library", "university hospital",
+    "registrar", "chancellor", "vice chancellor", "pro chancellor",
+    "finance officer", "administration", "annual report", "academic council",
+    "syllabus", "academic calendar", "alumni", "departments", "academics",
+    "examination", "results", "facilities", "affiliation", "regulations",
+    "admissions", "admission", "placement cell", "research", "library",
+    "tenders", "notifications", "gallery", "sitemap", "social media",
 }
 
 
@@ -863,13 +873,42 @@ class AcademicCrawler:
 
 
 def write_institution_directory(path: Path, entries: list[InstitutionDirectoryEntry]) -> None:
-    """Write college names and official websites from university directories."""
+    """Write one best-labelled row per institution URL and affiliating university."""
     path.parent.mkdir(parents=True, exist_ok=True)
     fields = list(InstitutionDirectoryEntry.__dataclass_fields__.keys())
-    unique: dict[tuple[str, str], InstitutionDirectoryEntry] = {}
+    unique: dict[tuple[str, str, str, str, str], InstitutionDirectoryEntry] = {}
+
+    def url_identity(value: str) -> tuple[str, str, str]:
+        parsed = urlparse((value or "").strip())
+        host = (parsed.hostname or "").lower().removeprefix("www.")
+        path_part = parsed.path.rstrip("/") or "/"
+        # HTTP/HTTPS and www/non-www variants should not create duplicate
+        # directory records. Query strings remain because some sites use them
+        # to distinguish separate college records.
+        return host, path_part, parsed.query
+
+    def label_score(value: str) -> int:
+        label = (value or "").strip()
+        score = min(len(label), 120) // 20
+        if DOMAIN_LABEL_RE.match(label):
+            score -= 10
+        if INSTITUTION_LABEL_RE.search(label):
+            score += 10
+        return score
+
     for entry in entries:
-        key = (entry.college_name.casefold(), entry.college_url.rstrip("/").casefold())
-        unique.setdefault(key, entry)
+        host, path_part, query = url_identity(entry.college_url)
+        key = (
+            entry.state.casefold(),
+            entry.affiliating_university.casefold(),
+            host,
+            path_part,
+            query,
+        )
+        current = unique.get(key)
+        if current is None or label_score(entry.college_name) > label_score(current.college_name):
+            unique[key] = entry
+
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = __import__("csv").DictWriter(handle, fieldnames=fields)
         writer.writeheader()
