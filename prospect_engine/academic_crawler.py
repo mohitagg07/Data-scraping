@@ -180,10 +180,23 @@ def _blocked_document(url: str, text: str) -> bool:
 
 
 ACADEMIC_YEAR_CONTEXT_RE = re.compile(
-    r"\b(?:academic\s+(?:year|session|calendar)|session(?:\s+year)?|"
-    r"syllabus|semester|undergraduate|UG\s+(?:course|syllabus)|"
-    r"degree\s+programme|programme\s+structure|course\s+structure|"
-    r"curriculum|programme|course)\b",
+    r"\b(?:academic\s+(?:year|session|calendar)|academic\s+session|"
+    r"session\s+(?:year|20\d{2})|(?:odd|even)\s+semester|semester)\b",
+    re.I,
+)
+PROGRAMME_LISTING_PAGE_RE = re.compile(
+    r"(?:ug[-_/ ]?(?:syllabus|programmes?|courses?)|"
+    r"under[-_/ ]?graduate(?:[-_/ ]?(?:programmes?|courses?|syllabus))?|"
+    r"programme[-_/ ]?(?:catalogue|catalog|list|directory)|"
+    r"course[-_/ ]?(?:catalogue|catalog|list|directory)|"
+    r"(?:^|[/_-])programmes(?:[/_-]|$)|(?:^|[/_-])courses(?:[/_-]|$))",
+    re.I,
+)
+PROGRAMME_DETAIL_PAGE_RE = re.compile(r"(?:^|/)program(?:me)?/[^/]+", re.I)
+NON_ACADEMIC_YEAR_PATH_RE = re.compile(
+    r"(?:^|[/_-])(?:about|mission|vision|core[-_ ]?values?|recruitment|"
+    r"career|jobs?|administration|governing[-_ ]?bodies|leadership|"
+    r"registrar|chancellor|organogram|best[-_ ]?practice)(?:[/_.-]|$)",
     re.I,
 )
 SYLLABUS_PAGE_RE = re.compile(
@@ -220,6 +233,10 @@ NON_INSTITUTION_HOSTS = {
     "microsoft.com", "adobe.com", "digilocker.gov.in", "nad.gov.in",
     "shodhganga.inflibnet.ac.in", "shodhgangotri.inflibnet.ac.in",
     "antiragging.in", "ugc.ac.in",
+}
+ACCESSIBILITY_RESOURCE_HOSTS = {
+    "nvda-project.org", "freedomscientific.com", "gwmicro.com",
+    "satogo.com", "webinsight.cs.washington.edu",
 }
 GENERIC_DIRECTORY_LINKS = {
     "home", "about", "about us", "contact", "contact us", "login", "logout",
@@ -352,20 +369,38 @@ def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> di
     clean_links = [_safe_text(label) for label in link_labels]
     page_context = f"{url} {clean_context}"
     is_syllabus_or_ug_course_page = bool(SYLLABUS_PAGE_RE.search(page_context))
+    is_programme_listing_page = bool(PROGRAMME_LISTING_PAGE_RE.search(page_context))
+    is_programme_detail_page = bool(PROGRAMME_DETAIL_PAGE_RE.search(urlparse(url).path))
     is_calendar_page = bool(ACADEMIC_CALENDAR_RE.search(page_context))
 
-    # Link labels are useful for official syllabus indexes, but unrelated
-    # pages must not be classified by stray degree abbreviations in navigation.
-    programme_text = " ".join([clean_context, *clean_links]) if is_syllabus_or_ug_course_page else clean_context
-    programmes = extract_programmes(programme_text) if is_syllabus_or_ug_course_page else []
+    # Only catalogue/index pages may use their in-content link labels as a
+    # list of programmes. Individual programme pages must use their own
+    # title/description/headings, not unrelated BBA/BCA links elsewhere.
+    programme_text = (
+        " ".join([clean_context, *clean_links])
+        if is_programme_listing_page
+        else clean_context
+    )
+    is_programme_page = (
+        is_syllabus_or_ug_course_page
+        or is_programme_listing_page
+        or is_programme_detail_page
+    )
+    programmes = extract_programmes(programme_text) if is_programme_page else []
 
-    # Dates must be tied to academic/semester/syllabus context. Bare year links
-    # are accepted only on a page explicitly labelled as an academic calendar.
-    # Keep contextual phrases and year values in the same source fragment.
-    # A site-wide "UG syllabus" menu item must not qualify dates on an IQAC
-    # or budget page as academic years.
+    # An academic year must be explicitly described as an academic year,
+    # academic session, or semester. Bare year links are accepted only on a
+    # page explicitly identified as an academic calendar. Administrative,
+    # mission/vision, leadership and recruitment pages are not academic-year
+    # evidence, even if an unrelated date appears in their content.
     year_fragments = [clean_title, clean_description, *clean_headings, *clean_links]
     years = _contextual_years(year_fragments, allow_bare_years=is_calendar_page)
+    if (
+        not programmes
+        and not is_calendar_page
+        and NON_ACADEMIC_YEAR_PATH_RE.search(urlparse(url).path)
+    ):
+        years = []
 
     if not programmes and not years:
         return None
@@ -383,7 +418,7 @@ def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> di
         "institution": institution_hint,
         "programmes": programmes,
         "academic_years": years,
-        "document_type": _document_type(url, " ".join([clean_context, *clean_links]), programmes, years),
+        "document_type": _document_type(url, clean_context, programmes, years),
         "evidence_text": safe_evidence,
     }
 
@@ -588,12 +623,27 @@ class AcademicCrawler:
             for node in content_soup.find_all(["h1", "h2", "h3", "h4"])[:30]
         )
         page_context = _safe_text(" ".join([url, title, headings]))
-        if not AFFILIATED_DIRECTORY_CONTEXT_RE.search(page_context):
-            return
-
         source = urlparse(url)
         source_host = (source.hostname or "").lower().removeprefix("www.")
         source_path = source.path.rstrip("/") or "/"
+
+        # A homepage may mention "Affiliated Colleges" in its hero or menu,
+        # but that does not make the whole homepage a college directory.
+        # Require a directory-specific URL, or a clear heading on a
+        # non-homepage content route.
+        directory_url_context = bool(
+            AFFILIATED_DIRECTORY_CONTEXT_RE.search(f"{source.path} {source.query}")
+        )
+        explicit_directory_heading = any(
+            AFFILIATED_DIRECTORY_CONTEXT_RE.search(
+                _safe_text(node.get_text(" ", strip=True))
+            )
+            for node in content_soup.find_all(["h1", "h2"])
+        )
+        if not directory_url_context and (
+            source_path == "/" or not explicit_directory_heading
+        ):
+            return
 
         def normalise_label(value: str) -> str:
             return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
@@ -666,27 +716,11 @@ class AcademicCrawler:
             if not href:
                 continue
             label = contextual_institution_label(anchor)
+            # A bare website/domain is not enough to identify a college.
+            # If a table row or card has a real institution heading, the
+            # contextual label resolver above will already have returned it.
             if not looks_specific(label):
-                # Some formal affiliation registers publish a website address
-                # as the visible link text instead of the institution name.
-                label_text = _safe_text(anchor.get_text(" ", strip=True))
-                target_preview = urljoin(url, href)
-                preview_host = (urlparse(target_preview).hostname or "").lower().removeprefix("www.")
-                is_domain_label = bool(DOMAIN_LABEL_RE.match(label_text))
-                label_host = re.sub(r"^https?://", "", label_text, flags=re.I).split("/", 1)[0].lower().removeprefix("www.")
-                formal_directory_url = bool(re.search(
-                    r"(?:affiliat|constituent|college[-_/ ]+(?:list|directory))",
-                    source.path,
-                    re.I,
-                ))
-                if not (
-                    formal_directory_url
-                    and is_domain_label
-                    and label_host == preview_host
-                    and preview_host
-                ):
-                    continue
-                label = label_text[:180]
+                continue
 
             target = urljoin(url, href)
             parsed = urlparse(target)
@@ -698,6 +732,7 @@ class AcademicCrawler:
                 or any(host.endswith("." + domain) for domain in DISALLOWED_DOMAINS)
                 or host in NON_INSTITUTION_HOSTS
                 or any(host.endswith("." + domain) for domain in NON_INSTITUTION_HOSTS)
+                or host in ACCESSIBILITY_RESOURCE_HOSTS
             ):
                 continue
             if BLOCKED_PATH.search(target) or _is_ignored_asset(target):
@@ -909,10 +944,12 @@ def write_institution_directory(path: Path, entries: list[InstitutionDirectoryEn
         if current is None or label_score(entry.college_name) > label_score(current.college_name):
             unique[key] = entry
 
+    rows = list(unique.values())
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = __import__("csv").DictWriter(handle, fieldnames=fields)
         writer.writeheader()
-        writer.writerows([entry.__dict__ for entry in unique.values()])
+        writer.writerows([entry.__dict__ for entry in rows])
+    return len(rows)
 
 
 def write_results(path: Path, results: list[CrawlResult]) -> None:
