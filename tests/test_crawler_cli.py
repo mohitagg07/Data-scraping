@@ -70,8 +70,8 @@ class CollegeSiteCrawlTests(unittest.TestCase):
             root = Path(temp)
             seeds = root / "seeds.csv"
             seeds.write_text(
-                "university,title,url,enabled\\n"
-                "Example University,Home,https://example.edu/,true\\n",
+                "university,title,url,enabled\n"
+                "Example University,Home,https://example.edu/,true\n",
                 encoding="utf-8",
             )
             output_dir = root / "output"
