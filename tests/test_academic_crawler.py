@@ -387,6 +387,48 @@ class AcademicCrawlerTests(unittest.TestCase):
         self.assertFalse(hasattr(first, "email"))
         self.assertFalse(hasattr(first, "mobile_number"))
 
+    def test_constituent_college_directory_is_supported(self):
+        crawler = AcademicCrawler(
+            {
+                "source_id": "cluster_university_kurnool",
+                "state": "Andhra Pradesh",
+                "institution": "Cluster University Kurnool",
+                "allowed_domains": ["cuklap.ac.in"],
+            },
+            resolve_dns=False,
+            enforce_robots=False,
+        )
+        html = b"""
+        <html><head><title>Constituent Colleges</title></head><body>
+        <main><h1>Our Constituent Colleges</h1>
+        <a href="https://college-one.example.ac.in/">Government College for Men</a>
+        <a href="https://college-two.example.ac.in/">KVR Government College for Women</a>
+        </main></body></html>
+        """
+        crawler._collect_institution_links(
+            html,
+            "https://cuklap.ac.in/home/Constituent_Colleges",
+        )
+        self.assertEqual(len(crawler.discovered_institutions), 2)
+        self.assertEqual(crawler.discovered_institutions[0].state, "Andhra Pradesh")
+
+    def test_repository_seed_registry_covers_all_four_southern_states(self):
+        seed_path = Path(__file__).resolve().parent.parent / "config" / "source_seeds.csv"
+        grouped = load_seeds(seed_path)
+        states = {source["state"] for source in grouped.values()}
+        self.assertEqual(
+            states,
+            {"Karnataka", "Tamil Nadu", "Kerala", "Andhra Pradesh"},
+        )
+        urls = [
+            url
+            for source in grouped.values()
+            for url in source["seed_urls"]
+        ]
+        self.assertTrue(any("affiliated-colleges" in url.lower() for url in urls))
+        self.assertTrue(any("constituent_colleges" in url.lower() for url in urls))
+        self.assertGreaterEqual(len(urls), 110)
+
     def test_non_directory_page_does_not_emit_institution_links(self):
         crawler = AcademicCrawler(
             {
