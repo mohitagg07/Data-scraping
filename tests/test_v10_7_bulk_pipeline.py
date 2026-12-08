@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 import os
 from pathlib import Path
 import shutil
@@ -24,7 +25,11 @@ import unittest
 
 import pandas as pd
 
-from v10_7_engine.bulk_lead_acquisition import MultiSourceLeadPipeline, CLIENT_COLUMNS
+from v10_7_engine.bulk_lead_acquisition import (
+    MultiSourceLeadPipeline,
+    CLIENT_COLUMNS,
+    TARGET_MARKETING_PURPOSE,
+)
 
 
 class TestV10_7MultiSourcePipeline(unittest.TestCase):
@@ -55,6 +60,9 @@ class TestV10_7MultiSourcePipeline(unittest.TestCase):
                 phone_verification_status TEXT,
                 email_consent TEXT,
                 phone_or_messaging_consent TEXT,
+                consent_timestamp TEXT,
+                consent_text_version TEXT,
+                purpose TEXT,
                 campaign_id TEXT,
                 opt_out_status TEXT DEFAULT 'active',
                 created_at TEXT
@@ -72,6 +80,29 @@ class TestV10_7MultiSourcePipeline(unittest.TestCase):
     def tearDown(self) -> None:
         shutil.rmtree(self.temp_dir, ignore_errors=True)
 
+    def authorize_source(
+        self,
+        filename: str,
+        permission_reference: str,
+        authorized_sheets: list[str] | None = None,
+    ) -> None:
+        """Write an explicit manifest entry for a consented, verified source."""
+        manifest_path = self.inputs_dir / "source_manifest.json"
+        manifest = {}
+        if manifest_path.exists():
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest[filename] = {
+            "source_type": "institution_tpo_partnership",
+            "is_authorized": True,
+            "permission_reference": permission_reference,
+            "allowed_purpose": TARGET_MARKETING_PURPOSE,
+            "student_consent_confirmed": True,
+            "contacts_verified": True,
+        }
+        if authorized_sheets is not None:
+            manifest[filename]["authorized_sheets"] = authorized_sheets
+        manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
     def test_01_csv_import_and_field_mapping(self) -> None:
         """Requirement 1 & 4: CSV files imported and mapped to 5 required fields."""
         csv_file = self.inputs_dir / "tpo_partner_batch_1.csv"
@@ -86,6 +117,7 @@ class TestV10_7MultiSourcePipeline(unittest.TestCase):
             }
         ])
         df.to_csv(csv_file, index=False)
+        self.authorize_source(csv_file.name, "MOU-SJCC-2026-01")
 
         res = self.pipeline.process_all_sources()
         self.assertEqual(res["eligible_client_leads"], 1)
@@ -114,6 +146,7 @@ class TestV10_7MultiSourcePipeline(unittest.TestCase):
             }
         ])
         df.to_excel(xlsx_file, index=False)
+        self.authorize_source(xlsx_file.name, "TPO-MCC-2026-A", ["Sheet1"])
 
         res = self.pipeline.process_all_sources()
         self.assertEqual(res["eligible_client_leads"], 1)
@@ -129,11 +162,15 @@ class TestV10_7MultiSourcePipeline(unittest.TestCase):
             conn.execute("""
                 INSERT INTO leads (
                     lead_id, full_name, college_name, graduation_year,
-                    email, mobile_number, email_consent, phone_or_messaging_consent,
-                    campaign_id, opt_out_status, created_at
+                    email, email_verification_status, mobile_number, phone_verification_status,
+                    email_consent, phone_or_messaging_consent, consent_timestamp,
+                    consent_text_version, purpose, campaign_id, opt_out_status, created_at
                 ) VALUES (
                     'LEAD-VOL-1', 'Amit Verma', 'BMS College', '2025',
-                    'amit.verma@gmail.com', '9845334455', 'granted', 'granted',
+                    'amit.verma@gmail.com', 'verified_token_confirmed',
+                    '9845334455', 'verified_otp_confirmed', 'granted', 'granted',
+                    '2026-11-01T10:00:00Z', 'DPDP_CONSENT_V2_2026_10',
+                    'Educational course counseling, skill development masterclasses, and certified career updates.',
                     'ONLINE_MBA_ORGANIC', 'active', '2026-11-01T10:00:00Z'
                 )
             """)
@@ -159,6 +196,7 @@ class TestV10_7MultiSourcePipeline(unittest.TestCase):
                 "permission_reference": "MOU-NC-01"
             }
         ]).to_csv(csv1, index=False)
+        self.authorize_source(csv1.name, "MOU-NC-01")
 
         # Source 2 (CSV with duplicate phone and duplicate email)
         csv2 = self.inputs_dir / "tpo_source_2.csv"
@@ -172,6 +210,7 @@ class TestV10_7MultiSourcePipeline(unittest.TestCase):
                 "permission_reference": "MOU-NC-02"
             }
         ]).to_csv(csv2, index=False)
+        self.authorize_source(csv2.name, "MOU-NC-02")
 
         res = self.pipeline.process_all_sources()
         self.assertEqual(res["eligible_client_leads"], 1)
@@ -248,6 +287,7 @@ class TestV10_7MultiSourcePipeline(unittest.TestCase):
                 "permission_reference": "MOU-CHRIST-01"
             }
         ]).to_csv(csv1, index=False)
+        self.authorize_source(csv1.name, "MOU-CHRIST-01")
 
         # Run 1
         res1 = self.pipeline.process_all_sources()
@@ -271,6 +311,7 @@ class TestV10_7MultiSourcePipeline(unittest.TestCase):
                 "permission_reference": "MOU-CHRIST-02"
             }
         ]).to_csv(csv2, index=False)
+        self.authorize_source(csv2.name, "MOU-CHRIST-02")
 
         res3 = self.pipeline.process_all_sources()
         self.assertEqual(res3["eligible_client_leads"], 2)
@@ -289,6 +330,7 @@ class TestV10_7MultiSourcePipeline(unittest.TestCase):
                 "permission_reference": "MOU-DSC-01"
             }
         ]).to_csv(csv1, index=False)
+        self.authorize_source(csv1.name, "MOU-DSC-01")
 
         self.pipeline.process_all_sources()
         with open(self.pipeline.client_leads_csv, "r", encoding="utf-8-sig") as f:
@@ -299,6 +341,68 @@ class TestV10_7MultiSourcePipeline(unittest.TestCase):
         self.assertEqual(header, CLIENT_COLUMNS)
         self.assertEqual(len(header), 5)
         self.assertEqual(first_row, ["Deepak Joshi", "deepak.j@gmail.com", "9845990011", "Dayananda Sagar", "2025"])
+
+
+    def test_09_excel_import_reads_every_sheet_and_tracks_sheet_name(self) -> None:
+        workbook_path = self.inputs_dir / "multi_sheet_contacts.xlsx"
+        with pd.ExcelWriter(workbook_path) as writer:
+            pd.DataFrame([{
+                "student_name": "First Sheet Student",
+                "email": "first.sheet@example.org",
+                "mobile_number": "9845111122",
+                "college_name": "College One",
+                "passing_year": "2026",
+            }]).to_excel(writer, sheet_name="First", index=False)
+            pd.DataFrame([{
+                "student_name": "Second Sheet Student",
+                "email": "second.sheet@example.org",
+                "mobile_number": "9845222233",
+                "college_name": "College Two",
+                "passing_year": "2027",
+            }]).to_excel(writer, sheet_name="Second", index=False)
+
+        source = self.pipeline.discover_input_sources()[0]
+        rows = self.pipeline.read_records_from_source(source)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual({row["source_sheet_name"] for row in rows}, {"First", "Second"})
+        self.assertTrue(all(not row["source_is_authorized"] for row in rows))
+
+    def test_10_filename_and_row_reference_do_not_authorize_a_source(self) -> None:
+        csv_file = self.inputs_dir / "tpo_authorized_contacts.csv"
+        pd.DataFrame([{
+            "student_name": "Unapproved Import",
+            "email": "unapproved.import@example.org",
+            "mobile_number": "9845333344",
+            "college_name": "College X",
+            "passing_year": "2027",
+            "permission_reference": "FREE_TEXT_NOT_EVIDENCE",
+        }]).to_csv(csv_file, index=False)
+
+        sources = self.pipeline.discover_input_sources()
+        self.assertEqual(len(sources), 1)
+        self.assertFalse(sources[0]["is_authorized"])
+        result = self.pipeline.process_all_sources()
+        self.assertEqual(result["eligible_client_leads"], 0)
+        self.assertEqual(result["quarantined_records"], 1)
+
+    def test_11_unauthorized_duplicate_cannot_block_authorized_record(self) -> None:
+        unapproved = self.inputs_dir / "aaa_external_import.csv"
+        approved = self.inputs_dir / "tpo_approved_batch.csv"
+        shared = {
+            "student_name": "Same Contact",
+            "email": "same.contact@example.org",
+            "mobile_number": "9845444455",
+            "college_name": "College Y",
+            "passing_year": "2027",
+        }
+        pd.DataFrame([shared]).to_csv(unapproved, index=False)
+        pd.DataFrame([shared]).to_csv(approved, index=False)
+        self.authorize_source(approved.name, "MOU-COLLEGE-Y-01")
+
+        result = self.pipeline.process_all_sources()
+        self.assertEqual(result["eligible_client_leads"], 1)
+        self.assertEqual(result["quarantined_records"], 1)
+        self.assertEqual(result["duplicate_records"], 0)
 
 
 if __name__ == "__main__":
