@@ -34,6 +34,39 @@ class AcademicCrawlerTests(unittest.TestCase):
             extract_html_metadata(html, "https://university.example.edu/", "Example University")
         )
 
+    def test_extracts_degree_programmes_from_syllabus_link_labels(self):
+        html = """
+        <html><head><title>UG Syllabus</title></head><body>
+        <h1>Undergraduate Syllabus</h1>
+        <a href="/bcom.pdf">B.Com - Regular UG Syllabus SEP</a>
+        <a href="/bba.pdf">BBA - Business Analytics UG Syllabus SEP</a>
+        <a href="/bca.pdf">BCA (AI &amp; ML)</a>
+        <a href="/2025.pdf">Academic Year 2025-26</a>
+        </body></html>
+        """
+        row = extract_html_metadata(
+            html, "https://university.example.edu/academics/ug-syllabus", "Example University"
+        )
+        self.assertIsNotNone(row)
+        self.assertEqual(row["programmes"], ["BBA", "BCA", "BCom"])
+        self.assertEqual(row["academic_years"], ["2025-2026"])
+        self.assertEqual(row["document_type"], "programme_catalogue")
+
+    def test_does_not_persist_personal_link_labels(self):
+        html = """
+        <html><head><title>UG Syllabus</title></head><body>
+        <a href="/personal-profile">Aarav Sharma - BCA syllabus coordinator</a>
+        <a href="/bba.pdf">BBA syllabus 2025-26</a>
+        </body></html>
+        """
+        row = extract_html_metadata(
+            html, "https://university.example.edu/academics/ug-syllabus", "Example University"
+        )
+        self.assertIsNotNone(row)
+        self.assertNotIn("Aarav Sharma", row["title"])
+        self.assertNotIn("Aarav Sharma", row["evidence_text"])
+        self.assertNotIn("Aarav Sharma", " ".join(row["headings"]))
+
     def test_skips_merit_and_individual_student_result_pages(self):
         html = "<html><title>Final Merit List</title><h1>Candidate Name and Roll No.</h1></html>"
         self.assertIsNone(extract_html_metadata(html, "https://university.example.edu/merit-list"))
