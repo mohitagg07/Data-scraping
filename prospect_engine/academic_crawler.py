@@ -154,12 +154,39 @@ def _blocked_document(url: str, text: str) -> bool:
     return bool(BLOCKED_PATH.search(url) or BLOCKED_CONTENT.search(text[:12000]))
 
 
-def _document_type(text: str, programmes: list[str], years: list[str]) -> str:
-    lowered = (text or "").lower()
-    if "affiliated college" in lowered and re.search(r"\b(list|directory|college)\b", lowered):
-        return "affiliated_college_directory"
-    if re.search(r"\b(academic|examination|semester)\s+calendar\b", lowered):
+ACADEMIC_YEAR_CONTEXT_RE = re.compile(
+    r"\b(?:academic\s+(?:year|session|calendar)|session(?:\s+year)?|"
+    r"syllabus|semester|undergraduate|UG\s+(?:course|syllabus)|"
+    r"degree\s+programme|programme\s+structure|course\s+structure|"
+    r"curriculum|programme|course)\b",
+    re.I,
+)
+SYLLABUS_PAGE_RE = re.compile(
+    r"(?:ug[-_/ ]?syllabus|under[-_/ ]?graduate|syllabus|curriculum|"
+    r"under[-_/ ]?graduate[-_/ ]?courses|ug[-_/ ]?courses|"
+    r"(?:^|[/_-])courses?(?:[/_-]|$))",
+    re.I,
+)
+ACADEMIC_CALENDAR_RE = re.compile(r"(?:academic[-_/ ]calendar|academic\s+calendar)", re.I)
+AFFILIATED_DIRECTORY_RE = re.compile(r"(?:affiliated[-_/ ]colleges?)", re.I)
+
+
+def _contextual_years(fragments: list[str], allow_bare_years: bool = False) -> list[str]:
+    years: set[str] = set()
+    for fragment in fragments:
+        if allow_bare_years or ACADEMIC_YEAR_CONTEXT_RE.search(fragment or ""):
+            years.update(extract_years(fragment or ""))
+    return sorted(years)
+
+
+def _document_type(url: str, context_text: str, programmes: list[str], years: list[str]) -> str:
+    combined = f"{url} {context_text}"
+    if ACADEMIC_CALENDAR_RE.search(combined):
         return "academic_calendar"
+    if SYLLABUS_PAGE_RE.search(combined) and programmes:
+        return "programme_catalogue"
+    if AFFILIATED_DIRECTORY_RE.search(url):
+        return "affiliated_college_directory"
     if programmes:
         return "programme_catalogue"
     if years:
@@ -185,16 +212,27 @@ def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> di
         for node in soup.find_all("a", href=True)[:300]
         if node.get_text(" ", strip=True)
     ]
-    structural_text = " ".join([title, description, *headings, *link_labels])
+    core_context = " ".join([title, description, *headings])
+    structural_text = " ".join([core_context, *link_labels])
     if _blocked_document(url, structural_text):
         return None
 
-    clean = _safe_text(structural_text)
-    programmes = extract_programmes(clean)
-    years = extract_years(clean)
+    clean_context = _safe_text(core_context)
+    clean_links = [_safe_text(label) for label in link_labels]
+    page_context = f"{url} {clean_context}"
+    is_syllabus_or_ug_course_page = bool(SYLLABUS_PAGE_RE.search(page_context))
+    is_calendar_page = bool(ACADEMIC_CALENDAR_RE.search(page_context))
 
-    # A generic mention of "university", "course" or "affiliated colleges"
-    # is not enough to count a page as a successful academic extraction.
+    # Link labels are useful for official syllabus indexes, but unrelated
+    # pages must not be classified by stray degree abbreviations in navigation.
+    programme_text = " ".join([clean_context, *clean_links]) if is_syllabus_or_ug_course_page else clean_context
+    programmes = extract_programmes(programme_text) if is_syllabus_or_ug_course_page else []
+
+    # Dates must be tied to academic/semester/syllabus context. Bare year links
+    # are accepted only on a page explicitly labelled as an academic calendar.
+    year_fragments = [clean_context, *clean_links]
+    years = _contextual_years(year_fragments, allow_bare_years=is_calendar_page)
+
     if not programmes and not years:
         return None
 
@@ -211,7 +249,7 @@ def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> di
         "institution": institution_hint,
         "programmes": programmes,
         "academic_years": years,
-        "document_type": _document_type(clean, programmes, years),
+        "document_type": _document_type(url, clean_context, programmes, years),
         "evidence_text": safe_evidence,
     }
 
@@ -243,8 +281,12 @@ def extract_pdf_metadata(pdf_bytes: bytes, url: str, institution_hint: str = "")
             candidate_lines.append(clean)
 
     structural = " ".join(candidate_lines[:60])
-    programmes = extract_programmes(structural)
-    years = extract_years(structural)
+    pdf_context = f"{url} {structural}"
+    academic_document = bool(
+        SYLLABUS_PAGE_RE.search(pdf_context) or ACADEMIC_YEAR_CONTEXT_RE.search(structural)
+    )
+    programmes = extract_programmes(structural) if academic_document else []
+    years = _contextual_years(candidate_lines)
     if not programmes and not years:
         return None
 
@@ -260,7 +302,7 @@ def extract_pdf_metadata(pdf_bytes: bytes, url: str, institution_hint: str = "")
         "institution": institution_hint,
         "programmes": programmes,
         "academic_years": years,
-        "document_type": _document_type(structural, programmes, years),
+        "document_type": _document_type(url, structural, programmes, years),
         "evidence_text": safe_evidence,
     }
 
