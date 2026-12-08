@@ -1326,6 +1326,7 @@ In accordance with strict data quality commitments:
 | **Source Documents Represented in Extracted Records** | **{metrics['source_documents_represented_in_extraction_audit']}** | Distinct document labels in local extraction audit; not a live-fetch count |
 | **Provider Categories Documented** | **{metrics['provider_categories_documented']}** | Static due-diligence taxonomy; not proof of connected provider access |
 | **Providers with Usable API Access** | **{metrics['providers_with_usable_access']}** | No live provider API integration/access is verified by this runner |
+| **Authorized Contact Records Loaded** | **{metrics['authorized_contact_records_loaded']}** | Rows accepted from the configured authorized-contact input file; this does not imply a provider API connection |
 | **Total Target Undergraduate Records** | **{metrics['target_combined_total']}** | Genuinely source-extracted BCU and BU undergraduate candidates |
 | ├── **BCU Student Records Extracted** | **{metrics['bcu_student_records_extracted']}** | B.Com & BBA candidates from Central College campus merit lists |
 | └── **BU Student Records Extracted** | **{metrics['bu_student_records_extracted']}** | B.Sc (Chem, Math, Phys), B.A. (Econ, PolSci), B.Com graduates |
