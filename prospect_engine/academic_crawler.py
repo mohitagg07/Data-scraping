@@ -65,6 +65,17 @@ CALENDAR_YEAR_RE = re.compile(r"\b20(?:2[0-9]|3[0-9])\b")
 
 
 @dataclass
+class InstitutionDirectoryEntry:
+    source_id: str
+    state: str
+    affiliating_university: str
+    college_name: str
+    college_url: str
+    source_page_url: str
+    discovered_at: str
+
+
+@dataclass
 class CrawlResult:
     source_id: str
     state: str
@@ -184,6 +195,17 @@ SYLLABUS_PAGE_RE = re.compile(
 )
 ACADEMIC_CALENDAR_RE = re.compile(r"(?:academic[-_/ ]calend[ae]r|academic\s+calend[ae]r)", re.I)
 AFFILIATED_DIRECTORY_RE = re.compile(r"(?:affiliated[-_/ ]colleges?)", re.I)
+AFFILIATED_DIRECTORY_CONTEXT_RE = re.compile(
+    r"(?:affiliated\\s+colleges?|college\\s+(?:list|directory)|list\\s+of\\s+colleges|"
+    r"affiliated\\s+institutions|college\\s+development\\s+council)",
+    re.I,
+)
+GENERIC_DIRECTORY_LINKS = {
+    "home", "about", "about us", "contact", "contact us", "login", "logout",
+    "read more", "click here", "view more", "more", "next", "previous",
+    "search", "download", "website", "official website", "affiliated colleges",
+    "list of affiliated colleges", "college directory",
+}
 
 
 def _contextual_years(fragments: list[str], allow_bare_years: bool = False) -> list[str]:
@@ -394,6 +416,8 @@ class AcademicCrawler:
         self.delay_seconds = max(0.0, min(float(delay_seconds), 5.0))
         self._robots_cache: dict[str, RobotFileParser | bool] = {}
         self._last_request_at: dict[str, float] = {}
+        self.discovered_institutions: list[InstitutionDirectoryEntry] = []
+        self._institution_link_keys: set[tuple[str, str]] = set()
 
     def _robots_allowed(self, url: str) -> bool:
         if not self.enforce_robots:
@@ -456,6 +480,53 @@ class AcademicCrawler:
             content_type = response.headers.get("Content-Type", "").split(";", 1)[0].lower()
             return content, content_type, current
         return None
+
+    def _collect_institution_links(self, html: bytes, url: str) -> None:
+        """Capture institution names and official URLs from public affiliation directories only.
+
+        This intentionally does not collect personal names, email addresses or phone numbers.
+        External college sites are recorded as links, not fetched automatically.
+        """
+        soup = BeautifulSoup(html, "html.parser")
+        title = soup.title.get_text(" ", strip=True) if soup.title else ""
+        headings = " ".join(
+            node.get_text(" ", strip=True)
+            for node in soup.find_all(["h1", "h2", "h3"])[:12]
+        )
+        context = _safe_text(" ".join([url, title, headings]))
+        if not AFFILIATED_DIRECTORY_CONTEXT_RE.search(context):
+            return
+
+        for anchor in soup.find_all("a", href=True):
+            label = _safe_text(anchor.get_text(" ", strip=True))
+            if not label or len(label) < 5 or label.casefold() in GENERIC_DIRECTORY_LINKS:
+                continue
+            href = _safe_node_attribute(anchor, "href").strip()
+            target = urljoin(url, href)
+            parsed = urlparse(target)
+            if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+                continue
+            if parsed.hostname.lower() in DISALLOWED_DOMAINS:
+                continue
+            if BLOCKED_PATH.search(target) or _is_ignored_asset(target):
+                continue
+            # Exclude labels that are really contact data or list controls.
+            if EMAIL_RE.search(label) or PHONE_RE.search(label):
+                continue
+
+            key = (label.casefold(), target.rstrip("/").casefold())
+            if key in self._institution_link_keys:
+                continue
+            self._institution_link_keys.add(key)
+            self.discovered_institutions.append(InstitutionDirectoryEntry(
+                source_id=self.source_id,
+                state=self.state,
+                affiliating_university=self.institution,
+                college_name=label[:180],
+                college_url=target,
+                source_page_url=url,
+                discovered_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            ))
 
     def _metadata(self, content: bytes, content_type: str, url: str) -> dict[str, Any] | None:
         if "pdf" in content_type or urlparse(url).path.lower().endswith(".pdf"):
@@ -524,6 +595,11 @@ class AcademicCrawler:
 
             content, content_type, final_url = fetched
             digest = sha256(content).hexdigest()
+            if "html" in content_type or content_type.startswith("text/") or not content_type:
+                try:
+                    self._collect_institution_links(content, final_url)
+                except Exception as exc:
+                    LOG.warning("Institution directory extraction failed for %s: %s", final_url, exc)
             try:
                 metadata = self._metadata(content, content_type, final_url)
             except Exception as exc:
@@ -587,6 +663,20 @@ class AcademicCrawler:
                 if validate_url(child, self.allowed_domains, self.resolve_dns) and child not in seen:
                     queue.append((child, depth + 1))
         return results
+
+
+def write_institution_directory(path: Path, entries: list[InstitutionDirectoryEntry]) -> None:
+    """Write college names and official websites from university directories."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fields = list(InstitutionDirectoryEntry.__dataclass_fields__.keys())
+    unique: dict[tuple[str, str], InstitutionDirectoryEntry] = {}
+    for entry in entries:
+        key = (entry.college_name.casefold(), entry.college_url.rstrip("/").casefold())
+        unique.setdefault(key, entry)
+    with path.open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = __import__("csv").DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows([entry.__dict__ for entry in unique.values()])
 
 
 def write_results(path: Path, results: list[CrawlResult]) -> None:
