@@ -196,8 +196,8 @@ SYLLABUS_PAGE_RE = re.compile(
 ACADEMIC_CALENDAR_RE = re.compile(r"(?:academic[-_/ ]calend[ae]r|academic\s+calend[ae]r)", re.I)
 AFFILIATED_DIRECTORY_RE = re.compile(r"(?:affiliated[-_/ ]colleges?)", re.I)
 AFFILIATED_DIRECTORY_CONTEXT_RE = re.compile(
-    r"(?:affiliated\\s+colleges?|college\\s+(?:list|directory)|list\\s+of\\s+colleges|"
-    r"affiliated\\s+institutions|college\\s+development\\s+council)",
+    r"(?:affiliated[-_/ ]+colleges?|college[-_/ ]+(?:list|directory)|list[-_/ ]+of[-_/ ]+colleges|"
+    r"affiliated[-_/ ]+institutions|college\\s+development\\s+council)",
     re.I,
 )
 GENERIC_DIRECTORY_LINKS = {
