@@ -20,7 +20,7 @@ A small, auditable Python project for public academic-source discovery and autho
 
 The academic crawler is **not a personal-contact scraper**. It does not extract student names, personal email addresses, mobile numbers, roll numbers or individual result records from public pages/PDFs. It also does not scrape LinkedIn profiles, Naukri/Resdex resumes, private groups or student portals.
 
-The academic crawler's first seed set is limited to BCU and Bangalore University official public pages. Add further official domains only after checking their terms and robots policy.
+The academic crawler's seed set includes official BCU and Bangalore University undergraduate syllabus/course pages and other public university pages. It excludes global navigation when extracting page evidence, identifies postgraduate calendars separately, and does not interpret AQAR/IQAC reporting periods as graduate years. Add further official domains only after checking their terms and robots policy.
 
 The contact importer accepts only datasets whose documented rights permit MBA marketing and transfer to the named client, plus record-level consent for the relevant contact channels. A syntactically valid email or mobile number is not ownership verification.
 
