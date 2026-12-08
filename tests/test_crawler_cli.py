@@ -1,9 +1,16 @@
 """Regression tests for the regional college-site crawl and contact export gates."""
+import csv
+from contextlib import redirect_stdout
+import io
+import json
+from pathlib import Path
+import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 from prospect_engine import crawler_cli
+from prospect_engine.academic_crawler import InstitutionDirectoryEntry
 
 
 class FakeCrawler:
@@ -28,6 +35,79 @@ class FakeCrawler:
 class CollegeSiteCrawlTests(unittest.TestCase):
     def setUp(self):
         FakeCrawler.created = []
+
+
+    def test_run_report_directory_count_matches_exported_csv_rows(self):
+        entries = [
+            InstitutionDirectoryEntry(
+                source_id="example",
+                state="Tamil Nadu",
+                affiliating_university="Example University",
+                college_name="Example College of Arts and Science",
+                college_url="https://www.example-college.ac.in/",
+                source_page_url="https://example.edu/affiliated-colleges",
+                discovered_at="2026-12-08T00:00:00+00:00",
+            ),
+            InstitutionDirectoryEntry(
+                source_id="example",
+                state="Tamil Nadu",
+                affiliating_university="Example University",
+                college_name="www.example-college.ac.in",
+                college_url="http://www.example-college.ac.in",
+                source_page_url="https://example.edu/affiliated-colleges",
+                discovered_at="2026-12-08T00:01:00+00:00",
+            ),
+        ]
+
+        class MainCrawler:
+            def __init__(self, source, max_pages, max_depth, groq_extractor=None):
+                self.discovered_institutions = entries
+
+            def crawl(self, urls):
+                return []
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            seeds = root / "seeds.csv"
+            seeds.write_text(
+                "university,title,url,enabled\\n"
+                "Example University,Home,https://example.edu/,true\\n",
+                encoding="utf-8",
+            )
+            output_dir = root / "output"
+            with patch.object(crawler_cli, "AcademicCrawler", MainCrawler), patch.object(
+                crawler_cli,
+                "crawl_discovered_college_sites",
+                return_value=([], {
+                    "directory_sites_discovered": 1,
+                    "college_sites_selected": 0,
+                    "college_sites_fetched_or_attempted": 0,
+                    "college_pages_budgeted": 0,
+                    "college_pages_considered": 0,
+                    "college_pages_fetched": 0,
+                    "college_metadata_extracted": 0,
+                    "college_sites_rejected_by_url_policy": 0,
+                    "college_by_state": {},
+                }),
+            ), redirect_stdout(io.StringIO()):
+                exit_code = crawler_cli.main([
+                    "--seeds", str(seeds),
+                    "--output-dir", str(output_dir),
+                    "--max-pages", "1",
+                    "--max-total-pages", "1",
+                    "--max-college-sites", "0",
+                ])
+
+            with (output_dir / "run_report.json").open(encoding="utf-8") as handle:
+                report = json.load(handle)
+            with (output_dir / "institution_directory.csv").open(
+                encoding="utf-8-sig", newline=""
+            ) as handle:
+                exported_rows = list(csv.DictReader(handle))
+
+        self.assertEqual(exit_code, 0)
+        self.assertEqual(len(exported_rows), 1)
+        self.assertEqual(report["institution_directory_records"], len(exported_rows))
 
     @patch.object(crawler_cli, "validate_url", return_value=True)
     @patch.object(crawler_cli, "AcademicCrawler", FakeCrawler)
