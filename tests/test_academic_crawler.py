@@ -24,6 +24,16 @@ class AcademicCrawlerTests(unittest.TestCase):
         self.assertNotIn("student@example.org", row["evidence_text"])
         self.assertNotIn("9876543210", row["evidence_text"])
 
+    def test_generic_university_pages_are_not_extracted(self):
+        html = """
+        <html><head><title>Bangalore University</title></head>
+        <body><h1>Welcome to the University</h1>
+        <p>Affiliated colleges and higher education information.</p></body></html>
+        """
+        self.assertIsNone(
+            extract_html_metadata(html, "https://university.example.edu/", "Example University")
+        )
+
     def test_skips_merit_and_individual_student_result_pages(self):
         html = "<html><title>Final Merit List</title><h1>Candidate Name and Roll No.</h1></html>"
         self.assertIsNone(extract_html_metadata(html, "https://university.example.edu/merit-list"))
@@ -68,6 +78,48 @@ class AcademicCrawlerTests(unittest.TestCase):
         self.assertFalse(validate_url("https://other.edu/programmes", ["example.edu"], resolve_dns=False))
         self.assertFalse(validate_url("file:///C:/private.pdf", ["example.edu"], resolve_dns=False))
         self.assertFalse(validate_url("http://127.0.0.1/admin", ["127.0.0.1"], resolve_dns=False))
+
+    def test_skips_font_and_archive_assets_without_fetching(self):
+        class FakeSession:
+            def __init__(self):
+                self.calls = 0
+            def get(self, *args, **kwargs):
+                self.calls += 1
+                raise AssertionError("asset URL should not be fetched")
+
+        session = FakeSession()
+        crawler = AcademicCrawler(
+            {"source_id": "test", "institution": "Example University",
+             "allowed_domains": ["university.example.edu"]},
+            session=session, resolve_dns=False, enforce_robots=False,
+        )
+        results = crawler.crawl([
+            "https://university.example.edu/zip/kannada-fonts.zip",
+            "https://university.example.edu/assets/fonts/example.woff2",
+        ])
+        self.assertEqual(session.calls, 0)
+        self.assertEqual(len(results), 2)
+        self.assertTrue(all(row.status == "skipped_non_document_asset" for row in results))
+
+    def test_crawl_reports_fetched_pages_without_metadata(self):
+        class FakeResponse:
+            status_code = 200
+            headers = {"Content-Type": "text/html; charset=utf-8"}
+            content = b"<html><title>Example University</title><h1>Welcome</h1></html>"
+
+        class FakeSession:
+            def get(self, *args, **kwargs):
+                return FakeResponse()
+
+        crawler = AcademicCrawler(
+            {"source_id": "test", "institution": "Example University",
+             "allowed_domains": ["university.example.edu"]},
+            session=FakeSession(), resolve_dns=False, enforce_robots=False,
+        )
+        results = crawler.crawl(["https://university.example.edu/"])
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0].status, "fetched_no_relevant_metadata")
+        self.assertIn("no degree programme", results[0].notes.lower())
 
 
 if __name__ == "__main__":
