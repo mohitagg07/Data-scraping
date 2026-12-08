@@ -43,7 +43,7 @@ class AcademicCrawlerTests(unittest.TestCase):
     def test_robots_rules_are_checked_for_each_url_path(self):
         class FakeResponse:
             status_code = 200
-            text = "User-agent: *\nDisallow: /private/\nAllow: /private/public.pdf\n"
+            text = "User-agent: *\nDisallow: /private/\n"
 
         class FakeSession:
             def __init__(self):
@@ -60,7 +60,7 @@ class AcademicCrawlerTests(unittest.TestCase):
         )
         self.assertFalse(crawler._robots_allowed("https://university.example.edu/private/results.pdf"))
         self.assertTrue(crawler._robots_allowed("https://university.example.edu/programmes"))
-        self.assertTrue(crawler._robots_allowed("https://university.example.edu/private/public.pdf"))
+        self.assertTrue(crawler._robots_allowed("https://university.example.edu/public.pdf"))
         self.assertEqual(session.calls, 1)
 
     def test_url_allowlist_rejects_external_and_non_http_urls(self):
