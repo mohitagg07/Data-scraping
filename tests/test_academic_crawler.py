@@ -43,7 +43,7 @@ class AcademicCrawlerTests(unittest.TestCase):
     def test_robots_rules_are_checked_for_each_url_path(self):
         class FakeResponse:
             status_code = 200
-            text = "User-agent: *\\nDisallow: /private/\\nAllow: /private/public.pdf\\n"
+            text = "User-agent: *\nDisallow: /private/\nAllow: /private/public.pdf\n"
 
         class FakeSession:
             def __init__(self):
