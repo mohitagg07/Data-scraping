@@ -178,7 +178,8 @@ def normalize_record(raw: dict[str, Any], source: dict[str, Any], now: str | Non
         flags.append("institutional_or_role_email_rejected")
     if pick(raw, "mobile_number") and phone_consent and not mobile:
         flags.append("invalid_indian_mobile")
-    if role_type in ROLE_CONTACT_TYPES or ROLE_CONTACT_PATTERN.search(role_type):
+    role_signature = " ".join(part for part in (role_type, job_title.casefold()) if part)
+    if role_type in ROLE_CONTACT_TYPES or ROLE_CONTACT_PATTERN.search(role_signature):
         email = ""
         mobile = ""
         flags.append("institutional_contact_role_rejected")
