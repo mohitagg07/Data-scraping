@@ -80,6 +80,109 @@ class ProspectEngineTests(unittest.TestCase):
         row = normalize_record(raw, self.source)
         self.assertEqual(row["full_name"], "Ria Sharma")
 
+    def test_institution_role_labels_reject_both_personal_contact_channels(self):
+        row = normalize_record(
+            dict(
+                self.good,
+                contact_type="College Office / Placement Cell",
+                email_owner_verified="true",
+                phone_owner_verified="true",
+            ),
+            self.source,
+        )
+        self.assertEqual(row["email"], "")
+        self.assertEqual(row["mobile_number"], "")
+        self.assertIn("institutional_contact_role_rejected", row["quality_flags"])
+
+    def test_client_ready_export_requires_two_verified_channels_and_final_year_evidence(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            inputs = root / "inputs"
+            output = root / "output"
+            inputs.mkdir()
+            good = dict(
+                self.good,
+                email_owner_verified="true",
+                phone_owner_verified="true",
+                degree_level="bachelor",
+                student_status="enrolled",
+                current_year_of_study="final year",
+                final_year_student="true",
+                academic_evidence_reference="https://university.example.edu/academic-record",
+            )
+            not_verified = dict(
+                self.good,
+                full_name="B Student",
+                email="b.student@example.org",
+                mobile_number="9876543211",
+                source_record_id="b-2",
+                email_owner_verified="true",
+                phone_owner_verified="false",
+                degree_level="bachelor",
+                student_status="enrolled",
+                current_year_of_study="final year",
+                final_year_student="true",
+                academic_evidence_reference="https://university.example.edu/record-b",
+            )
+            rows = [good, not_verified]
+            fields = sorted({key for row in rows for key in row})
+            with (inputs / "leads.csv").open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=fields)
+                writer.writeheader()
+                writer.writerows(rows)
+            registry = {"sources": [dict(self.source, path="inputs/leads.csv")]}
+            registry_path = root / "registry.json"
+            registry_path.write_text(json.dumps(registry), encoding="utf-8")
+
+            report = run_pipeline(registry_path, root, output)
+            self.assertEqual(report["client_ready_leads_total"], 1)
+            self.assertEqual(report["client_ready_final_year_bachelors_students_total"], 1)
+
+            with (output / "client_ready_leads.csv").open("r", encoding="utf-8-sig", newline="") as handle:
+                delivered = list(csv.DictReader(handle))
+            self.assertEqual(len(delivered), 1)
+            self.assertEqual(delivered[0]["email"], "a.student@example.org")
+            self.assertEqual(delivered[0]["mobile_number"], "9876543210")
+            self.assertEqual(delivered[0]["lead_type"], "final_year_bachelors_student")
+
+    def test_working_professional_requires_job_title_company_and_verified_contacts(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            inputs = root / "inputs"
+            output = root / "output"
+            inputs.mkdir()
+            professional = dict(
+                self.good,
+                full_name="C Professional",
+                email="c.professional@example.org",
+                mobile_number="9876543212",
+                degree="",
+                college_name="",
+                university="",
+                graduation_year="",
+                job_title="Junior Data Analyst",
+                company_name="Example Analytics Ltd",
+                employment_status="employed",
+                email_owner_verified="true",
+                phone_owner_verified="true",
+            )
+            fields = list(professional.keys())
+            with (inputs / "leads.csv").open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=fields)
+                writer.writeheader()
+                writer.writerow(professional)
+            registry = {"sources": [dict(self.source, path="inputs/leads.csv")]}
+            registry_path = root / "registry.json"
+            registry_path.write_text(json.dumps(registry), encoding="utf-8")
+
+            report = run_pipeline(registry_path, root, output)
+            self.assertEqual(report["client_ready_working_professionals_total"], 1)
+            with (output / "client_ready_professional_leads.csv").open("r", encoding="utf-8-sig", newline="") as handle:
+                delivered = list(csv.DictReader(handle))
+            self.assertEqual(len(delivered), 1)
+            self.assertEqual(delivered[0]["lead_type"], "working_professional")
+            self.assertEqual(delivered[0]["company_name"], "Example Analytics Ltd")
+
     def test_role_mailbox_is_never_a_student_email(self):
         row = normalize_record(dict(self.good, email="admissions@college.edu"), self.source)
         self.assertEqual(row["email"], "")
