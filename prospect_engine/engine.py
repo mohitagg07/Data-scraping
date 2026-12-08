@@ -602,14 +602,17 @@ def run_pipeline(registry_path: Path, base_dir: Path, output_dir: Path) -> dict[
     final_year_students = [
         r for r in fully_verified
         if r.get("record_type") == "student"
-        and bool(r.get("final_year_student"))
+        and truthy(r.get("final_year_student"))
         and bool(re.search(
             r"\b(?:bachelor'?s?|undergraduate|under-graduate|ug)\b",
             r.get("degree_level", ""),
             re.IGNORECASE,
         ))
         and bool(r.get("academic_evidence_reference"))
-        and r.get("student_status", "") in {"enrolled", "current student", "currently enrolled", "studying"}
+        and r.get("student_status", "") in {
+            "enrolled", "current student", "currently enrolled", "studying",
+            "currently studying", "active enrolment", "active enrollment",
+        }
     ]
     working_professionals = [
         r for r in fully_verified
@@ -617,7 +620,9 @@ def run_pipeline(registry_path: Path, base_dir: Path, output_dir: Path) -> dict[
         and bool(r.get("job_title"))
         and bool(r.get("company_name"))
         and r.get("employment_status", "") in {
-            "employed", "working", "currently employed", "self-employed", "freelancer"
+            "employed", "working", "currently employed", "currently working",
+            "self-employed", "freelancer", "working professional",
+            "intern", "internship", "full-time", "part-time",
         }
     ]
     client_ready = final_year_students + working_professionals
