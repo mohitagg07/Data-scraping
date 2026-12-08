@@ -17,7 +17,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--seeds", default="config/source_seeds.csv")
     parser.add_argument("--output-dir", default="output/academic_research")
-    parser.add_argument("--max-pages", type=int, default=80)
+    parser.add_argument(
+        "--max-pages", type=int, default=40,
+        help="Maximum URLs visited per university/source (before the global budget).",
+    )
+    parser.add_argument(
+        "--max-total-pages", type=int, default=1800,
+        help="Global URL-visit budget shared fairly across configured universities.",
+    )
     parser.add_argument("--max-depth", type=int, default=2)
     parser.add_argument("--use-groq", action="store_true")
     args = parser.parse_args(argv)
@@ -29,17 +36,38 @@ def main(argv: list[str] | None = None) -> int:
 
     groq = GroqMetadataExtractor() if args.use_groq else None
     grouped = load_seeds(seed_path)
+    if args.max_pages < 1 or args.max_total_pages < 1:
+        parser.error("--max-pages and --max-total-pages must both be positive integers.")
     results = []
-    for source_id, source in grouped.items():
+    source_items = list(grouped.items())
+    source_count = len(source_items)
+    if source_count and args.max_total_pages < source_count:
+        parser.error(
+            f"--max-total-pages must be at least the {source_count} configured university sources "
+            "so every source receives a crawl budget."
+        )
+
+    # Allocate the global budget evenly. This prevents the first few universities
+    # from consuming the entire crawl while later states receive no coverage.
+    base_budget, remainder = divmod(args.max_total_pages, max(1, source_count))
+    allocated_total = 0
+    for index, (source_id, source) in enumerate(source_items):
+        per_source_budget = min(
+            args.max_pages,
+            base_budget + (1 if index < remainder else 0),
+        )
+        allocated_total += per_source_budget
         logging.info(
-            "Crawling %s (%d seeds, domains=%s)",
+            "Crawling %s | state=%s (%d seeds, budget=%d, domains=%s)",
             source_id,
+            source.get("state") or "unspecified",
             len(source["seed_urls"]),
+            per_source_budget,
             ",".join(source["allowed_domains"]),
         )
         crawler = AcademicCrawler(
             source,
-            max_pages=args.max_pages,
+            max_pages=per_source_budget,
             max_depth=args.max_depth,
             groq_extractor=groq,
         )
@@ -51,11 +79,20 @@ def main(argv: list[str] | None = None) -> int:
 
     status_counts = Counter(result.status for result in results)
     source_counts: dict[str, Counter] = defaultdict(Counter)
+    state_counts: dict[str, Counter] = defaultdict(Counter)
     for result in results:
         source_counts[result.source_id][result.status] += 1
+        state_counts[result.state or "unspecified"][result.status] += 1
 
     summary = {
         "sources_configured": len(grouped),
+        "states_configured": sorted({
+            str(source.get("state") or "unspecified")
+            for source in grouped.values()
+        }),
+        "max_pages_per_source": args.max_pages,
+        "max_total_pages_budget": args.max_total_pages,
+        "allocated_page_budget": allocated_total,
         "urls_considered": len(results),
         "pages_fetched": (
             status_counts["metadata_extracted"]
@@ -67,6 +104,10 @@ def main(argv: list[str] | None = None) -> int:
         "metadata_errors": status_counts["metadata_error"],
         "skipped_or_unavailable": status_counts["skipped_or_unavailable"],
         "skipped_non_document_assets": status_counts["skipped_non_document_asset"],
+        "by_state": {
+            state: dict(counts)
+            for state, counts in sorted(state_counts.items())
+        },
         "by_source": {
             source_id: dict(counts)
             for source_id, counts in sorted(source_counts.items())
