@@ -167,6 +167,48 @@ class AcademicCrawlerTests(unittest.TestCase):
         self.assertEqual(row["document_type"], "academic_calendar")
         self.assertEqual(row["academic_years"], ["2022-2023", "2023-2024"])
 
+
+    def test_mission_and_recruitment_pages_are_not_academic_year_evidence(self):
+        mission = """
+        <html><head><title>Mission and Vision</title></head><body>
+        <main><h1>Academic Year 2025-2026</h1>
+        <p>Our mission is to support educational excellence.</p></main>
+        </body></html>
+        """
+        recruitment = """
+        <html><head><title>Recruitment Notification</title></head><body>
+        <main><h1>Academic Year 2026-2031</h1>
+        <p>Recruitment for administrative positions.</p></main>
+        </body></html>
+        """
+        self.assertIsNone(extract_html_metadata(
+            mission,
+            "https://university.example.edu/about-us/mission-vision.html",
+            "Example University",
+        ))
+        self.assertIsNone(extract_html_metadata(
+            recruitment,
+            "https://university.example.edu/ANGRU/Recruitment_Notification_2021.aspx",
+            "Example University",
+        ))
+
+    def test_programme_detail_does_not_import_other_degree_links(self):
+        html = """
+        <html><head><title>B.Sc. Psychology (Hons)</title></head><body>
+        <main><h1>B.Sc. Psychology (Hons)</h1>
+        <a href="/bba">BBA</a>
+        <a href="/bca">BCA</a>
+        <a href="/bcom">B.Com</a>
+        </main></body></html>
+        """
+        row = extract_html_metadata(
+            html,
+            "https://university.example.edu/program/b-sc-psychology-hons/",
+            "Example University",
+        )
+        self.assertIsNotNone(row)
+        self.assertEqual(row["programmes"], ["BSc"])
+
     def test_law_college_page_is_not_misclassified_as_affiliated_directory(self):
         html = """
         <html><head><title>University Law College</title></head>
@@ -412,6 +454,59 @@ class AcademicCrawlerTests(unittest.TestCase):
         self.assertEqual(len(crawler.discovered_institutions), 2)
         self.assertEqual(crawler.discovered_institutions[0].state, "Andhra Pradesh")
 
+
+    def test_homepage_heading_does_not_make_whole_homepage_a_directory(self):
+        crawler = AcademicCrawler(
+            {
+                "source_id": "annamalai_university",
+                "state": "Tamil Nadu",
+                "institution": "Annamalai University",
+                "allowed_domains": ["annamalaiuniversity.ac.in"],
+            },
+            resolve_dns=False,
+            enforce_robots=False,
+        )
+        html = b"""
+        <html><head><title>Annamalai University</title></head><body>
+          <main><h1>Affiliated Colleges</h1>
+            <a href="https://fake-college.example.edu/">Example Arts College</a>
+          </main>
+        </body></html>
+        """
+        crawler._collect_institution_links(
+            html,
+            "https://www.annamalaiuniversity.ac.in/",
+        )
+        self.assertEqual(crawler.discovered_institutions, [])
+
+    def test_domain_only_accessibility_resource_links_are_not_colleges(self):
+        crawler = AcademicCrawler(
+            {
+                "source_id": "bengaluru_city_university",
+                "state": "Karnataka",
+                "institution": "Bengaluru City University",
+                "allowed_domains": ["bcu.karnataka.gov.in"],
+            },
+            resolve_dns=False,
+            enforce_robots=False,
+        )
+        html = b"""
+        <html><head><title>List of Affiliated Colleges</title></head><body>
+          <main><h1>Affiliated Colleges</h1>
+            <a href="https://www.nvda-project.org/">http://www.nvda-project.org/</a>
+            <a href="https://www.freedomscientific.com/">http://www.freedomscientific.com</a>
+            <a href="https://www.gwmicro.com/">http://www.gwmicro.com/</a>
+            <a href="https://www.satogo.com/">http://www.satogo.com/</a>
+            <a href="https://webinsight.cs.washington.edu/">webinsight.cs.washington.edu</a>
+          </main>
+        </body></html>
+        """
+        crawler._collect_institution_links(
+            html,
+            "https://bcu.karnataka.gov.in/26/affiliated-colleges/en",
+        )
+        self.assertEqual(crawler.discovered_institutions, [])
+
     def test_directory_extractor_ignores_embedded_navigation_and_non_directory_pages(self):
         crawler = AcademicCrawler(
             {
@@ -505,11 +600,12 @@ class AcademicCrawlerTests(unittest.TestCase):
         ]
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / "institution_directory.csv"
-            write_institution_directory(output, entries)
+            written_count = write_institution_directory(output, entries)
             with output.open(encoding="utf-8-sig", newline="") as handle:
                 rows = list(csv.DictReader(handle))
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["college_name"], "Example College of Arts and Science")
+        self.assertEqual(written_count, 1)
 
     def test_repository_seed_registry_covers_all_four_southern_states(self):
         seed_path = Path(__file__).resolve().parent.parent / "config" / "source_seeds.csv"
