@@ -12,7 +12,6 @@ from datetime import datetime, timezone
 from hashlib import sha256
 from io import BytesIO
 import ipaddress
-import json
 import logging
 from pathlib import Path
 import re
@@ -29,6 +28,13 @@ from bs4 import BeautifulSoup
 LOG = logging.getLogger("academic_crawler")
 USER_AGENT = "AcademicMetadataResearchBot/1.0 (+respectful public academic metadata research)"
 DISALLOWED_DOMAINS = {"linkedin.com", "naukri.com", "indeed.com"}
+IGNORED_ASSET_EXTENSIONS = {
+    ".zip", ".rar", ".7z", ".tar", ".gz",
+    ".ttf", ".otf", ".woff", ".woff2", ".eot",
+    ".css", ".js", ".mjs",
+    ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico",
+    ".mp3", ".mp4", ".avi", ".mov", ".webm",
+}
 BLOCKED_PATH = re.compile(
     r"(?:merit[-_ ]?list|rank[-_ ]?list|student[-_ ]?list|students?[-_/]|candidate[-_ ]?list|"
     r"individual[-_ ]?result|marks[-_ ]?list|admit[-_ ]?card|hall[-_ ]?ticket|"
@@ -122,6 +128,11 @@ def validate_url(url: str, allowed_domains: list[str], resolve_dns: bool = True)
     return True
 
 
+def _is_ignored_asset(url: str) -> bool:
+    suffix = Path(urlparse(url).path.lower()).suffix
+    return suffix in IGNORED_ASSET_EXTENSIONS
+
+
 def extract_programmes(text: str) -> list[str]:
     found = [name for name, pattern in PROGRAMMES.items() if pattern.search(text or "")]
     return sorted(found)
@@ -143,6 +154,19 @@ def _blocked_document(url: str, text: str) -> bool:
     return bool(BLOCKED_PATH.search(url) or BLOCKED_CONTENT.search(text[:12000]))
 
 
+def _document_type(text: str, programmes: list[str], years: list[str]) -> str:
+    lowered = (text or "").lower()
+    if "affiliated college" in lowered and re.search(r"\b(list|directory|college)\b", lowered):
+        return "affiliated_college_directory"
+    if re.search(r"\b(academic|examination|semester)\s+calendar\b", lowered):
+        return "academic_calendar"
+    if programmes:
+        return "programme_catalogue"
+    if years:
+        return "academic_year_reference"
+    return "other"
+
+
 def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> dict[str, Any] | None:
     soup = BeautifulSoup(html, "html.parser")
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
@@ -156,18 +180,22 @@ def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> di
     structural_text = " ".join([title, description, *headings])
     if _blocked_document(url, structural_text):
         return None
+
     clean = _safe_text(structural_text)
     programmes = extract_programmes(clean)
     years = extract_years(clean)
-    if not programmes and not years and not re.search(r"\b(?:affiliated colleges?|university|undergraduate|degree programme|course catalogue)\b", clean, re.I):
+
+    # A generic mention of "university", "course" or "affiliated colleges"
+    # is not enough to count a page as a successful academic extraction.
+    if not programmes and not years:
         return None
+
     safe_headings = []
     if programmes:
         safe_headings.append("Degree programmes: " + ", ".join(programmes))
     if years:
         safe_headings.append("Academic years: " + ", ".join(years))
     safe_title = f"{institution_hint} academic page" if institution_hint else "Academic page"
-    # Persist and send to Groq only canonical metadata tokens, never raw headings.
     safe_evidence = " | ".join(safe_headings)
     return {
         "title": safe_title[:120],
@@ -175,7 +203,7 @@ def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> di
         "institution": institution_hint,
         "programmes": programmes,
         "academic_years": years,
-        "document_type": "other",
+        "document_type": _document_type(clean, programmes, years),
         "evidence_text": safe_evidence,
     }
 
@@ -188,27 +216,30 @@ def extract_pdf_metadata(pdf_bytes: bytes, url: str, institution_hint: str = "")
         LOG.warning("Could not parse PDF %s: %s", url, exc)
         return None
 
-    # Skip entire documents that look like individual student result/merit files.
     first_text = "\n".join(page_texts[:3])
     if _blocked_document(url, first_text):
         return None
 
-    # Only retain lines that describe programme/catalogue/year metadata.
-    # Individual names and contact details are never output or sent to Groq.
     candidate_lines = []
     for line in first_text.splitlines():
         clean = _safe_text(line)
-        if len(clean) > 220:
+        if len(clean) > 220 or EMAIL_RE.search(line) or PHONE_RE.search(line):
             continue
-        if EMAIL_RE.search(line) or PHONE_RE.search(line):
-            continue
-        if re.search(r"\b(?:B\.?A|B\.?Sc|B\.?Com|BBA|BCA|B\.?Tech|B\.?Voc|Bachelor|programme|program|course|academic year|affiliated college|university)\b", clean, re.I):
+        if re.search(
+            r"\b(?:B\.?A|B\.?Sc|B\.?Com|BBA|BCA|B\.?Tech|B\.?Voc|Bachelor|"
+            r"programme|program|course|academic year|academic calendar|"
+            r"affiliated college|university)\b",
+            clean,
+            re.I,
+        ):
             candidate_lines.append(clean)
+
     structural = " ".join(candidate_lines[:60])
     programmes = extract_programmes(structural)
     years = extract_years(structural)
-    if not programmes and not years and not re.search(r"\b(?:affiliated colleges?|university|undergraduate|degree programme|course catalogue)\b", structural, re.I):
+    if not programmes and not years:
         return None
+
     safe_headings = []
     if programmes:
         safe_headings.append("Degree programmes: " + ", ".join(programmes))
@@ -221,7 +252,7 @@ def extract_pdf_metadata(pdf_bytes: bytes, url: str, institution_hint: str = "")
         "institution": institution_hint,
         "programmes": programmes,
         "academic_years": years,
-        "document_type": "other",
+        "document_type": _document_type(structural, programmes, years),
         "evidence_text": safe_evidence,
     }
 
@@ -271,7 +302,6 @@ class AcademicCrawler:
                     parser.parse(response.text.splitlines())
                     self._robots_cache[origin] = parser
                 else:
-                    # Fail closed on rate limits, server errors and ambiguous responses.
                     self._robots_cache[origin] = False
             except requests.RequestException:
                 self._robots_cache[origin] = False
@@ -318,11 +348,37 @@ class AcademicCrawler:
         return None
 
     def _metadata(self, content: bytes, content_type: str, url: str) -> dict[str, Any] | None:
-        if "pdf" in content_type or url.lower().endswith(".pdf"):
+        if "pdf" in content_type or urlparse(url).path.lower().endswith(".pdf"):
             return extract_pdf_metadata(content, url, self.institution)
         if "html" in content_type or content_type.startswith("text/") or not content_type:
             return extract_html_metadata(content.decode("utf-8", errors="replace"), url, self.institution)
         return None
+
+    def _result(
+        self,
+        url: str,
+        status: str,
+        *,
+        title: str = "",
+        document_type: str = "unknown",
+        programmes: str = "",
+        academic_years: str = "",
+        digest: str = "",
+        notes: str = "",
+    ) -> CrawlResult:
+        return CrawlResult(
+            self.source_id,
+            self.institution,
+            title,
+            url,
+            document_type,
+            programmes,
+            academic_years,
+            datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            digest,
+            status,
+            notes,
+        )
 
     def crawl(self, seed_urls: list[str]) -> list[CrawlResult]:
         queue = deque((url, 0) for url in seed_urls)
@@ -337,19 +393,30 @@ class AcademicCrawler:
             if BLOCKED_PATH.search(url):
                 continue
             seen.add(url)
+
+            if _is_ignored_asset(url):
+                results.append(self._result(
+                    url,
+                    "skipped_non_document_asset",
+                    notes="Static asset/archive skipped; it is not an HTML page or supported PDF.",
+                ))
+                continue
+
             fetched = self._fetch(url)
             if not fetched:
-                results.append(CrawlResult(
-                    self.source_id, self.institution, "", url, "unknown", "", "",
-                    datetime.now(timezone.utc).isoformat(timespec="seconds"), "", "skipped_or_unavailable",
+                results.append(self._result(
+                    url,
+                    "skipped_or_unavailable",
+                    notes="Request blocked by robots policy, unavailable, redirected outside the allowlist, or failed.",
                 ))
                 continue
 
             content, content_type, final_url = fetched
             digest = sha256(content).hexdigest()
             metadata = self._metadata(content, content_type, final_url)
+
             if metadata:
-                document_type = "other"
+                document_type = metadata["document_type"]
                 if self.groq_extractor:
                     try:
                         classification = self.groq_extractor.classify(
@@ -359,35 +426,43 @@ class AcademicCrawler:
                             metadata["programmes"],
                             metadata["academic_years"],
                         )
-                        if classification:
+                        if classification and classification.get("document_type"):
                             document_type = classification["document_type"]
                     except Exception as exc:
                         LOG.warning("Groq fallback for %s: %s", final_url, exc)
-                results.append(CrawlResult(
-                    self.source_id,
-                    self.institution,
-                    metadata["title"],
+
+                results.append(self._result(
                     final_url,
-                    document_type,
-                    ";".join(metadata["programmes"]),
-                    ";".join(metadata["academic_years"]),
-                    datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                    digest,
                     "metadata_extracted",
+                    title=metadata["title"],
+                    document_type=document_type,
+                    programmes=";".join(metadata["programmes"]),
+                    academic_years=";".join(metadata["academic_years"]),
+                    digest=digest,
+                    notes="At least one degree programme or academic-year token was extracted.",
+                ))
+            else:
+                results.append(self._result(
+                    final_url,
+                    "fetched_no_relevant_metadata",
+                    document_type="html" if "html" in content_type else ("pdf" if "pdf" in content_type else "other"),
+                    digest=digest,
+                    notes="Fetched successfully, but no degree programme or academic-year evidence was found.",
                 ))
 
             if depth >= self.max_depth or "pdf" in content_type or final_url.lower().endswith(".pdf"):
                 continue
+            if not ("html" in content_type or content_type.startswith("text/") or not content_type):
+                continue
+
             soup = BeautifulSoup(content, "html.parser")
             for anchor in soup.find_all("a", href=True):
-                child = urljoin(final_url, anchor["href"])
-                child = urldefrag(child)[0]
+                child = urldefrag(urljoin(final_url, anchor["href"]))[0]
                 label = anchor.get_text(" ", strip=True)
-                if BLOCKED_PATH.search(child) or BLOCKED_CONTENT.search(label):
+                if BLOCKED_PATH.search(child) or BLOCKED_CONTENT.search(label) or _is_ignored_asset(child):
                     continue
-                if validate_url(child, self.allowed_domains, self.resolve_dns):
-                    if child not in seen:
-                        queue.append((child, depth + 1))
+                if validate_url(child, self.allowed_domains, self.resolve_dns) and child not in seen:
+                    queue.append((child, depth + 1))
         return results
 
 
@@ -410,7 +485,7 @@ def load_seeds(path: Path) -> dict[str, dict[str, Any]]:
                 continue
             url = str(row.get("url") or "").strip()
             host = urlparse(url).hostname or ""
-            if not host or BLOCKED_PATH.search(url):
+            if not host or BLOCKED_PATH.search(url) or _is_ignored_asset(url):
                 continue
             source_id = re.sub(r"[^a-z0-9_-]+", "_", str(row.get("university") or "source").lower()).strip("_")
             source = grouped.setdefault(source_id, {
