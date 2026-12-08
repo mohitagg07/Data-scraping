@@ -67,6 +67,7 @@ CALENDAR_YEAR_RE = re.compile(r"\b20(?:2[0-9]|3[0-9])\b")
 @dataclass
 class CrawlResult:
     source_id: str
+    state: str
     institution: str
     title: str
     url: str
@@ -380,6 +381,7 @@ class AcademicCrawler:
     ):
         self.source = source
         self.source_id = str(source.get("source_id") or "academic_source")
+        self.state = str(source.get("state") or "")
         self.institution = str(source.get("institution") or source.get("university") or "")
         self.allowed_domains = [str(x).lower() for x in source.get("allowed_domains", []) if str(x).strip()]
         self.max_pages = max(1, min(int(max_pages), 500))
@@ -476,6 +478,7 @@ class AcademicCrawler:
     ) -> CrawlResult:
         return CrawlResult(
             self.source_id,
+            self.state,
             self.institution,
             title,
             url,
@@ -596,6 +599,11 @@ def write_results(path: Path, results: list[CrawlResult]) -> None:
 
 
 def load_seeds(path: Path) -> dict[str, dict[str, Any]]:
+    """Load official academic seed URLs grouped by state and institution.
+
+    Older four-column seed files remain compatible. The optional state column
+    is used for regional coverage reporting and fair per-institution budgets.
+    """
     import csv
 
     grouped: dict[str, dict[str, Any]] = {}
@@ -607,14 +615,28 @@ def load_seeds(path: Path) -> dict[str, dict[str, Any]]:
             host = urlparse(url).hostname or ""
             if not host or BLOCKED_PATH.search(url) or _is_ignored_asset(url):
                 continue
-            source_id = re.sub(r"[^a-z0-9_-]+", "_", str(row.get("university") or "source").lower()).strip("_")
+
+            state = str(row.get("state") or "").strip()
+            institution = str(row.get("university") or row.get("institution") or "source").strip()
+            slug_state = re.sub(r"[^a-z0-9_-]+", "_", state.lower()).strip("_")
+            slug_institution = re.sub(
+                r"[^a-z0-9_-]+", "_", institution.lower()
+            ).strip("_")
+            source_id = "_".join(part for part in (slug_state, slug_institution) if part) or "source"
+
             source = grouped.setdefault(source_id, {
                 "source_id": source_id,
-                "institution": str(row.get("university") or ""),
+                "state": state,
+                "institution": institution,
                 "allowed_domains": [],
                 "seed_urls": [],
             })
-            if host not in source["allowed_domains"]:
-                source["allowed_domains"].append(host)
-            source["seed_urls"].append(url)
+            # Store the registrable-looking root as the allowlist entry so both
+            # www.example.edu and example.edu can be reached, while staying on
+            # the same institution-controlled domain.
+            base_host = host.lower().removeprefix("www.")
+            if base_host not in source["allowed_domains"]:
+                source["allowed_domains"].append(base_host)
+            if url not in source["seed_urls"]:
+                source["seed_urls"].append(url)
     return grouped
