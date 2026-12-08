@@ -85,6 +85,19 @@ def _safe_text(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip()
 
 
+def _safe_node_attribute(node: Any, name: str) -> str:
+    """Read a BeautifulSoup attribute safely, including malformed Tags with attrs=None."""
+    attributes = getattr(node, "attrs", None)
+    if not isinstance(attributes, dict):
+        return ""
+    value = attributes.get(name)
+    if value is None:
+        return ""
+    if isinstance(value, (list, tuple, set)):
+        return " ".join(str(item) for item in value if item is not None)
+    return str(value)
+
+
 def _allowed_host(host: str, allowed_domains: list[str]) -> bool:
     host = (host or "").lower().rstrip(".")
     return any(host == d.lower().rstrip(".") or host.endswith("." + d.lower().rstrip(".")) for d in allowed_domains)
@@ -208,7 +221,7 @@ def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> di
     soup = BeautifulSoup(html, "html.parser")
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
     meta = soup.find("meta", attrs={"name": re.compile("description", re.I)})
-    description = str(meta.get("content", "")) if meta else ""
+    description = _safe_node_attribute(meta, "content") if meta else ""
 
     # Prefer semantic/main-content containers; otherwise use the body after
     # removing global navigation, headers, footers and sidebars. University
@@ -233,8 +246,8 @@ def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> di
         node.decompose()
     for node in list(content_soup.find_all(True)):
         marker = " ".join([
-            str(node.get("id") or ""),
-            " ".join(str(value) for value in (node.get("class") or [])),
+            _safe_node_attribute(node, "id"),
+            _safe_node_attribute(node, "class"),
         ]).lower()
         if re.search(r"(?:^|[-_ ])(?:breadcrumb|sidebar|main-nav|primary-nav|navigation|mega-menu)(?:$|[-_ ])", marker):
             node.decompose()
@@ -508,7 +521,19 @@ class AcademicCrawler:
 
             content, content_type, final_url = fetched
             digest = sha256(content).hexdigest()
-            metadata = self._metadata(content, content_type, final_url)
+            try:
+                metadata = self._metadata(content, content_type, final_url)
+            except Exception as exc:
+                # One malformed/unexpected HTML structure must not terminate a batch crawl.
+                LOG.exception("Metadata extraction failed for %s", final_url)
+                results.append(self._result(
+                    final_url,
+                    "metadata_error",
+                    document_type="html" if "html" in content_type else "document",
+                    digest=digest,
+                    notes=f"Metadata extraction failed: {type(exc).__name__}",
+                ))
+                continue
 
             if metadata:
                 document_type = metadata["document_type"]
