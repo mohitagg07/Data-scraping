@@ -57,9 +57,14 @@ def main(argv: list[str] | None = None) -> int:
     summary = {
         "sources_configured": len(grouped),
         "urls_considered": len(results),
-        "pages_fetched": status_counts["metadata_extracted"] + status_counts["fetched_no_relevant_metadata"],
+        "pages_fetched": (
+            status_counts["metadata_extracted"]
+            + status_counts["fetched_no_relevant_metadata"]
+            + status_counts["metadata_error"]
+        ),
         "metadata_extracted": status_counts["metadata_extracted"],
         "fetched_without_relevant_metadata": status_counts["fetched_no_relevant_metadata"],
+        "metadata_errors": status_counts["metadata_error"],
         "skipped_or_unavailable": status_counts["skipped_or_unavailable"],
         "skipped_non_document_assets": status_counts["skipped_non_document_asset"],
         "by_source": {
