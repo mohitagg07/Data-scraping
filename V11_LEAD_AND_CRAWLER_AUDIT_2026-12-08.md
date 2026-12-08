@@ -35,6 +35,14 @@ The example `config/source_registry.example.json` has all three source examples 
 
 The V11 importer accepts CSV, JSONL, authorised LinkedIn Lead Gen responses, and authorised Apify datasets. It does not import Excel workbooks directly. Each workbook sheet would first need to be exported to a separate CSV; conversion does not supply consent or usage rights.
 
+## Regional discovery expansion
+
+The V11 branch now has 100 configured academic-source seed URLs across Karnataka (31), Tamil Nadu (26), Kerala (21), and Andhra Pradesh (22). They cover official state university directories, university roots, undergraduate programme pages and selected affiliated-college directories. Seed counts are URL counts, not numbers of universities or colleges, and the coverage is a regional starting set rather than an exhaustive statewide census.
+
+The crawler now has a balanced global page budget (`--max-total-pages`) and state-level reporting. Where an official affiliation page provides college hyperlinks, it can write an `institution_directory.csv` with institution names, official site URLs and source-page provenance. External college websites are recorded as links and are not automatically crawled in that run. This output contains no personal contacts.
+
+The crawler remains intentionally limited to academic metadata and official institution-directory links. It must not be repurposed to harvest student personal names, private phone numbers or personal email addresses from public lists. Genuine student contacts must enter through a purpose-authorized, consented source.
+
 ## Client workbook findings
 
 The uploaded workbook contains five tabs:
@@ -59,7 +67,7 @@ V11 currently calls a record a `student` when degree, college, university and gr
 - The pasted command uses `--max-pages 40 --max-depth 1`; this is a bounded crawl, not exhaustive coverage of all source pages.
 - The seed file is only the configured official-source list. A seed URL is not itself evidence that a page was fetched or that a personal contact exists.
 - The 34 tests in the pasted terminal output passed before the live crawl, but the live crawl then failed. Passing unit tests did not cover a Tag with `attrs=None`; two new crawler tests now cover that gap.
-- The repository has no GitHub Actions workflow on the V11 branch. The new tests have been added but could not be executed in this environment. No live crawl was run here.
+- A GitHub Actions workflow has now been added/extended to run the Python test suite for `fix/**` pushes and pull requests targeting `refactor/**`. The first run on the initial parser fix exposed one remaining CSS-selector failure on a Tag with `attrs=None`; the parser was then changed to use safe attribute iteration instead of CSS selectors. A subsequent CI run is in progress for the updated branch. No live crawl was run here.
 - The V11 base branch is a different line from the legacy V10/V10.7 main branch. The separate V10.7 fixes were committed to a different audit PR and should not be mistaken for changes in this V11 fix PR.
 
 ## Data-handling result
