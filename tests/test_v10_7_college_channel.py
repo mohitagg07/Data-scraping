@@ -62,6 +62,21 @@ class TestCollegePartnershipChannel(unittest.TestCase):
         self.assertEqual(first_row["priority_tier"], "TIER_1_TOP_PRIORITY_VERIFIED_TPO")
         self.assertEqual(first_row["verification_status"], "VERIFIED_OFFICIAL")
 
+    def test_03b_unverified_and_government_contacts_do_not_export_generated_emails(self) -> None:
+        """Generated email patterns must never be represented as published contacts."""
+        df = pd.read_csv(self.engine.prospects_csv).fillna("")
+        unverified = df[df["verification_status"] == "UNVERIFIED"]
+        self.assertGreater(len(unverified), 0)
+        self.assertTrue((unverified["published_institutional_email"] == "").all())
+
+        government = df[
+            df["exact_evidence_supporting_contact"].str.contains(
+                "No direct college TPO email", case=False, na=False
+            )
+        ]
+        self.assertGreater(len(government), 0)
+        self.assertTrue((government["published_institutional_email"] == "").all())
+
     def test_04_lead_potential_and_zero_actual_records(self) -> None:
         """Requirement: Zero actual student records received; published enrollment distinguished from unknown."""
         df = pd.read_csv(self.engine.prospects_csv)
