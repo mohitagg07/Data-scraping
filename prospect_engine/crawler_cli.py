@@ -253,7 +253,7 @@ def main(argv: list[str] | None = None) -> int:
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     write_results(output_dir / "academic_sources.csv", results)
-    write_institution_directory(
+    institution_directory_records = write_institution_directory(
         output_dir / "institution_directory.csv", institution_entries
     )
 
@@ -298,10 +298,7 @@ def main(argv: list[str] | None = None) -> int:
             source_id: dict(counts)
             for source_id, counts in sorted(source_counts.items())
         },
-        "institution_directory_records": len({
-            (entry.college_name.casefold(), entry.college_url.rstrip("/").casefold())
-            for entry in institution_entries
-        }),
+        "institution_directory_records": institution_directory_records,
         "institution_directory_output": str(output_dir / "institution_directory.csv"),
         "personal_names_contacts_or_student_identifiers_collected": 0,
         "output": str(output_dir / "academic_sources.csv"),
