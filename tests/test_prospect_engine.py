@@ -183,6 +183,48 @@ class ProspectEngineTests(unittest.TestCase):
             self.assertEqual(delivered[0]["lead_type"], "working_professional")
             self.assertEqual(delivered[0]["company_name"], "Example Analytics Ltd")
 
+    def test_office_manager_is_not_mistaken_for_a_college_office_contact(self):
+        row = normalize_record(
+            dict(
+                self.good,
+                full_name="Office Manager Person",
+                degree="",
+                college_name="",
+                university="",
+                graduation_year="",
+                job_title="Office Manager",
+                company_name="Example Services Ltd",
+                employment_status="employed",
+                email_owner_verified="true",
+                phone_owner_verified="true",
+            ),
+            self.source,
+        )
+        self.assertEqual(row["record_type"], "professional")
+        self.assertEqual(row["email"], "a.student@example.org")
+        self.assertEqual(row["mobile_number"], "9876543210")
+        self.assertNotIn("institutional_contact_role_rejected", row["quality_flags"])
+
+    def test_placement_officer_job_title_is_not_a_student_or_person_contact(self):
+        row = normalize_record(
+            dict(
+                self.good,
+                degree="",
+                college_name="",
+                university="",
+                graduation_year="",
+                job_title="Placement Officer",
+                company_name="Example College",
+                employment_status="employed",
+                email_owner_verified="true",
+                phone_owner_verified="true",
+            ),
+            self.source,
+        )
+        self.assertEqual(row["email"], "")
+        self.assertEqual(row["mobile_number"], "")
+        self.assertIn("institutional_contact_role_rejected", row["quality_flags"])
+
     def test_role_mailbox_is_never_a_student_email(self):
         row = normalize_record(dict(self.good, email="admissions@college.edu"), self.source)
         self.assertEqual(row["email"], "")
