@@ -20,7 +20,9 @@ A small, auditable Python project for public academic-source discovery and autho
 
 The academic crawler is **not a personal-contact scraper**. It does not extract student names, personal email addresses, mobile numbers, roll numbers or individual result records from public pages/PDFs. It also does not scrape LinkedIn profiles, Naukri/Resdex resumes, private groups or student portals.
 
-The academic crawler's seed set includes official BCU and Bangalore University undergraduate syllabus/course pages and other public university pages. It excludes global navigation when extracting page evidence, identifies postgraduate calendars separately, and does not interpret AQAR/IQAC reporting periods as graduate years. Add further official domains only after checking their terms and robots policy.
+The academic crawler's seed registry currently contains 100 official university/state-directory URLs across four southern states: Karnataka (31), Tamil Nadu (26), Kerala (21), and Andhra Pradesh (22). These are seed URLs, not a claim that every institution in each state has been exhaustively indexed. The registry includes state university directories, university homepages, undergraduate syllabus/course pages, and selected affiliated-college directory pages. It follows only configured institution domains, respects `robots.txt`, and applies a fair global page budget so early sources cannot consume the entire crawl. It excludes global navigation when extracting page evidence, identifies postgraduate calendars separately, and does not interpret AQAR/IQAC reporting periods as graduate years. Add further official sources only after checking their terms and robots policy.
+
+The regional seed list is informed by official sources including the [Government of Karnataka university links directory](https://padakanaja.karnataka.gov.in/major_links), [Tamil Nadu Lok Bhavan state-university list](https://lokbhavan.tn.gov.in/univerisites-in-tamil-nadu/), [Kerala Higher Education Department university directory](https://highereducation.kerala.gov.in/index.php/universities), [University of Kerala affiliated-college directory](https://www.keralauniversity.ac.in/affiliated-colleges), [University of Calicut affiliated-college list](https://www.cuonline.uoc.ac.in/college-list), and [Andhra Pradesh Department of Technical Education](https://dteapengg.in/).
 
 The contact importer accepts only datasets whose documented rights permit MBA marketing and transfer to the named client, plus record-level consent for the relevant contact channels. A syntactically valid email or mobile number is not ownership verification.
 
@@ -41,10 +43,10 @@ Keep real API keys and data in local \`.env\`, \`config/source_registry.json\`, 
 Deterministic extraction works without Groq:
 
 \`\`\`powershell
-py -m prospect_engine.crawler_cli --seeds config/source_seeds.csv --output-dir output/academic_research --max-pages 80 --max-depth 2
+py -m prospect_engine.crawler_cli --seeds config/source_seeds.csv --output-dir output/academic_research --max-pages 40 --max-total-pages 1800 --max-depth 2
 \`\`\`
 
-The report distinguishes URLs considered, pages fetched, pages with extracted metadata, fetched pages without relevant metadata, skipped/unavailable URLs and ignored static assets. A generic university homepage is not counted as an academic metadata extraction.
+The report distinguishes URLs considered, pages fetched, pages with extracted metadata, fetched pages without relevant metadata, parser errors, skipped/unavailable URLs and ignored static assets, broken down by state and university. The crawler also writes `institution_directory.csv` with college names and official website links found on affiliated-college directory pages. That file does not contain personal contacts. A generic university homepage is not counted as an academic metadata extraction. The default `--max-total-pages 1800` budget is shared evenly across configured university sources; raise it deliberately for a broader crawl.
 
 Optional Groq classification:
 
@@ -89,8 +91,9 @@ py -m prospect_engine.cli --suppress-phone "9876543210" --suppression-reason "op
 ## Outputs
 
 Academic crawler:
-- \`academic_sources.csv\`: source URL, institution hint, document type, degree programmes, academic years, fetch timestamp, content hash, status and a status explanation.
-- \`run_report.json\`: separate counts for URLs considered, successfully fetched pages, meaningful metadata extractions, pages fetched without relevant metadata, unavailable URLs and skipped static assets. The crawler records zero individual names/contact details.
+- `academic_sources.csv`: source state, university, source URL, document type, degree programmes, academic years, fetch timestamp, content hash, status and a status explanation.
+- `institution_directory.csv`: college/institution name, official website URL and the official university directory page that published the link. No private contact details are included.
+- `run_report.json`: counts for URLs considered, successful fetches, meaningful metadata extractions, parser errors, unavailable URLs, skipped static assets, per-state results and institution links discovered. The academic crawler records zero individual student names, personal contacts or student identifiers.
 
 Authorised contact importer:
 - \`master_records.csv\`: cumulative unique master.
