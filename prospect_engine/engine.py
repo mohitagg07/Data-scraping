@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 import json
 import logging
 from pathlib import Path
+import re
 import sys
 from typing import Any, Iterable
 import uuid
@@ -32,7 +33,14 @@ ALIASES = {
     "university": ("university", "university_name", "awarding_university", "affiliating_university"),
     "graduation_year": ("graduation_year", "passing_year", "year_of_completion", "completion_year", "batch_year"),
     "job_title": ("job_title", "title", "current_title", "designation", "headline", "position"),
-    "contact_type": ("contact_type", "contact_kind", "contact_role"),
+    "company_name": ("company_name", "employer", "company", "organization", "organisation", "current_employer"),
+    "employment_status": ("employment_status", "work_status", "current_employment_status"),
+    "degree_level": ("degree_level", "qualification_level", "education_level"),
+    "student_status": ("student_status", "enrollment_status", "enrolment_status", "study_status", "current_status"),
+    "current_year_of_study": ("current_year_of_study", "year_of_study", "study_year", "current_semester"),
+    "final_year_student": ("final_year_student", "is_final_year", "final_year", "final_year_status"),
+    "academic_evidence_reference": ("academic_evidence_reference", "education_evidence_reference", "academic_source_url", "education_source_url"),
+    "contact_type": ("contact_type", "contact_kind", "contact_role", "contact_label", "phone_type"),
     "marketing_consent": ("mba_marketing_consent", "marketing_consent", "consent_for_mba_marketing"),
     "email_consent": ("email_consent", "email_marketing_consent", "consent_email"),
     "phone_consent": ("phone_consent", "mobile_consent", "phone_marketing_consent", "whatsapp_consent"),
@@ -49,7 +57,9 @@ ALIASES = {
 
 OUTPUT_FIELDS = [
     "record_id", "full_name", "email", "mobile_number", "degree", "college_name",
-    "university", "graduation_year", "job_title", "record_type",
+    "university", "graduation_year", "degree_level", "student_status",
+    "current_year_of_study", "final_year_student", "academic_evidence_reference",
+    "job_title", "company_name", "employment_status", "record_type",
     "mba_marketing_consent", "email_consent", "phone_consent",
     "email_owner_verified", "phone_owner_verified",
     "provider_email_status", "provider_phone_status",
@@ -61,7 +71,16 @@ OUTPUT_FIELDS = [
 ROLE_CONTACT_TYPES = {
     "institution", "office", "college", "campus", "switchboard",
     "department", "admissions", "placement", "placements", "tpo", "admin",
+    "reception", "front desk", "general enquiry", "general inquiries",
 }
+ROLE_CONTACT_PATTERN = re.compile(
+    r"\\b(?:institution|office|college|campus|switchboard|department|admissions?|"
+    r"placement|placements|tpo|admin|reception|front desk|general enquiries?|"
+    r"enquiry desk|help desk)\\b",
+    re.IGNORECASE,
+)
+FINAL_YEAR_VALUES = {"final", "final year", "final-year", "last year", "last-year", "year 4", "4th year", "4th"}
+BACHELOR_LEVEL_VALUES = {"bachelor", "bachelors", "bachelor's", "undergraduate", "under-graduate", "ug"}
 
 
 def utc_now() -> str:
@@ -122,7 +141,15 @@ def normalize_record(raw: dict[str, Any], source: dict[str, Any], now: str | Non
     phone_consent = truthy(pick(raw, "phone_consent"))
     email_owner_verified = truthy(pick(raw, "email_owner_verified"))
     phone_owner_verified = truthy(pick(raw, "phone_owner_verified"))
-    role_type = str(pick(raw, "contact_type") or "").strip().casefold()
+    role_type = " ".join(str(pick(raw, "contact_type") or "").strip().casefold().split())
+    degree_level = " ".join(str(pick(raw, "degree_level") or "").strip().casefold().split())
+    student_status = " ".join(str(pick(raw, "student_status") or "").strip().casefold().split())
+    current_year_of_study = " ".join(str(pick(raw, "current_year_of_study") or "").strip().casefold().split())
+    final_year_value = truthy(pick(raw, "final_year_student")) or current_year_of_study in FINAL_YEAR_VALUES
+    academic_evidence_reference = str(pick(raw, "academic_evidence_reference") or "").strip()
+    job_title = " ".join(str(pick(raw, "job_title") or "").split())
+    company_name = " ".join(str(pick(raw, "company_name") or "").split())
+    employment_status = " ".join(str(pick(raw, "employment_status") or "").strip().casefold().split())
 
     email = normalize_email(pick(raw, "email")) if marketing_consent and email_consent else ""
     mobile = normalize_indian_mobile(pick(raw, "mobile_number")) if marketing_consent and phone_consent else ""
@@ -151,7 +178,7 @@ def normalize_record(raw: dict[str, Any], source: dict[str, Any], now: str | Non
         flags.append("institutional_or_role_email_rejected")
     if pick(raw, "mobile_number") and phone_consent and not mobile:
         flags.append("invalid_indian_mobile")
-    if role_type in ROLE_CONTACT_TYPES:
+    if role_type in ROLE_CONTACT_TYPES or ROLE_CONTACT_PATTERN.search(role_type):
         email = ""
         mobile = ""
         flags.append("institutional_contact_role_rejected")
@@ -173,8 +200,14 @@ def normalize_record(raw: dict[str, Any], source: dict[str, Any], now: str | Non
         flags.append("phone_owner_not_verified")
 
     record_type = "student" if all((degree, college, university, year)) else (
-        "professional" if pick(raw, "job_title") else "unknown"
+        "professional" if job_title else "unknown"
     )
+    if record_type == "student" and not final_year_value:
+        flags.append("final_year_status_unverified")
+    if record_type == "student" and not academic_evidence_reference:
+        flags.append("academic_evidence_reference_missing")
+    if record_type == "professional" and not company_name:
+        flags.append("employer_not_provided")
     source_id = str(source.get("source_id") or source.get("source_name") or "unknown_source")
     source_record_id = str(pick(raw, "source_record_id") or "").strip()
     primary = email or mobile
@@ -194,7 +227,14 @@ def normalize_record(raw: dict[str, Any], source: dict[str, Any], now: str | Non
         "college_name": college,
         "university": university,
         "graduation_year": year,
-        "job_title": str(pick(raw, "job_title") or "").strip(),
+        "degree_level": degree_level,
+        "student_status": student_status,
+        "current_year_of_study": current_year_of_study,
+        "final_year_student": final_year_value,
+        "academic_evidence_reference": academic_evidence_reference,
+        "job_title": job_title,
+        "company_name": company_name,
+        "employment_status": employment_status,
         "record_type": record_type,
         "mba_marketing_consent": marketing_consent,
         "email_consent": email_consent and bool(email),
@@ -326,7 +366,11 @@ def _scrub_shared_existing_identifiers(
 
 def _merge_record(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
     merged = dict(existing)
-    for field in ("degree", "college_name", "university", "graduation_year", "job_title"):
+    for field in (
+        "degree", "college_name", "university", "graduation_year", "degree_level",
+        "student_status", "current_year_of_study", "final_year_student",
+        "academic_evidence_reference", "job_title", "company_name", "employment_status",
+    ):
         if not str(merged.get(field) or "").strip() and str(incoming.get(field) or "").strip():
             merged[field] = incoming[field]
     for field in ("email", "mobile_number"):
@@ -536,6 +580,53 @@ def run_pipeline(registry_path: Path, base_dir: Path, output_dir: Path) -> dict[
         if truthy(r.get("email_owner_verified")) and truthy(r.get("phone_owner_verified"))
         and truthy(r.get("email_consent")) and truthy(r.get("phone_consent"))
     ]
+    # Client handoff requires both personal channels to be consented and owner-verified.
+    # Student/professional cohorts remain separate, and "final year" is never inferred
+    # solely from a graduation year.
+    final_year_students = [
+        r for r in fully_verified
+        if r.get("record_type") == "student"
+        and bool(r.get("final_year_student"))
+        and r.get("degree_level", "").casefold() in BACHELOR_LEVEL_VALUES
+        and bool(r.get("academic_evidence_reference"))
+        and r.get("student_status", "") in {"enrolled", "current student", "currently enrolled", "studying"}
+    ]
+    working_professionals = [
+        r for r in fully_verified
+        if r.get("record_type") == "professional"
+        and bool(r.get("job_title"))
+        and bool(r.get("company_name"))
+        and r.get("employment_status", "") in {
+            "employed", "working", "currently employed", "self-employed", "freelancer"
+        }
+    ]
+    client_ready = final_year_students + working_professionals
+    client_fields = [
+        "name", "email", "mobile_number", "lead_type", "degree", "degree_level",
+        "college_name", "university", "graduation_year", "current_year_of_study",
+        "job_title", "company_name", "source_id", "source_url",
+        "academic_evidence_reference", "consent_version",
+    ]
+    client_rows = []
+    for record in client_ready:
+        client_rows.append({
+            "name": record.get("full_name", ""),
+            "email": record.get("email", ""),
+            "mobile_number": record.get("mobile_number", ""),
+            "lead_type": "final_year_bachelors_student" if record in final_year_students else "working_professional",
+            "degree": record.get("degree", ""),
+            "degree_level": record.get("degree_level", ""),
+            "college_name": record.get("college_name", ""),
+            "university": record.get("university", ""),
+            "graduation_year": record.get("graduation_year", ""),
+            "current_year_of_study": record.get("current_year_of_study", ""),
+            "job_title": record.get("job_title", ""),
+            "company_name": record.get("company_name", ""),
+            "source_id": record.get("source_id", ""),
+            "source_url": record.get("source_url", ""),
+            "academic_evidence_reference": record.get("academic_evidence_reference", ""),
+            "consent_version": record.get("consent_version", ""),
+        })
 
     write_csv(master_path, master)
     write_csv(output_dir / "new_records.csv", new_records)
@@ -544,6 +635,13 @@ def run_pipeline(registry_path: Path, base_dir: Path, output_dir: Path) -> dict[
     write_csv(output_dir / "mba_marketing_candidates.csv", eligible)
     write_csv(output_dir / "complete_contact_candidates.csv", complete_contacts)
     write_csv(output_dir / "fully_verified_candidates.csv", fully_verified)
+    write_csv(output_dir / "client_ready_leads.csv", client_rows, client_fields)
+    write_csv(output_dir / "client_ready_student_leads.csv", [
+        row for row in client_rows if row["lead_type"] == "final_year_bachelors_student"
+    ], client_fields)
+    write_csv(output_dir / "client_ready_professional_leads.csv", [
+        row for row in client_rows if row["lead_type"] == "working_professional"
+    ], client_fields)
     write_csv(output_dir / "duplicates.csv", duplicates, [
         "incoming_record_id", "existing_record_id", "source_id", "reason", "match_keys",
     ])
@@ -562,13 +660,17 @@ def run_pipeline(registry_path: Path, base_dir: Path, output_dir: Path) -> dict[
         "mba_marketing_candidates_total": len(eligible),
         "complete_email_and_phone_total": len(complete_contacts),
         "fully_owner_verified_email_and_phone_total": len(fully_verified),
+        "client_ready_leads_total": len(client_rows),
+        "client_ready_final_year_bachelors_students_total": len(final_year_students),
+        "client_ready_working_professionals_total": len(working_professionals),
         "duplicates_detected_this_run": len(duplicates),
         "identity_conflicts_this_run": len(conflicts),
         "quarantined_this_run": len(quarantine),
         "suppression_entries_total": len(suppression_rows),
         "source_results": source_report,
         "contact_verification_note": "Formatting and provider status are not proof of contact ownership.",
-        "student_classification_note": "Student status requires explicit degree, college, university and graduation year.",
+        "student_classification_note": "Final-year bachelor status additionally requires an explicit final-year marker, active enrolment status, bachelor degree level and academic evidence reference.",
+        "client_delivery_note": "client_ready_leads.csv contains only dual-channel consented and owner-verified personal contacts; institution role contacts and unverified numbers are excluded.",
     }
     (output_dir / "run_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report
