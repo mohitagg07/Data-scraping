@@ -251,7 +251,7 @@ class AcademicCrawler:
         self.enforce_robots = enforce_robots
         self.groq_extractor = groq_extractor
         self.delay_seconds = max(0.0, min(float(delay_seconds), 5.0))
-        self._robots_cache: dict[str, bool] = {}
+        self._robots_cache: dict[str, RobotFileParser | bool] = {}
         self._last_request_at: dict[str, float] = {}
 
     def _robots_allowed(self, url: str) -> bool:
@@ -269,14 +269,18 @@ class AcademicCrawler:
                     parser = RobotFileParser()
                     parser.set_url(robots_url)
                     parser.parse(response.text.splitlines())
-                    self._robots_cache[origin] = parser.can_fetch(USER_AGENT, origin + "/")
+                    self._robots_cache[origin] = parser
                 else:
+                    # Fail closed on rate limits, server errors and ambiguous responses.
                     self._robots_cache[origin] = False
             except requests.RequestException:
                 self._robots_cache[origin] = False
-        if not self._robots_cache[origin]:
+        cached = self._robots_cache[origin]
+        if cached is True:
+            return True
+        if cached is False:
             return False
-        return True
+        return cached.can_fetch(USER_AGENT, url)
 
     def _fetch(self, url: str) -> tuple[bytes, str, str] | None:
         current = url
