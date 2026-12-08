@@ -59,8 +59,8 @@ class AcademicCrawlerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             seed_path = Path(temp) / "legacy.csv"
             seed_path.write_text(
-                "university,title,url,enabled\\n"
-                "BCU,Official portal,https://bcu.ac.in/,true\\n",
+                "university,title,url,enabled\n"
+                "BCU,Official portal,https://bcu.ac.in/,true\n",
                 encoding="utf-8",
             )
             grouped = load_seeds(seed_path)
