@@ -4,7 +4,6 @@ import unittest
 from unittest.mock import patch
 
 from prospect_engine import crawler_cli
-from prospect_engine.engine import normalize_record, run_pipeline
 
 
 class FakeCrawler:
