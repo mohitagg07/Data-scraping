@@ -7,10 +7,12 @@ on:
       - "refactor/**"
       - "security/**"
       - "fix/**"
+      - "feature/**"
   pull_request:
     branches:
       - main
       - "refactor/**"
+      - "fix/**"
 
 jobs:
   unit-tests:
