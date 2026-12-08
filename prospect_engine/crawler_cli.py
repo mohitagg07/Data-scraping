@@ -7,7 +7,9 @@ import logging
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from .academic_crawler import AcademicCrawler, load_seeds, write_results
+from .academic_crawler import (
+    AcademicCrawler, load_seeds, write_results, write_institution_directory,
+)
 from .groq_extractor import GroqMetadataExtractor
 
 
@@ -39,6 +41,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.max_pages < 1 or args.max_total_pages < 1:
         parser.error("--max-pages and --max-total-pages must both be positive integers.")
     results = []
+    institution_entries = []
     source_items = list(grouped.items())
     source_count = len(source_items)
     if source_count and args.max_total_pages < source_count:
@@ -72,10 +75,14 @@ def main(argv: list[str] | None = None) -> int:
             groq_extractor=groq,
         )
         results.extend(crawler.crawl(source["seed_urls"]))
+        institution_entries.extend(crawler.discovered_institutions)
 
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     write_results(output_dir / "academic_sources.csv", results)
+    write_institution_directory(
+        output_dir / "institution_directory.csv", institution_entries
+    )
 
     status_counts = Counter(result.status for result in results)
     source_counts: dict[str, Counter] = defaultdict(Counter)
@@ -112,6 +119,11 @@ def main(argv: list[str] | None = None) -> int:
             source_id: dict(counts)
             for source_id, counts in sorted(source_counts.items())
         },
+        "institution_directory_records": len({
+            (entry.college_name.casefold(), entry.college_url.rstrip("/").casefold())
+            for entry in institution_entries
+        }),
+        "institution_directory_output": str(output_dir / "institution_directory.csv"),
         "personal_names_contacts_or_student_identifiers_collected": 0,
         "output": str(output_dir / "academic_sources.csv"),
     }
