@@ -34,6 +34,31 @@ In the phone-enabled sheet, 149 phone values are duplicates (581 unique phone va
 - Contact matching deliberately requires a separate authorized contact file. With no eligible authorized source, zero contact-enriched leads is the expected result.
 - The client workbook’s phone-enabled sheet supplies contact fields, but it does not establish student status, source provenance, consent, allowed use or authority to repurpose the dataset.
 
+## Additional V10.7 and repository-wide findings
+
+The current V10.7 path has several separate defects beyond the local BeautifulSoup crash:
+
+1. **Multi-sheet ingestion:** the original Excel importer loaded only the first worksheet. The branch now reads every worksheet, tracks the sheet name in provenance, and keeps unlisted sheets unauthorized.
+2. **Filename-based authorization:** the original bulk importer inferred permission references from words such as `tpo`, `placement`, and `authorized_contacts`, and accepted a non-empty row permission string as authorization. The branch removes this inference. CSV/XLSX input now needs an explicit source manifest containing a permission reference, the configured purpose, student-consent confirmation, contact-verification confirmation, and (for workbooks) an explicit allowlist of worksheets. A manifest is an operator attestation and still needs to be backed by the actual agreement/consent evidence.
+3. **Direct-registration gate:** the original bulk runner treated the mere presence of `data/leads.db` as authorization and did not consistently apply the separate opt-in engine. The branch now requires both channel consents, both completed verification statuses, the configured consent purpose/version/timestamp, and successful real-provider dispatch evidence from the verification audit.
+4. **Duplicate poisoning:** previously, an unauthorized row could reserve an email/mobile key before it was quarantined. The branch now quarantines before deduplication, so an unauthorized contact cannot block a later approved record.
+5. **Suppression:** the bulk importer previously ignored the `opt_outs` registry. The branch now checks that registry for new imports and removes suppressed contacts from previously retained client exports.
+6. **Generated institutional emails:** the college partnership engine generated government email patterns and heuristic private-college name-slug emails while writing them into institutional contact columns. The branch now leaves these email fields blank for those unverified cases and preserves explanatory evidence instead.
+7. **Academic qualification gap:** the V10.7 client export schema is only `name,email,mobile_number,college_name,passing_year`. It does not require an explicit degree level, current enrolment/final-year status, or an academic evidence URL/page. Therefore a row with a passing year is not, by itself, proof that the person is currently in the final year of a bachelor's degree. This remains an outstanding design requirement before labeling exports “final-year student leads”.
+8. **Outdated and conflicting run instructions:** `VERSION.txt` identifies V6 as primary; `run_pipeline.bat` starts V5; `run_v10_pipeline.bat` starts V10; and the separate V10.7 runner expects `output/college_master.csv`. That file is not tracked in the current GitHub tree (the `output/` directory is ignored), and the V10.7 college engine raises `FileNotFoundError` if the required college master was not generated first. README instructions still describe older test counts and workflows. There is no GitHub Actions workflow in the repository to execute regression tests on this branch.
+9. **Large master CSV:** `clean_bachelors_master.csv` is a 14.5 MB tracked file. Its header includes `original_email`, `normalized_email`, `sample_mobile_number`, `mobile_match_status`, and `passing_year`. The first rows include records with `NO_MOBILE_IN_MASTER`, blank passing year, and email notes stating ownership is unverified. Only its schema and initial rows were inspected here; a row-by-row or aggregate audit of the complete 14.5 MB file has not been completed. Do not interpret its “unique” email classification as verified ownership or permission.
+
+### Changes made on the audit branch
+
+- Corrected V10's static source-access labels and hard-coded document count.
+- Added reporting regression tests.
+- Reworked V10.7 workbook ingestion, source authorization and direct opt-in qualification.
+- Added opt-out/suppression checks and moved authorization checks ahead of deduplication.
+- Removed generated/unverified institutional email addresses from college prospects.
+- Added regression tests for these cases.
+
+These changes are in the review branch and pull request, not in `main`. They have not been executed against the full local working copy because the crawler code in the user's traceback is not in the repository's public main branch and the local environment here cannot clone the repository to run its test suite.
+
 ## Required repair for the local crawler crash
 
 The immediate defect shown in the traceback is a direct attribute access:
