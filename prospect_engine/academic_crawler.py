@@ -168,7 +168,7 @@ SYLLABUS_PAGE_RE = re.compile(
     r"(?:^|[/_-])courses?(?:[/_-]|$))",
     re.I,
 )
-ACADEMIC_CALENDAR_RE = re.compile(r"(?:academic[-_/ ]calendar|academic\s+calendar)", re.I)
+ACADEMIC_CALENDAR_RE = re.compile(r"(?:academic[-_/ ]calend[ae]r|academic\s+calend[ae]r)", re.I)
 AFFILIATED_DIRECTORY_RE = re.compile(r"(?:affiliated[-_/ ]colleges?)", re.I)
 
 
@@ -180,9 +180,18 @@ def _contextual_years(fragments: list[str], allow_bare_years: bool = False) -> l
     return sorted(years)
 
 
+POSTGRADUATE_CONTEXT_RE = re.compile(
+    r"\b(?:post[- ]?graduate|PG\s+(?:calendar|courses?|syllabus)|"
+    r"MCA\s+course|MBA\s+programme)\b",
+    re.I,
+)
+
+
 def _document_type(url: str, context_text: str, programmes: list[str], years: list[str]) -> str:
     combined = f"{url} {context_text}"
     if ACADEMIC_CALENDAR_RE.search(combined):
+        if POSTGRADUATE_CONTEXT_RE.search(combined):
+            return "postgraduate_academic_calendar"
         return "academic_calendar"
     if SYLLABUS_PAGE_RE.search(combined) and programmes:
         return "programme_catalogue"
@@ -200,17 +209,46 @@ def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> di
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
     meta = soup.find("meta", attrs={"name": re.compile("description", re.I)})
     description = str(meta.get("content", "")) if meta else ""
+
+    # Prefer semantic/main-content containers; otherwise use the body after
+    # removing global navigation, headers, footers and sidebars. University
+    # templates repeat the same mega-menu across unrelated pages.
+    scope = None
+    for tag_name in ("main", "article"):
+        candidate = soup.find(tag_name)
+        if candidate is not None:
+            scope = candidate
+            break
+    if scope is None:
+        scope = soup.select_one('[role="main"]')
+    if scope is None:
+        scope = soup.select_one("#main-content, #content, .main-content, .page-content, .content-area")
+    if scope is None:
+        scope = soup.body if soup.body is not None else soup
+
+    content_soup = BeautifulSoup(str(scope), "html.parser")
+    for node in content_soup.find_all(["nav", "header", "footer", "aside", "script", "style", "noscript", "form"]):
+        node.decompose()
+    for node in content_soup.select('[role="navigation"], [aria-label*="navigation" i]'):
+        node.decompose()
+    for node in list(content_soup.find_all(True)):
+        marker = " ".join([
+            str(node.get("id") or ""),
+            " ".join(str(value) for value in (node.get("class") or [])),
+        ]).lower()
+        if re.search(r"(?:^|[-_ ])(?:breadcrumb|sidebar|main-nav|primary-nav|navigation|mega-menu)(?:$|[-_ ])", marker):
+            node.decompose()
+
     headings = [
         node.get_text(" ", strip=True)
-        for node in soup.find_all(["h1", "h2", "h3"])[:30]
+        for node in content_soup.find_all(["h1", "h2", "h3"])[:30]
         if node.get_text(" ", strip=True)
     ]
-    # University syllabus indexes often expose degree names as link labels,
-    # not headings. Inspect a bounded number of labels; only canonical
-    # programme/year tokens are retained in output.
+    # On official UG syllabus indexes, degree names may be link labels, not
+    # headings. Inspect bounded labels only inside the page's main content.
     link_labels = [
         node.get_text(" ", strip=True)
-        for node in soup.find_all("a", href=True)[:300]
+        for node in content_soup.find_all("a", href=True)[:300]
         if node.get_text(" ", strip=True)
     ]
     core_context = " ".join([title, description, *headings])
@@ -218,7 +256,10 @@ def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> di
     if _blocked_document(url, structural_text):
         return None
 
-    clean_context = _safe_text(core_context)
+    clean_title = _safe_text(title)
+    clean_description = _safe_text(description)
+    clean_headings = [_safe_text(value) for value in headings]
+    clean_context = " ".join([clean_title, clean_description, *clean_headings])
     clean_links = [_safe_text(label) for label in link_labels]
     page_context = f"{url} {clean_context}"
     is_syllabus_or_ug_course_page = bool(SYLLABUS_PAGE_RE.search(page_context))
@@ -231,7 +272,10 @@ def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> di
 
     # Dates must be tied to academic/semester/syllabus context. Bare year links
     # are accepted only on a page explicitly labelled as an academic calendar.
-    year_fragments = [clean_context, *clean_links]
+    # Keep contextual phrases and year values in the same source fragment.
+    # A site-wide "UG syllabus" menu item must not qualify dates on an IQAC
+    # or budget page as academic years.
+    year_fragments = [clean_title, clean_description, *clean_headings, *clean_links]
     years = _contextual_years(year_fragments, allow_bare_years=is_calendar_page)
 
     if not programmes and not years:
@@ -250,7 +294,7 @@ def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> di
         "institution": institution_hint,
         "programmes": programmes,
         "academic_years": years,
-        "document_type": _document_type(url, clean_context, programmes, years),
+        "document_type": _document_type(url, " ".join([clean_context, *clean_links]), programmes, years),
         "evidence_text": safe_evidence,
     }
 
