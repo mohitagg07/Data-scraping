@@ -582,7 +582,27 @@ class MultiSourceLeadPipeline:
                     provenance_records.append(prov_entry)
                     continue
 
-                # 3. Check Duplication
+                # 3. Check Source Permission & Quarantine BEFORE deduplication.
+                # Unauthorized rows must never reserve an email/phone key and block
+                # a later row from a genuinely approved source.
+                if not is_row_authorized:
+                    src_quarantined += 1
+                    prov_entry["contact_source_status"] = "QUARANTINED_UNAUTHORIZED"
+                    quarantined_records.append({
+                        "lead_id": lead_id,
+                        "name": name,
+                        "email": email,
+                        "mobile_number": mobile,
+                        "college_name": college,
+                        "passing_year": passing_year,
+                        "quarantine_reason": "NO_DOCUMENTED_PERMISSION_OR_REDISTRIBUTION_RIGHTS",
+                        "source_name": record_source_name,
+                        "source_file": str(src.get("file_path", src_name))
+                    })
+                    provenance_records.append(prov_entry)
+                    continue
+
+                # 4. Deduplicate only rows that have passed the authorization gate.
                 email_key = f"em:{email}"
                 phone_key = f"ph:{mobile}"
                 is_duplicate = (email_key in seen_contacts) or (phone_key in seen_contacts)
@@ -606,27 +626,8 @@ class MultiSourceLeadPipeline:
                     provenance_records.append(prov_entry)
                     continue
 
-                # Record contact in deduplication index
                 seen_contacts[email_key] = lead_id
                 seen_contacts[phone_key] = lead_id
-
-                # 4. Check Source Permission & Quarantine
-                if not is_row_authorized:
-                    src_quarantined += 1
-                    prov_entry["contact_source_status"] = "QUARANTINED_UNAUTHORIZED"
-                    quarantined_records.append({
-                        "lead_id": lead_id,
-                        "name": name,
-                        "email": email,
-                        "mobile_number": mobile,
-                        "college_name": college,
-                        "passing_year": passing_year,
-                        "quarantine_reason": "NO_DOCUMENTED_PERMISSION_OR_REDISTRIBUTION_RIGHTS",
-                        "source_name": record_source_name,
-                        "source_file": str(src.get("file_path", src_name))
-                    })
-                    provenance_records.append(prov_entry)
-                    continue
 
                 # 5. Record Qualifies as Genuine Delivered Client Lead!
                 src_eligible += 1
