@@ -318,14 +318,14 @@ class CollegePartnershipChannelEngine:
                 priority_tier = "TIER_2_HIGH_PRIORITY_GOVT_COLLEGE"
                 tpo_officer_name = "Not Published (Principal's Desk)"
                 contact_desig = "Principal / Head of Institution (Office of Career Guidance)"
-                gov_code = code.lower() if code and not pd.isna(code) else clean_k[:10]
-                inst_email = f"principal.{gov_code}@karnataka.gov.in"
+                inst_email = ""
                 inst_phone = "080-23214000" if "BU" in univ else "080-22961016"
                 website = "https://dce.karnataka.gov.in"
                 src_url = "https://dce.karnataka.gov.in"
                 exact_evidence = (
-                    f"Official Karnataka DCE portal pattern email ({inst_email}); general Principal desk, "
-                    f"not a direct TPO placement channel. Office phone is Central University Registrar switchboard ({inst_phone})."
+                    "No direct college TPO email has been verified from a source page. "
+                    "The listed phone is a central university registrar switchboard, not a student or TPO direct line. "
+                    "Use the official DCE/college website to locate the correct office."
                 )
                 channel_type = "GOVERNMENT_DCE_CAREER_GUIDANCE_CELL"
             elif is_general_admin_desk:
@@ -349,13 +349,16 @@ class CollegePartnershipChannelEngine:
                 priority_tier = "TIER_3_AFFILIATED_DEGREE_COLLEGE"
                 tpo_officer_name = "Not Published"
                 contact_desig = "The Principal / Head of Institution (Office of Placement & Academic Collaborations)"
-                inst_email = str(row.get("general_email", "")).strip()
+                # The directory email is a generated name-slug, not a verified mailbox.
+                # Keep it out of contact/export fields until the institution publishes it.
+                inst_email = ""
                 inst_phone = str(row.get("institutional_phone", "")).strip()
                 website = str(row.get("official_website", "")).strip()
                 src_url = str(row.get("source_url", "")).strip()
                 exact_evidence = (
-                    f"Heuristic name-slug email ({inst_email}) derived during directory indexing; phone is "
-                    f"Central University Registrar switchboard ({inst_phone}). Direct college website and TPO contact unverified."
+                    "No directly published placement/TPO email has been verified. "
+                    "The directory email was generated heuristically and is intentionally not exported. "
+                    f"The listed office phone is not evidence of a direct TPO line ({inst_phone})."
                 )
                 channel_type = "COLLEGE_ADMINISTRATION_OFFICE"
 
