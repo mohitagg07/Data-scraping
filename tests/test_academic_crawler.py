@@ -412,6 +412,105 @@ class AcademicCrawlerTests(unittest.TestCase):
         self.assertEqual(len(crawler.discovered_institutions), 2)
         self.assertEqual(crawler.discovered_institutions[0].state, "Andhra Pradesh")
 
+    def test_directory_extractor_ignores_embedded_navigation_and_non_directory_pages(self):
+        crawler = AcademicCrawler(
+            {
+                "source_id": "example_university",
+                "state": "Karnataka",
+                "institution": "Example University",
+                "allowed_domains": ["university.example.edu"],
+            },
+            resolve_dns=False,
+            enforce_robots=False,
+        )
+        html = b"""
+        <html><head><title>Campus Infrastructure</title></head><body>
+          <main>
+            <div class="sidebar">
+              <h2>Affiliated Colleges</h2>
+              <a href="https://fake-college.example.edu/">Fake College</a>
+              <a href="/registrar">Registrar</a>
+            </div>
+            <h1>Campus Infrastructure</h1>
+            <a href="https://another-college.example.edu/">Another College</a>
+          </main>
+        </body></html>
+        """
+        crawler._collect_institution_links(
+            html,
+            "https://university.example.edu/infrastructure",
+        )
+        self.assertEqual(crawler.discovered_institutions, [])
+
+    def test_directory_extracts_card_heading_when_link_label_is_know_more(self):
+        crawler = AcademicCrawler(
+            {
+                "source_id": "tnau",
+                "state": "Tamil Nadu",
+                "institution": "Tamil Nadu Agricultural University",
+                "allowed_domains": ["tnau.ac.in"],
+            },
+            resolve_dns=False,
+            enforce_robots=False,
+        )
+        html = b"""
+        <html><head><title>Constituent Colleges</title></head><body>
+          <main><h1>Constituent Colleges</h1>
+            <div class="college-card">
+              <h3>Agricultural College and Research Institute, Coimbatore</h3>
+              <a href="/site/acri-coimbatore/">Know More</a>
+            </div>
+          </main>
+        </body></html>
+        """
+        crawler._collect_institution_links(
+            html,
+            "https://tnau.ac.in/constituent-colleges/",
+        )
+        self.assertEqual(len(crawler.discovered_institutions), 1)
+        self.assertEqual(
+            crawler.discovered_institutions[0].college_name,
+            "Agricultural College and Research Institute, Coimbatore",
+        )
+        self.assertEqual(
+            crawler.discovered_institutions[0].college_url,
+            "https://tnau.ac.in/site/acri-coimbatore/",
+        )
+
+    def test_directory_export_deduplicates_same_site_and_prefers_named_college(self):
+        from prospect_engine.academic_crawler import (
+            InstitutionDirectoryEntry,
+            write_institution_directory,
+        )
+
+        entries = [
+            InstitutionDirectoryEntry(
+                source_id="kerala",
+                state="Kerala",
+                affiliating_university="University of Kerala",
+                college_name="www.examplecollege.ac.in",
+                college_url="http://www.examplecollege.ac.in/",
+                source_page_url="https://keralauniversity.ac.in/affiliated-colleges",
+                discovered_at="2026-12-08T00:00:00+00:00",
+            ),
+            InstitutionDirectoryEntry(
+                source_id="kerala",
+                state="Kerala",
+                affiliating_university="University of Kerala",
+                college_name="Example College of Arts and Science",
+                college_url="https://examplecollege.ac.in",
+                source_page_url="https://keralauniversity.ac.in/affiliated-colleges",
+                discovered_at="2026-12-08T00:01:00+00:00",
+            ),
+        ]
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "institution_directory.csv"
+            write_institution_directory(output, entries)
+            with output.open(encoding="utf-8-sig", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["college_name"], "Example College of Arts and Science")
+
     def test_repository_seed_registry_covers_all_four_southern_states(self):
         seed_path = Path(__file__).resolve().parent.parent / "config" / "source_seeds.csv"
         grouped = load_seeds(seed_path)
