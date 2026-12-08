@@ -74,9 +74,9 @@ ROLE_CONTACT_TYPES = {
     "reception", "front desk", "general enquiry", "general inquiries",
 }
 ROLE_CONTACT_PATTERN = re.compile(
-    r"\\b(?:institution|office|college|campus|switchboard|department|admissions?|"
+    r"\b(?:institution|office|college|campus|switchboard|department|admissions?|"
     r"placement|placements|tpo|admin|reception|front desk|general enquiries?|"
-    r"enquiry desk|help desk)\\b",
+    r"enquiry desk|help desk)\b",
     re.IGNORECASE,
 )
 FINAL_YEAR_VALUES = {"final", "final year", "final-year", "last year", "last-year", "year 4", "4th year", "4th"}
