@@ -220,6 +220,75 @@ class AcademicCrawlerTests(unittest.TestCase):
         self.assertFalse(validate_url("file:///C:/private.pdf", ["example.edu"], resolve_dns=False))
         self.assertFalse(validate_url("http://127.0.0.1/admin", ["127.0.0.1"], resolve_dns=False))
 
+    def test_extract_html_metadata_handles_tag_with_attrs_none(self):
+        from bs4 import BeautifulSoup as RealBeautifulSoup
+        from unittest.mock import patch
+
+        html = """
+        <html><head><title>UG Syllabus</title></head><body>
+        <main><h1>Under Graduate Syllabus</h1>
+        <div class="sidebar">Navigation block</div>
+        <a href="/bcom.pdf">B.Com Regular UG Syllabus</a>
+        </main></body></html>
+        """
+
+        def parse_with_malformed_tag(markup, parser):
+            parsed = RealBeautifulSoup(markup, parser)
+            malformed = parsed.find("div")
+            if malformed is not None:
+                malformed.attrs = None
+            return parsed
+
+        with patch(
+            "prospect_engine.academic_crawler.BeautifulSoup",
+            side_effect=parse_with_malformed_tag,
+        ):
+            row = extract_html_metadata(
+                html,
+                "https://university.example.edu/academics/ug-syllabus",
+                "Example University",
+            )
+
+        self.assertIsNotNone(row)
+        self.assertIn("BCom", row["programmes"])
+
+    def test_one_metadata_parser_error_does_not_abort_remaining_urls(self):
+        class FaultInjectingCrawler(AcademicCrawler):
+            def _fetch(self, url):
+                return b"<html><body><main><h1>UG Syllabus</h1></main></body></html>", "text/html", url
+
+            def _metadata(self, content, content_type, url):
+                if url.endswith("/bad"):
+                    raise ValueError("simulated malformed page")
+                return {
+                    "document_type": "programme_catalogue",
+                    "title": "Example University academic page",
+                    "headings": ["Degree programmes: BCA"],
+                    "programmes": ["BCA"],
+                    "academic_years": [],
+                }
+
+        crawler = FaultInjectingCrawler(
+            {
+                "source_id": "test",
+                "institution": "Example University",
+                "allowed_domains": ["university.example.edu"],
+            },
+            max_pages=5,
+            max_depth=0,
+            resolve_dns=False,
+            enforce_robots=False,
+        )
+        results = crawler.crawl([
+            "https://university.example.edu/bad",
+            "https://university.example.edu/good",
+        ])
+
+        self.assertEqual([item.status for item in results], [
+            "metadata_error", "metadata_extracted"
+        ])
+        self.assertIn("ValueError", results[0].notes)
+
     def test_skips_font_and_archive_assets_without_fetching(self):
         class FakeSession:
             def __init__(self):
