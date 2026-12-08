@@ -197,7 +197,7 @@ ACADEMIC_CALENDAR_RE = re.compile(r"(?:academic[-_/ ]calend[ae]r|academic\s+cale
 AFFILIATED_DIRECTORY_RE = re.compile(r"(?:affiliated[-_/ ]colleges?)", re.I)
 AFFILIATED_DIRECTORY_CONTEXT_RE = re.compile(
     r"(?:affiliated[-_/ ]+colleges?|college[-_/ ]+(?:list|directory)|list[-_/ ]+of[-_/ ]+colleges|"
-    r"affiliated[-_/ ]+institutions|college\\s+development\\s+council)",
+    r"affiliated[-_/ ]+institutions|college\s+development\s+council)",
     re.I,
 )
 GENERIC_DIRECTORY_LINKS = {
