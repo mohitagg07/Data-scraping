@@ -60,6 +60,33 @@ class CollegeSiteCrawlTests(unittest.TestCase):
             [1, 2, 2],
         )
 
+    @patch.object(crawler_cli, "validate_url", return_value=True)
+    @patch.object(crawler_cli, "AcademicCrawler", FakeCrawler)
+    def test_distinct_constituent_college_paths_on_same_host_are_preserved(self, _validate):
+        entries = [
+            SimpleNamespace(
+                state="Tamil Nadu",
+                college_name="Agricultural College, Coimbatore",
+                college_url="https://tnau.ac.in/site/acri-coimbatore/",
+            ),
+            SimpleNamespace(
+                state="Tamil Nadu",
+                college_name="Horticultural College, Coimbatore",
+                college_url="https://www.tnau.ac.in/site/hcri-coimbatore",
+            ),
+            SimpleNamespace(
+                state="Tamil Nadu",
+                college_name="Agricultural College Duplicate",
+                college_url="http://tnau.ac.in/site/acri-coimbatore",
+            ),
+        ]
+        selected = crawler_cli._round_robin_institutions(entries)
+        self.assertEqual(len(selected), 2)
+        self.assertEqual(
+            {entry.college_url.rstrip("/").split("/")[-1] for _, entry in selected},
+            {"acri-coimbatore", "hcri-coimbatore"},
+        )
+
     @patch.object(crawler_cli, "validate_url", return_value=False)
     @patch.object(crawler_cli, "AcademicCrawler", FakeCrawler)
     def test_invalid_or_private_site_urls_are_not_fetched(self, _validate):
