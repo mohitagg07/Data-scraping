@@ -1,0 +1,421 @@
+"""Polite crawler for public academic metadata (not student contact harvesting).
+
+The crawler follows only configured domains, obeys robots.txt, blocks private
+network destinations, skips individual student/result/merit-list pages and
+never emits personal names, emails, phone numbers or identifiers.
+"""
+from __future__ import annotations
+
+from collections import deque
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from hashlib import sha256
+from io import BytesIO
+import ipaddress
+import json
+import logging
+from pathlib import Path
+import re
+import socket
+import time
+from typing import Any
+from urllib.parse import urljoin, urlparse, urldefrag
+from urllib.robotparser import RobotFileParser
+
+import pdfplumber
+import requests
+from bs4 import BeautifulSoup
+
+LOG = logging.getLogger("academic_crawler")
+USER_AGENT = "AcademicMetadataResearchBot/1.0 (+respectful public academic metadata research)"
+DISALLOWED_DOMAINS = {"linkedin.com", "naukri.com", "indeed.com"}
+BLOCKED_PATH = re.compile(
+    r"(?:merit[-_ ]?list|rank[-_ ]?list|student[-_ ]?list|students?[-_/]|candidate[-_ ]?list|"
+    r"individual[-_ ]?result|marks[-_ ]?list|admit[-_ ]?card|hall[-_ ]?ticket|"
+    r"roll[-_ ]?number|registration[-_ ]?number|convocation[-_ ]?list|"
+    r"student[-_ ]?profile|faculty[-_ ]?profile|staff[-_ ]?profile|"
+    r"people[-_ ]?directory|employee[-_ ]?directory)",
+    re.I,
+)
+BLOCKED_CONTENT = re.compile(
+    r"(?:student\s+name|candidate\s+name|roll\s+no\.?|registration\s+no\.?|"
+    r"application\s+no\.?|merit\s+list|rank\s+list|list\s+of\s+candidates)",
+    re.I,
+)
+EMAIL_RE = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
+PHONE_RE = re.compile(r"(?<!\d)(?:\+?91[\s().-]?)?[6-9]\d{4}[\s().-]?\d{5}(?!\d)")
+PROGRAMMES = {
+    "BA": re.compile(r"\b(?:B\.?A\.?|Bachelor\s+of\s+Arts)\b", re.I),
+    "BSc": re.compile(r"\b(?:B\.?Sc\.?|Bachelor\s+of\s+Science)\b", re.I),
+    "BCom": re.compile(r"\b(?:B\.?Com\.?|Bachelor\s+of\s+Commerce)\b", re.I),
+    "BBA": re.compile(r"\b(?:B\.?B\.?A\.?|Bachelor\s+of\s+Business\s+Administration)\b", re.I),
+    "BCA": re.compile(r"\b(?:B\.?C\.?A\.?|Bachelor\s+of\s+Computer\s+Applications?)\b", re.I),
+    "BTech": re.compile(r"\b(?:B\.?Tech\.?|Bachelor\s+of\s+Technology)\b", re.I),
+    "BVoc": re.compile(r"\b(?:B\.?Voc\.?|Bachelor\s+of\s+Vocation)\b", re.I),
+    "BMS": re.compile(r"\b(?:B\.?M\.?S\.?|Bachelor\s+of\s+Management\s+Studies)\b", re.I),
+}
+ACADEMIC_YEAR_RE = re.compile(r"\b(20\d{2})\s*[-/]\s*(?:20)?(\d{2})\b")
+CALENDAR_YEAR_RE = re.compile(r"\b20(?:2[0-9]|3[0-9])\b")
+
+
+@dataclass
+class CrawlResult:
+    source_id: str
+    institution: str
+    title: str
+    url: str
+    document_type: str
+    programmes: str
+    academic_years: str
+    fetched_at: str
+    content_sha256: str
+    status: str
+    notes: str = ""
+
+
+def _safe_text(value: str) -> str:
+    value = EMAIL_RE.sub("[redacted-email]", value or "")
+    value = PHONE_RE.sub("[redacted-phone]", value)
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def _allowed_host(host: str, allowed_domains: list[str]) -> bool:
+    host = (host or "").lower().rstrip(".")
+    return any(host == d.lower().rstrip(".") or host.endswith("." + d.lower().rstrip(".")) for d in allowed_domains)
+
+
+def _public_host(host: str) -> bool:
+    if not host:
+        return False
+    try:
+        ip = ipaddress.ip_address(host)
+        return ip.is_global
+    except ValueError:
+        pass
+    try:
+        addresses = {item[4][0] for item in socket.getaddrinfo(host, None)}
+    except OSError:
+        return False
+    if not addresses:
+        return False
+    return all(ipaddress.ip_address(addr).is_global for addr in addresses)
+
+
+def validate_url(url: str, allowed_domains: list[str], resolve_dns: bool = True) -> bool:
+    parsed = urlparse(url)
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        return False
+    if parsed.username or parsed.password:
+        return False
+    host = parsed.hostname.lower().rstrip(".")
+    if host in DISALLOWED_DOMAINS or any(host.endswith("." + domain) for domain in DISALLOWED_DOMAINS):
+        return False
+    if not _allowed_host(host, allowed_domains):
+        return False
+    try:
+        literal_ip = ipaddress.ip_address(host)
+        if not literal_ip.is_global:
+            return False
+    except ValueError:
+        if resolve_dns and not _public_host(host):
+            return False
+    return True
+
+
+def extract_programmes(text: str) -> list[str]:
+    found = [name for name, pattern in PROGRAMMES.items() if pattern.search(text or "")]
+    return sorted(found)
+
+
+def extract_years(text: str) -> list[str]:
+    years = set()
+    for match in ACADEMIC_YEAR_RE.finditer(text or ""):
+        start = int(match.group(1))
+        end = match.group(2)
+        end_year = int(end) if len(end) == 4 else (start // 100) * 100 + int(end)
+        if end_year < start:
+            end_year += 100
+        years.add(f"{start}-{end_year}")
+    return sorted(years)
+
+
+def _blocked_document(url: str, text: str) -> bool:
+    return bool(BLOCKED_PATH.search(url) or BLOCKED_CONTENT.search(text[:12000]))
+
+
+def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> dict[str, Any] | None:
+    soup = BeautifulSoup(html, "html.parser")
+    title = soup.title.get_text(" ", strip=True) if soup.title else ""
+    meta = soup.find("meta", attrs={"name": re.compile("description", re.I)})
+    description = str(meta.get("content", "")) if meta else ""
+    headings = [
+        node.get_text(" ", strip=True)
+        for node in soup.find_all(["h1", "h2", "h3"])[:30]
+        if node.get_text(" ", strip=True)
+    ]
+    structural_text = " ".join([title, description, *headings])
+    if _blocked_document(url, structural_text):
+        return None
+    clean = _safe_text(structural_text)
+    programmes = extract_programmes(clean)
+    years = extract_years(clean)
+    if not programmes and not years and not re.search(r"\b(?:affiliated colleges?|university|undergraduate|degree programme|course catalogue)\b", clean, re.I):
+        return None
+    safe_headings = []
+    if programmes:
+        safe_headings.append("Degree programmes: " + ", ".join(programmes))
+    if years:
+        safe_headings.append("Academic years: " + ", ".join(years))
+    safe_title = f"{institution_hint} academic page" if institution_hint else "Academic page"
+    # Persist and send to Groq only canonical metadata tokens, never raw headings.
+    safe_evidence = " | ".join(safe_headings)
+    return {
+        "title": safe_title[:120],
+        "headings": safe_headings,
+        "institution": institution_hint,
+        "programmes": programmes,
+        "academic_years": years,
+        "document_type": "other",
+        "evidence_text": safe_evidence,
+    }
+
+
+def extract_pdf_metadata(pdf_bytes: bytes, url: str, institution_hint: str = "") -> dict[str, Any] | None:
+    try:
+        with pdfplumber.open(BytesIO(pdf_bytes)) as pdf:
+            page_texts = [(page.extract_text() or "") for page in pdf.pages[:12]]
+    except Exception as exc:
+        LOG.warning("Could not parse PDF %s: %s", url, exc)
+        return None
+
+    # Skip entire documents that look like individual student result/merit files.
+    first_text = "\n".join(page_texts[:3])
+    if _blocked_document(url, first_text):
+        return None
+
+    # Only retain lines that describe programme/catalogue/year metadata.
+    # Individual names and contact details are never output or sent to Groq.
+    candidate_lines = []
+    for line in first_text.splitlines():
+        clean = _safe_text(line)
+        if len(clean) > 220:
+            continue
+        if EMAIL_RE.search(line) or PHONE_RE.search(line):
+            continue
+        if re.search(r"\b(?:B\.?A|B\.?Sc|B\.?Com|BBA|BCA|B\.?Tech|B\.?Voc|Bachelor|programme|program|course|academic year|affiliated college|university)\b", clean, re.I):
+            candidate_lines.append(clean)
+    structural = " ".join(candidate_lines[:60])
+    programmes = extract_programmes(structural)
+    years = extract_years(structural)
+    if not programmes and not years and not re.search(r"\b(?:affiliated colleges?|university|undergraduate|degree programme|course catalogue)\b", structural, re.I):
+        return None
+    safe_headings = []
+    if programmes:
+        safe_headings.append("Degree programmes: " + ", ".join(programmes))
+    if years:
+        safe_headings.append("Academic years: " + ", ".join(years))
+    safe_evidence = " | ".join(safe_headings)
+    return {
+        "title": f"{institution_hint} academic PDF" if institution_hint else "Academic PDF",
+        "headings": safe_headings,
+        "institution": institution_hint,
+        "programmes": programmes,
+        "academic_years": years,
+        "document_type": "other",
+        "evidence_text": safe_evidence,
+    }
+
+
+class AcademicCrawler:
+    def __init__(
+        self,
+        source: dict[str, Any],
+        max_pages: int = 80,
+        max_depth: int = 2,
+        max_bytes: int = 5_000_000,
+        session: requests.Session | None = None,
+        resolve_dns: bool = True,
+        enforce_robots: bool = True,
+        groq_extractor: Any | None = None,
+        delay_seconds: float = 0.75,
+    ):
+        self.source = source
+        self.source_id = str(source.get("source_id") or "academic_source")
+        self.institution = str(source.get("institution") or source.get("university") or "")
+        self.allowed_domains = [str(x).lower() for x in source.get("allowed_domains", []) if str(x).strip()]
+        self.max_pages = max(1, min(int(max_pages), 500))
+        self.max_depth = max(0, min(int(max_depth), 5))
+        self.max_bytes = max(100_000, min(int(max_bytes), 10_000_000))
+        self.session = session or requests.Session()
+        self.resolve_dns = resolve_dns
+        self.enforce_robots = enforce_robots
+        self.groq_extractor = groq_extractor
+        self.delay_seconds = max(0.0, min(float(delay_seconds), 5.0))
+        self._robots_cache: dict[str, bool] = {}
+        self._last_request_at: dict[str, float] = {}
+
+    def _robots_allowed(self, url: str) -> bool:
+        if not self.enforce_robots:
+            return True
+        parsed = urlparse(url)
+        origin = f"{parsed.scheme}://{parsed.netloc}"
+        if origin not in self._robots_cache:
+            robots_url = origin + "/robots.txt"
+            try:
+                response = self.session.get(robots_url, headers={"User-Agent": USER_AGENT}, timeout=15)
+                if response.status_code in (404, 410):
+                    self._robots_cache[origin] = True
+                elif response.status_code == 200:
+                    parser = RobotFileParser()
+                    parser.set_url(robots_url)
+                    parser.parse(response.text.splitlines())
+                    self._robots_cache[origin] = parser.can_fetch(USER_AGENT, origin + "/")
+                else:
+                    self._robots_cache[origin] = False
+            except requests.RequestException:
+                self._robots_cache[origin] = False
+        if not self._robots_cache[origin]:
+            return False
+        return True
+
+    def _fetch(self, url: str) -> tuple[bytes, str, str] | None:
+        current = url
+        for _ in range(4):
+            if not validate_url(current, self.allowed_domains, self.resolve_dns):
+                return None
+            if not self._robots_allowed(current):
+                return None
+            host = urlparse(current).netloc
+            elapsed = time.monotonic() - self._last_request_at.get(host, 0.0)
+            if elapsed < self.delay_seconds:
+                time.sleep(self.delay_seconds - elapsed)
+            self._last_request_at[host] = time.monotonic()
+            try:
+                response = self.session.get(
+                    current, headers={"User-Agent": USER_AGENT},
+                    timeout=25, allow_redirects=False,
+                )
+            except requests.RequestException as exc:
+                LOG.warning("Fetch failed %s: %s", current, exc)
+                return None
+            if response.status_code in (301, 302, 303, 307, 308):
+                location = response.headers.get("Location", "")
+                if not location:
+                    return None
+                current = urljoin(current, location)
+                continue
+            if response.status_code != 200:
+                return None
+            content = response.content
+            if not content or len(content) > self.max_bytes:
+                return None
+            content_type = response.headers.get("Content-Type", "").split(";", 1)[0].lower()
+            return content, content_type, current
+        return None
+
+    def _metadata(self, content: bytes, content_type: str, url: str) -> dict[str, Any] | None:
+        if "pdf" in content_type or url.lower().endswith(".pdf"):
+            return extract_pdf_metadata(content, url, self.institution)
+        if "html" in content_type or content_type.startswith("text/") or not content_type:
+            return extract_html_metadata(content.decode("utf-8", errors="replace"), url, self.institution)
+        return None
+
+    def crawl(self, seed_urls: list[str]) -> list[CrawlResult]:
+        queue = deque((url, 0) for url in seed_urls)
+        seen: set[str] = set()
+        results: list[CrawlResult] = []
+
+        while queue and len(seen) < self.max_pages:
+            raw_url, depth = queue.popleft()
+            url, _fragment = urldefrag(raw_url)
+            if url in seen or not validate_url(url, self.allowed_domains, self.resolve_dns):
+                continue
+            if BLOCKED_PATH.search(url):
+                continue
+            seen.add(url)
+            fetched = self._fetch(url)
+            if not fetched:
+                results.append(CrawlResult(
+                    self.source_id, self.institution, "", url, "unknown", "", "",
+                    datetime.now(timezone.utc).isoformat(timespec="seconds"), "", "skipped_or_unavailable",
+                ))
+                continue
+
+            content, content_type, final_url = fetched
+            digest = sha256(content).hexdigest()
+            metadata = self._metadata(content, content_type, final_url)
+            if metadata:
+                document_type = "other"
+                if self.groq_extractor:
+                    try:
+                        classification = self.groq_extractor.classify(
+                            self.institution,
+                            metadata["title"],
+                            metadata["headings"],
+                            metadata["programmes"],
+                            metadata["academic_years"],
+                        )
+                        if classification:
+                            document_type = classification["document_type"]
+                    except Exception as exc:
+                        LOG.warning("Groq fallback for %s: %s", final_url, exc)
+                results.append(CrawlResult(
+                    self.source_id,
+                    self.institution,
+                    metadata["title"],
+                    final_url,
+                    document_type,
+                    ";".join(metadata["programmes"]),
+                    ";".join(metadata["academic_years"]),
+                    datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    digest,
+                    "metadata_extracted",
+                ))
+
+            if depth >= self.max_depth or "pdf" in content_type or final_url.lower().endswith(".pdf"):
+                continue
+            soup = BeautifulSoup(content, "html.parser")
+            for anchor in soup.find_all("a", href=True):
+                child = urljoin(final_url, anchor["href"])
+                child = urldefrag(child)[0]
+                label = anchor.get_text(" ", strip=True)
+                if BLOCKED_PATH.search(child) or BLOCKED_CONTENT.search(label):
+                    continue
+                if validate_url(child, self.allowed_domains, self.resolve_dns):
+                    if child not in seen:
+                        queue.append((child, depth + 1))
+        return results
+
+
+def write_results(path: Path, results: list[CrawlResult]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fields = list(CrawlResult.__dataclass_fields__.keys())
+    with path.open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = __import__("csv").DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows([result.__dict__ for result in results])
+
+
+def load_seeds(path: Path) -> dict[str, dict[str, Any]]:
+    import csv
+
+    grouped: dict[str, dict[str, Any]] = {}
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if str(row.get("enabled", "")).strip().lower() not in {"true", "1", "yes"}:
+                continue
+            url = str(row.get("url") or "").strip()
+            host = urlparse(url).hostname or ""
+            if not host or BLOCKED_PATH.search(url):
+                continue
+            source_id = re.sub(r"[^a-z0-9_-]+", "_", str(row.get("university") or "source").lower()).strip("_")
+            source = grouped.setdefault(source_id, {
+                "source_id": source_id,
+                "institution": str(row.get("university") or ""),
+                "allowed_domains": [],
+                "seed_urls": [],
+            })
+            if host not in source["allowed_domains"]:
+                source["allowed_domains"].append(host)
+            source["seed_urls"].append(url)
+    return grouped

@@ -1,0 +1,50 @@
+import unittest
+
+from prospect_engine.academic_crawler import (
+    extract_html_metadata, extract_pdf_metadata, validate_url, extract_programmes, extract_years,
+)
+
+
+class AcademicCrawlerTests(unittest.TestCase):
+    def test_extracts_only_programme_and_academic_year_metadata(self):
+        html = """
+        <html><head><title>City University UG Programmes</title>
+        <meta name="description" content="Affiliated colleges and undergraduate degree programmes"></head>
+        <body><h1>Undergraduate Programmes</h1>
+        <h2>BCA, BBA, B.Com and B.Sc</h2><h3>Academic Year 2026-27</h3>
+        <p>Contact: student@example.org, 9876543210</p></body></html>
+        """
+        row = extract_html_metadata(html, "https://university.example.edu/programmes", "City University")
+        self.assertIsNotNone(row)
+        self.assertEqual(row["institution"], "City University")
+        self.assertIn("BCA", row["programmes"])
+        self.assertIn("BBA", row["programmes"])
+        self.assertIn("2026-2027", row["academic_years"])
+        self.assertNotIn("student@example.org", row["evidence_text"])
+        self.assertNotIn("9876543210", row["evidence_text"])
+
+    def test_skips_merit_and_individual_student_result_pages(self):
+        html = "<html><title>Final Merit List</title><h1>Candidate Name and Roll No.</h1></html>"
+        self.assertIsNone(extract_html_metadata(html, "https://university.example.edu/merit-list"))
+
+    def test_does_not_persist_individual_names_from_structural_titles(self):
+        html = "<html><head><title>Rahul Sharma BCA Course Notice</title></head><body><h1>BCA course 2026-27</h1></body></html>"
+        row = extract_html_metadata(html, "https://university.example.edu/courses", "City University")
+        self.assertIsNotNone(row)
+        self.assertNotIn("Rahul Sharma", row["title"])
+        self.assertNotIn("Rahul Sharma", row["evidence_text"])
+        self.assertNotIn("Rahul Sharma", " ".join(row["headings"]))
+
+    def test_programme_and_year_rules_are_deterministic(self):
+        self.assertEqual(extract_programmes("Bachelor of Commerce, BCA and B.Sc."), ["BCA", "BCom", "BSc"])
+        self.assertEqual(extract_years("Academic Year 2025-26 and 2026/27"), ["2025-2026", "2026-2027"])
+
+    def test_url_allowlist_rejects_external_and_non_http_urls(self):
+        self.assertTrue(validate_url("https://sub.example.edu/programmes", ["example.edu"], resolve_dns=False))
+        self.assertFalse(validate_url("https://other.edu/programmes", ["example.edu"], resolve_dns=False))
+        self.assertFalse(validate_url("file:///C:/private.pdf", ["example.edu"], resolve_dns=False))
+        self.assertFalse(validate_url("http://127.0.0.1/admin", ["127.0.0.1"], resolve_dns=False))
+
+
+if __name__ == "__main__":
+    unittest.main()

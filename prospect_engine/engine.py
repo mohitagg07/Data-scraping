@@ -1,4 +1,8 @@
-"""Permission-gated prospect ingestion, normalisation, deduplication and QA."""
+"""Fail-closed ingestion for authorised student/prospect exports.
+
+No personal contact scraping occurs here. Sources must be authorised for
+MBA marketing and client sharing, and every record must carry consent evidence.
+"""
 from __future__ import annotations
 
 import argparse
@@ -7,22 +11,28 @@ from datetime import datetime, timezone
 import json
 import logging
 from pathlib import Path
-import re
 import sys
-import uuid
 from typing import Any, Iterable
+import uuid
+
+from .identity import identifier_keys, resolve_identity
+from .normalization import (
+    contact_fingerprint, email_looks_institutional,
+    normalize_email, normalize_indian_mobile, normalize_year, truthy,
+)
 
 LOG = logging.getLogger("prospect_engine")
 
 ALIASES = {
     "full_name": ("full_name", "name", "person_name", "student_name", "candidate_name"),
-    "email": ("email", "email_address", "work_email", "personal_email", "student_email"),
+    "email": ("email", "email_id", "email_address", "personal_email", "student_email"),
     "mobile_number": ("mobile_number", "phone", "phone_number", "mobile", "personal_mobile"),
     "degree": ("degree", "course", "qualification", "education", "programme", "program"),
-    "college_name": ("college_name", "college", "institution", "school", "university_college"),
+    "college_name": ("college_name", "college", "institution", "university_college"),
     "university": ("university", "university_name", "awarding_university", "affiliating_university"),
     "graduation_year": ("graduation_year", "passing_year", "year_of_completion", "completion_year", "batch_year"),
     "job_title": ("job_title", "title", "current_title", "designation", "headline"),
+    "contact_type": ("contact_type", "contact_kind", "contact_role"),
     "marketing_consent": ("mba_marketing_consent", "marketing_consent", "consent_for_mba_marketing"),
     "email_consent": ("email_consent", "email_marketing_consent", "consent_email"),
     "phone_consent": ("phone_consent", "mobile_consent", "phone_marketing_consent", "whatsapp_consent"),
@@ -32,24 +42,30 @@ ALIASES = {
     "provider_phone_status": ("phone_status", "phone_verification_status", "mobile_status"),
     "source_record_id": ("source_record_id", "record_id", "lead_id", "id"),
     "source_updated_at": ("source_updated_at", "updated_at", "submitted_at", "created_at"),
+    "consent_captured_at": ("consent_captured_at", "consent_timestamp", "submitted_at"),
+    "consent_version": ("consent_version", "consent_text_version", "form_version"),
+    "consent_evidence_reference": ("consent_evidence_reference", "consent_reference", "form_response_reference"),
 }
 
 OUTPUT_FIELDS = [
     "record_id", "full_name", "email", "mobile_number", "degree", "college_name",
-    "university", "graduation_year", "job_title", "record_type", "email_consent",
-    "phone_consent", "email_owner_verified", "phone_owner_verified",
-    "provider_email_status", "provider_phone_status", "source_id", "source_record_id",
-    "source_updated_at", "first_seen_at", "last_seen_at", "mba_marketing_consent",
-    "share_with_client", "permission_reference", "evidence_reference", "quality_flags"
+    "university", "graduation_year", "job_title", "record_type",
+    "mba_marketing_consent", "email_consent", "phone_consent",
+    "email_owner_verified", "phone_owner_verified",
+    "provider_email_status", "provider_phone_status",
+    "consent_captured_at", "consent_version", "consent_evidence_reference",
+    "source_id", "source_record_id", "source_url", "source_updated_at",
+    "source_permission_reference", "source_evidence_reference",
+    "first_seen_at", "last_seen_at", "source_references", "quality_flags",
 ]
+ROLE_CONTACT_TYPES = {
+    "institution", "office", "college", "campus", "switchboard",
+    "department", "admissions", "placement", "placements", "tpo", "admin",
+}
 
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
-
-
-def truthy(value: Any) -> bool:
-    return str(value or "").strip().lower() in {"1", "true", "yes", "y", "accepted", "granted", "opted_in"}
 
 
 def pick(row: dict[str, Any], field: str) -> Any:
@@ -60,48 +76,8 @@ def pick(row: dict[str, Any], field: str) -> Any:
     return ""
 
 
-def normalize_email(value: Any) -> tuple[str, str]:
-    email = str(value or "").strip().lower()
-    pattern = r"[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?)+"
-    if not email:
-        return "", "missing_email"
-    if len(email) > 254 or not re.fullmatch(pattern, email, re.I):
-        return "", "invalid_email_syntax"
-    return email, "syntax_only_not_owner_verified"
-
-
-def normalize_indian_mobile(value: Any) -> tuple[str, str]:
-    raw = str(value or "").strip()
-    if not raw:
-        return "", "missing_mobile"
-    digits = re.sub(r"\D", "", raw)
-    if digits.startswith("0091") and len(digits) == 14:
-        digits = digits[4:]
-    elif digits.startswith("91") and len(digits) == 12:
-        digits = digits[2:]
-    elif digits.startswith("0") and len(digits) == 11:
-        digits = digits[1:]
-    if len(digits) != 10 or digits[0] not in "6789":
-        return "", "invalid_indian_mobile_format"
-    return digits, "format_only_not_owner_verified"
-
-
-def normalize_year(value: Any) -> tuple[str, str]:
-    raw = str(value or "").strip()
-    match = re.fullmatch(r"(?:20)?(\d{2})\.0", raw)
-    if match:
-        raw = "20" + match.group(1)
-    match = re.search(r"\b(20\d{2})\b", raw)
-    if not match:
-        return "", "missing_or_unparseable_graduation_year"
-    year = int(match.group(1))
-    if year < 2000 or year > datetime.now().year + 8:
-        return "", "graduation_year_out_of_expected_range"
-    return str(year), "ok"
-
-
 def approved_source(source: dict[str, Any]) -> tuple[bool, list[str]]:
-    reasons = []
+    reasons: list[str] = []
     if source.get("enabled") is not True:
         reasons.append("source_not_enabled_explicitly")
     if source.get("is_authorized") is not True:
@@ -122,46 +98,81 @@ def approved_source(source: dict[str, Any]) -> tuple[bool, list[str]]:
 def normalize_record(raw: dict[str, Any], source: dict[str, Any], now: str | None = None) -> dict[str, Any]:
     stamp = now or utc_now()
     name = " ".join(str(pick(raw, "full_name") or "").split())
-    email, email_note = normalize_email(pick(raw, "email"))
-    mobile, mobile_note = normalize_indian_mobile(pick(raw, "mobile_number"))
-    year, year_note = normalize_year(pick(raw, "graduation_year"))
     degree = " ".join(str(pick(raw, "degree") or "").split())
     college = " ".join(str(pick(raw, "college_name") or "").split())
     university = " ".join(str(pick(raw, "university") or "").split())
+    year = normalize_year(pick(raw, "graduation_year"))
 
-    # Never infer student status from a job title or seniority label.
-    record_type = "student" if all((degree, college, university, year)) else (
-        "professional" if pick(raw, "job_title") else "unknown"
-    )
+    marketing_consent = truthy(pick(raw, "marketing_consent"))
     email_consent = truthy(pick(raw, "email_consent"))
     phone_consent = truthy(pick(raw, "phone_consent"))
-    marketing_consent = truthy(pick(raw, "marketing_consent"))
     email_owner_verified = truthy(pick(raw, "email_owner_verified"))
     phone_owner_verified = truthy(pick(raw, "phone_owner_verified"))
+    role_type = str(pick(raw, "contact_type") or "").strip().casefold()
 
+    email = normalize_email(pick(raw, "email")) if marketing_consent and email_consent else ""
+    mobile = normalize_indian_mobile(pick(raw, "mobile_number")) if marketing_consent and phone_consent else ""
+
+    flags: list[str] = []
+    if not name:
+        flags.append("missing_name")
+    if not degree or not college or not university or not year:
+        flags.append("education_profile_incomplete")
+    if not marketing_consent:
+        flags.append("mba_marketing_consent_missing")
     if not email_consent:
-        email = ""
+        flags.append("email_consent_missing")
     if not phone_consent:
+        flags.append("phone_consent_missing")
+    if not pick(raw, "consent_captured_at"):
+        flags.append("missing_consent_timestamp")
+    if not pick(raw, "consent_version"):
+        flags.append("missing_consent_version")
+    if not pick(raw, "consent_evidence_reference"):
+        flags.append("missing_record_consent_evidence")
+    if pick(raw, "email") and email_consent and not email:
+        flags.append("invalid_email")
+    if email and email_looks_institutional(email):
+        email = ""
+        flags.append("institutional_or_role_email_rejected")
+    if pick(raw, "mobile_number") and phone_consent and not mobile:
+        flags.append("invalid_indian_mobile")
+    if role_type in ROLE_CONTACT_TYPES:
+        email = ""
         mobile = ""
+        flags.append("institutional_contact_role_rejected")
 
-    flags = []
-    for note in (email_note, mobile_note, year_note):
-        if note not in {"ok", "syntax_only_not_owner_verified", "format_only_not_owner_verified"}:
-            flags.append(note)
+    consent_complete = all((
+        marketing_consent, pick(raw, "consent_captured_at"),
+        pick(raw, "consent_version"), pick(raw, "consent_evidence_reference"),
+    ))
+    if not consent_complete:
+        email = ""
+        mobile = ""
+    if not email:
+        email_owner_verified = False
+    if not mobile:
+        phone_owner_verified = False
     if email and not email_owner_verified:
         flags.append("email_owner_not_verified")
     if mobile and not phone_owner_verified:
         flags.append("phone_owner_not_verified")
-    if record_type != "student":
-        flags.append("education_profile_incomplete_not_classified_as_student")
-    if not marketing_consent:
-        flags.append("mba_marketing_consent_missing")
 
+    record_type = "student" if all((degree, college, university, year)) else (
+        "professional" if pick(raw, "job_title") else "unknown"
+    )
     source_id = str(source.get("source_id") or source.get("source_name") or "unknown_source")
     source_record_id = str(pick(raw, "source_record_id") or "").strip()
-    identity = email or mobile or source_record_id or uuid.uuid4().hex
+    primary = email or mobile
+    if primary:
+        record_key = contact_fingerprint("email" if email else "phone", primary)
+    elif source_record_id:
+        record_key = source_record_id
+    else:
+        record_key = uuid.uuid4().hex
+
     return {
-        "record_id": f"{source_id}:{identity}",
+        "record_id": f"{source_id}:{record_key[:24]}",
         "full_name": name,
         "email": email,
         "mobile_number": mobile,
@@ -171,21 +182,25 @@ def normalize_record(raw: dict[str, Any], source: dict[str, Any], now: str | Non
         "graduation_year": year,
         "job_title": str(pick(raw, "job_title") or "").strip(),
         "record_type": record_type,
-        "email_consent": email_consent,
-        "phone_consent": phone_consent,
-        "email_owner_verified": email_owner_verified,
-        "phone_owner_verified": phone_owner_verified,
+        "mba_marketing_consent": marketing_consent,
+        "email_consent": email_consent and bool(email),
+        "phone_consent": phone_consent and bool(mobile),
+        "email_owner_verified": email_owner_verified and bool(email),
+        "phone_owner_verified": phone_owner_verified and bool(mobile),
         "provider_email_status": str(pick(raw, "provider_email_status") or "").strip(),
         "provider_phone_status": str(pick(raw, "provider_phone_status") or "").strip(),
+        "consent_captured_at": str(pick(raw, "consent_captured_at") or "").strip(),
+        "consent_version": str(pick(raw, "consent_version") or "").strip(),
+        "consent_evidence_reference": str(pick(raw, "consent_evidence_reference") or "").strip(),
         "source_id": source_id,
         "source_record_id": source_record_id,
+        "source_url": str(source.get("source_url") or source.get("url") or "").strip(),
         "source_updated_at": str(pick(raw, "source_updated_at") or "").strip(),
+        "source_permission_reference": str(source.get("permission_reference") or ""),
+        "source_evidence_reference": str(source.get("evidence_reference") or ""),
         "first_seen_at": stamp,
         "last_seen_at": stamp,
-        "mba_marketing_consent": marketing_consent,
-        "share_with_client": source.get("share_with_client") is True,
-        "permission_reference": str(source.get("permission_reference") or ""),
-        "evidence_reference": str(source.get("evidence_reference") or ""),
+        "source_references": str(source.get("source_url") or source.get("url") or source_id),
         "quality_flags": ";".join(flags),
     }
 
@@ -202,7 +217,7 @@ def read_jsonl(path: Path) -> Iterable[dict[str, Any]]:
                 continue
             item = json.loads(line)
             if not isinstance(item, dict):
-                raise ValueError(f"{path}:{line_no}: every JSONL line must be an object")
+                raise ValueError(f"{path}:{line_no}: each JSONL line must be an object")
             yield item
 
 
@@ -222,26 +237,129 @@ def write_csv(path: Path, rows: list[dict[str, Any]], fields: list[str] = OUTPUT
         writer.writerows(rows)
 
 
-def identity_keys(row: dict[str, Any]) -> set[str]:
-    keys = set()
+def load_suppression_rows(path: Path) -> list[dict[str, Any]]:
+    return list(read_csv(path)) if path.exists() else []
+
+
+def suppression_keys(rows: list[dict[str, Any]]) -> set[tuple[str, str]]:
+    return {
+        (str(row.get("channel") or ""), str(row.get("fingerprint") or ""))
+        for row in rows if row.get("channel") and row.get("fingerprint")
+    }
+
+
+def add_suppression(output_dir: Path, channel: str, value: str, reason: str) -> None:
+    channel = channel.strip().lower()
+    fingerprint = contact_fingerprint(channel, value)
+    if not fingerprint:
+        raise ValueError("The supplied contact value is not a valid email/mobile number")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    path = output_dir / "suppression.csv"
+    rows = load_suppression_rows(path)
+    if any(row.get("channel") == channel and row.get("fingerprint") == fingerprint for row in rows):
+        return
+    rows.append({
+        "channel": channel, "fingerprint": fingerprint,
+        "reason": reason.strip() or "user_requested_suppression",
+        "created_at": utc_now(),
+    })
+    write_csv(path, rows, ["channel", "fingerprint", "reason", "created_at"])
+
+
+def _append_flag(row: dict[str, Any], flag: str) -> None:
+    flags = [x for x in str(row.get("quality_flags") or "").split(";") if x]
+    if flag not in flags:
+        flags.append(flag)
+    row["quality_flags"] = ";".join(flags)
+
+
+def _scrub_shared_existing_identifiers(
+    records: list[dict[str, Any]],
+    suppressed: set[tuple[str, str]],
+    suppression_rows: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    owners: dict[tuple[str, str], set[str]] = {}
+    for row in records:
+        for channel, field in (("email", "email"), ("phone", "mobile_number")):
+            value = row.get(field)
+            fingerprint = contact_fingerprint(channel, value) if value else ""
+            if fingerprint:
+                owners.setdefault((channel, fingerprint), set()).add(str(row.get("record_id") or ""))
+    shared = {key for key, ids in owners.items() if len(ids - {""}) > 1}
+    for channel, fingerprint in shared:
+        if (channel, fingerprint) not in suppressed:
+            suppression_rows.append({
+                "channel": channel, "fingerprint": fingerprint,
+                "reason": "shared_identifier_found_in_existing_master",
+                "created_at": utc_now(),
+            })
+            suppressed.add((channel, fingerprint))
+    for row in records:
+        for channel, field, consent_field, verified_field in (
+            ("email", "email", "email_consent", "email_owner_verified"),
+            ("phone", "mobile_number", "phone_consent", "phone_owner_verified"),
+        ):
+            value = row.get(field)
+            fingerprint = contact_fingerprint(channel, value) if value else ""
+            if fingerprint and (channel, fingerprint) in shared:
+                row[field] = ""
+                row[consent_field] = False
+                row[verified_field] = False
+                _append_flag(row, f"shared_{channel}_identifier_suppressed")
+                _append_flag(row, "identity_review_required")
+    return records
+
+
+def _merge_record(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
+    merged = dict(existing)
+    for field in ("degree", "college_name", "university", "graduation_year", "job_title"):
+        if not str(merged.get(field) or "").strip() and str(incoming.get(field) or "").strip():
+            merged[field] = incoming[field]
+    for field in ("email", "mobile_number"):
+        if not str(merged.get(field) or "").strip() and str(incoming.get(field) or "").strip():
+            merged[field] = incoming[field]
+    for field in (
+        "email_consent", "phone_consent", "email_owner_verified", "phone_owner_verified",
+        "provider_email_status", "provider_phone_status", "consent_captured_at",
+        "consent_version", "consent_evidence_reference",
+    ):
+        if str(incoming.get(field) or "").strip():
+            merged[field] = incoming[field]
+    refs = [x for x in str(merged.get("source_references", "")).split(" | ") if x]
+    new_ref = str(incoming.get("source_references") or "")
+    if new_ref and new_ref not in refs:
+        refs.append(new_ref)
+    merged["source_references"] = " | ".join(refs)
+    merged["last_seen_at"] = incoming.get("last_seen_at") or utc_now()
+    return merged
+
+
+def _record_keys(row: dict[str, Any]) -> set[tuple[str, str]]:
+    keys: set[tuple[str, str]] = set()
     if row.get("email"):
-        keys.add("email:" + row["email"].strip().lower())
+        keys.add(("email", contact_fingerprint("email", row["email"])))
     if row.get("mobile_number"):
-        keys.add("phone:" + row["mobile_number"].strip())
+        keys.add(("phone", contact_fingerprint("phone", row["mobile_number"])))
     return keys
 
 
 def run_pipeline(registry_path: Path, base_dir: Path, output_dir: Path) -> dict[str, Any]:
+    output_dir.mkdir(parents=True, exist_ok=True)
     sources = load_registry(registry_path)
     master_path = output_dir / "master_records.csv"
     existing = list(read_csv(master_path)) if master_path.exists() else []
-    seen = {}
-    for row in existing:
-        for key in identity_keys(row):
-            seen.setdefault(key, row.get("record_id", "existing"))
+    suppression_path = output_dir / "suppression.csv"
+    suppression_rows = load_suppression_rows(suppression_path)
+    suppressed = suppression_keys(suppression_rows)
 
-    new_records, duplicates, quarantined, source_report = [], [], [], []
-    student_this_run = marketing_this_run = verified_this_run = total_scanned = 0
+    existing = _scrub_shared_existing_identifiers(existing, suppressed, suppression_rows)
+    new_records: list[dict[str, Any]] = []
+    updated_records: list[dict[str, Any]] = []
+    duplicates: list[dict[str, Any]] = []
+    conflicts: list[dict[str, Any]] = []
+    quarantine: list[dict[str, Any]] = []
+    source_report: list[dict[str, Any]] = []
+    total_scanned = 0
 
     for source in sources:
         source_id = str(source.get("source_id") or "unnamed_source")
@@ -251,7 +369,10 @@ def run_pipeline(registry_path: Path, base_dir: Path, output_dir: Path) -> dict[
             continue
         allowed, reasons = approved_source(source)
         if not allowed:
-            source_report.append({"source_id": source_id, "status": "blocked", "records_scanned": 0, "reason": ";".join(reasons)})
+            source_report.append({
+                "source_id": source_id, "status": "blocked",
+                "records_scanned": 0, "reason": ";".join(reasons),
+            })
             continue
 
         try:
@@ -272,101 +393,202 @@ def run_pipeline(registry_path: Path, base_dir: Path, output_dir: Path) -> dict[
                 source_report.append({"source_id": source_id, "status": "unsupported_source_type", "records_scanned": 0})
                 continue
 
-            scanned = added = duped = 0
+            scanned = added = updated = duplicate_count = conflict_count = quarantined = 0
             for raw in iterator:
-                scanned += 1
                 total_scanned += 1
+                scanned += 1
                 row = normalize_record(raw, source)
+
                 if not row["full_name"] or not (row["email"] or row["mobile_number"]):
-                    row["quality_flags"] += (";" if row["quality_flags"] else "") + "missing_name_or_consented_contact"
-                    quarantined.append(row)
+                    _append_flag(row, "missing_name_or_consented_contact")
+                    row["email"] = ""
+                    row["mobile_number"] = ""
+                    quarantine.append(row)
+                    quarantined += 1
                     continue
+
                 if not row["mba_marketing_consent"]:
-                    row["quality_flags"] += (";" if row["quality_flags"] else "") + "record_level_mba_marketing_consent_missing"
-                    quarantined.append(row)
+                    _append_flag(row, "record_level_mba_consent_missing")
+                    row["email"] = ""
+                    row["mobile_number"] = ""
+                    quarantine.append(row)
+                    quarantined += 1
                     continue
-                keys = identity_keys(row)
-                match = next(((key, seen[key]) for key in keys if key in seen), None)
-                if match:
-                    duplicates.append({"record_id": row["record_id"], "duplicate_of": match[1], "match_key": match[0], "source_id": source_id})
-                    duped += 1
+
+                if _record_keys(row) & suppressed:
+                    _append_flag(row, "suppressed_contact")
+                    row["email"] = ""
+                    row["mobile_number"] = ""
+                    quarantine.append(row)
+                    quarantined += 1
                     continue
-                for key in keys:
-                    seen[key] = row["record_id"]
+
+                decision = resolve_identity(row, existing + new_records)
+                if decision.status == "conflict":
+                    candidate_keys = identifier_keys(row)
+                    for matched_record in existing + new_records:
+                        if candidate_keys & identifier_keys(matched_record):
+                            _append_flag(matched_record, "identity_review_required")
+                    if decision.reason == "same_contact_identifier_but_different_person_name":
+                        target = next((r for r in existing + new_records if r.get("record_id") == decision.matched_record_id), None)
+                        if target:
+                            for key in decision.match_keys:
+                                if key.startswith("email:") and target.get("email"):
+                                    fingerprint = contact_fingerprint("email", target["email"])
+                                    suppressed.add(("email", fingerprint))
+                                    suppression_rows.append({
+                                        "channel": "email", "fingerprint": fingerprint,
+                                        "reason": "shared_email_identifier_conflict",
+                                        "created_at": utc_now(),
+                                    })
+                                    target["email"] = ""
+                                    target["email_consent"] = False
+                                    target["email_owner_verified"] = False
+                                    _append_flag(target, "shared_email_identifier_suppressed")
+                                elif key.startswith("phone:") and target.get("mobile_number"):
+                                    fingerprint = contact_fingerprint("phone", target["mobile_number"])
+                                    suppressed.add(("phone", fingerprint))
+                                    suppression_rows.append({
+                                        "channel": "phone", "fingerprint": fingerprint,
+                                        "reason": "shared_phone_identifier_conflict",
+                                        "created_at": utc_now(),
+                                    })
+                                    target["mobile_number"] = ""
+                                    target["phone_consent"] = False
+                                    target["phone_owner_verified"] = False
+                                    _append_flag(target, "shared_phone_identifier_suppressed")
+                                if key.startswith(("email:", "phone:")):
+                                    updated_records.append(dict(target))
+                    _append_flag(row, decision.reason)
+                    _append_flag(row, "identity_review_required")
+                    row["email"] = ""
+                    row["mobile_number"] = ""
+                    conflicts.append(row)
+                    conflict_count += 1
+                    continue
+
+                if decision.status == "review":
+                    _append_flag(row, decision.reason)
+                    row["email"] = ""
+                    row["mobile_number"] = ""
+                    conflicts.append(row)
+                    conflict_count += 1
+                    continue
+
+                if decision.status == "duplicate":
+                    target = next(r for r in existing + new_records if r.get("record_id") == decision.matched_record_id)
+                    merged = _merge_record(target, row)
+                    target.clear()
+                    target.update(merged)
+                    duplicates.append({
+                        "incoming_record_id": row["record_id"],
+                        "existing_record_id": decision.matched_record_id,
+                        "source_id": source_id,
+                        "reason": decision.reason,
+                        "match_keys": ";".join(decision.match_keys),
+                    })
+                    updated_records.append(dict(merged))
+                    updated += 1
+                    duplicate_count += 1
+                    continue
+
                 new_records.append(row)
                 added += 1
-                if row["record_type"] == "student":
-                    student_this_run += 1
-                marketing_this_run += 1
-                if row["email_owner_verified"] and row["phone_owner_verified"] and row["email_consent"] and row["phone_consent"]:
-                    verified_this_run += 1
-            source_report.append({"source_id": source_id, "status": "processed", "records_scanned": scanned, "new_records": added, "duplicates": duped})
+
+            source_report.append({
+                "source_id": source_id, "status": "processed", "records_scanned": scanned,
+                "new_records": added, "updated_existing": updated,
+                "duplicates": duplicate_count, "conflicts": conflict_count,
+                "quarantined": quarantined,
+            })
         except Exception as exc:
             LOG.exception("Source failed: %s", source_id)
-            source_report.append({"source_id": source_id, "status": "source_error", "records_scanned": 0, "reason": str(exc)})
+            source_report.append({
+                "source_id": source_id, "status": "source_error",
+                "records_scanned": 0, "reason": str(exc),
+            })
 
     master = existing + new_records
-    students = [r for r in master if r.get("record_type") == "student"]
-    marketing = [
+    eligible = [
         r for r in master
-        if str(r.get("mba_marketing_consent", "")).lower() == "true"
-        and str(r.get("share_with_client", "")).lower() == "true"
+        if truthy(r.get("mba_marketing_consent"))
         and (r.get("email") or r.get("mobile_number"))
+        and "identity_review_required" not in str(r.get("quality_flags") or "").split(";")
     ]
+    students = [r for r in eligible if r.get("record_type") == "student"]
+    complete_contacts = [r for r in eligible if r.get("email") and r.get("mobile_number")]
     fully_verified = [
-        r for r in marketing
-        if all(str(r.get(k, "")).lower() == "true" for k in (
-            "email_owner_verified", "phone_owner_verified", "email_consent", "phone_consent"
-        ))
+        r for r in complete_contacts
+        if truthy(r.get("email_owner_verified")) and truthy(r.get("phone_owner_verified"))
+        and truthy(r.get("email_consent")) and truthy(r.get("phone_consent"))
     ]
+
     write_csv(master_path, master)
     write_csv(output_dir / "new_records.csv", new_records)
+    write_csv(output_dir / "updated_records.csv", updated_records)
     write_csv(output_dir / "student_candidates.csv", students)
-    write_csv(output_dir / "mba_marketing_candidates.csv", marketing)
+    write_csv(output_dir / "mba_marketing_candidates.csv", eligible)
+    write_csv(output_dir / "complete_contact_candidates.csv", complete_contacts)
     write_csv(output_dir / "fully_verified_candidates.csv", fully_verified)
-    write_csv(output_dir / "duplicates.csv", duplicates, ["record_id", "duplicate_of", "match_key", "source_id"])
-    write_csv(output_dir / "quarantine.csv", quarantined)
+    write_csv(output_dir / "duplicates.csv", duplicates, [
+        "incoming_record_id", "existing_record_id", "source_id", "reason", "match_keys",
+    ])
+    write_csv(output_dir / "identity_conflicts.csv", conflicts)
+    write_csv(output_dir / "quarantine.csv", quarantine)
+    write_csv(suppression_path, suppression_rows, ["channel", "fingerprint", "reason", "created_at"])
 
     report = {
         "generated_at": utc_now(),
         "records_scanned_this_run": total_scanned,
-        "existing_master_records": len(existing),
-        "new_unique_records": len(new_records),
+        "existing_master_records_before_run": len(existing),
+        "new_unique_records_this_run": len(new_records),
+        "updated_existing_records_this_run": len(updated_records),
         "master_records_total": len(master),
-        "student_candidates_this_run": student_this_run,
         "student_candidates_total": len(students),
-        "mba_marketing_candidates_this_run": marketing_this_run,
-        "mba_marketing_candidates_total": len(marketing),
-        "fully_verified_candidates_this_run": verified_this_run,
-        "fully_verified_candidates_total": len(fully_verified),
-        "duplicates_this_run": len(duplicates),
-        "quarantined_this_run": len(quarantined),
-        "sources": source_report,
-        "important_note": "Student classification requires explicit degree, college, university and graduation year. Provider status labels and phone format checks are not proof of contact ownership."
+        "mba_marketing_candidates_total": len(eligible),
+        "complete_email_and_phone_total": len(complete_contacts),
+        "fully_owner_verified_email_and_phone_total": len(fully_verified),
+        "duplicates_detected_this_run": len(duplicates),
+        "identity_conflicts_this_run": len(conflicts),
+        "quarantined_this_run": len(quarantine),
+        "suppression_entries_total": len(suppression_rows),
+        "source_results": source_report,
+        "contact_verification_note": "Formatting and provider status are not proof of contact ownership.",
+        "student_classification_note": "Student status requires explicit degree, college, university and graduation year.",
     }
-    output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "run_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Import permitted prospect datasets; no profile scraping.")
+    parser = argparse.ArgumentParser(description="Import authorised prospect datasets with strict identity resolution.")
     parser.add_argument("--registry", default="config/source_registry.json")
     parser.add_argument("--base-dir", default=".")
     parser.add_argument("--output-dir", default="output/prospect_engine")
-    parser.add_argument("--log-level", default="INFO")
+    parser.add_argument("--suppress-email", default="")
+    parser.add_argument("--suppress-phone", default="")
+    parser.add_argument("--suppression-reason", default="user_requested_suppression")
     args = parser.parse_args(argv)
-    logging.basicConfig(level=getattr(logging, args.log_level.upper(), logging.INFO), format="%(levelname)s %(message)s")
+
     base = Path(args.base_dir).resolve()
-    registry = (base / args.registry).resolve()
     output = (base / args.output_dir).resolve()
+    if args.suppress_email or args.suppress_phone:
+        if args.suppress_email:
+            add_suppression(output, "email", args.suppress_email, args.suppression_reason)
+        if args.suppress_phone:
+            add_suppression(output, "phone", args.suppress_phone, args.suppression_reason)
+        print("Suppression fingerprint stored; raw contact value was not written.")
+        return 0
+
+    registry = (base / args.registry).resolve()
     if not registry.exists():
         LOG.error("Source registry not found: %s; copy config/source_registry.example.json first", registry)
         return 2
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     try:
         report = run_pipeline(registry, base, output)
-    except Exception as exc:
-        LOG.exception("Pipeline failed: %s", exc)
+    except Exception:
+        LOG.exception("Prospect pipeline failed")
         return 1
     print(json.dumps(report, indent=2))
     return 0

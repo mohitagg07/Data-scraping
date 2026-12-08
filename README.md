@@ -1,84 +1,128 @@
-# Prospect Data Engine
+# Prospect Engine V11
 
-A data-only ingestion and quality pipeline for permitted MBA-prospect datasets. The canonical entry point is `prospect_engine`; it imports authorised exports and submitted lead-form responses, normalises fields, classifies student records only where academic attributes are explicit, deduplicates repeat refreshes, and creates local audit-friendly outputs.
+A small, auditable Python project for public academic-source discovery and authorised student-prospect imports.
 
-It does **not** scrape LinkedIn profiles, Naukri resumes, private groups or student portals; it does not guess email addresses or make calls/send SMS; and it does not treat vendor status labels or phone-number shape as proof of contact ownership.
+## What this project does
 
-## Active components
+- Crawls configured public university/college pages and PDFs for **non-personal academic metadata**.
+- Obeys `robots.txt`, stays inside configured host allowlists, blocks private-network URLs and limits request size/depth.
+- Skips pages that look like individual student result, merit, rank, roll-number or candidate lists.
+- Extracts institution, degree-programme and academic-year metadata with deterministic Python rules.
+- Optionally asks Groq to classify already-extracted page headings. It never sends full page/PDF text, student names or contact details to Groq.
+- Imports CSV/JSONL, approved Apify dataset exports and authorised LinkedIn Lead Gen form responses only when source permissions and record-level consents are explicit.
+- Normalises permitted contacts, rejects generic institutional email mailboxes, detects exact email/phone duplicates, flags cross-record conflicts and keeps a hash-only suppression ledger.
+- Refreshes matching records in place and keeps source provenance.
 
-- **CSV / JSONL import:** provider or institutional exports whose actual licence permits MBA-marketing use and sharing with the named client.
-- **Apify dataset import:** retrieves an already-created dataset through the Apify Dataset Items API. It does not launch an Actor. API access does not grant a downstream marketing licence.
-- **LinkedIn Lead Sync:** retrieves responses people already submitted through forms owned by the authorised client account. Separate LinkedIn Lead Sync approval, OAuth scope, account role and owner URN are required. It is not a member-profile search endpoint.
+## Important limits
 
-## Key source finding
+The academic crawler is **not a personal-contact scraper**. It does not extract student names, personal email addresses, mobile numbers, roll numbers or individual result records from public pages/PDFs. It also does not scrape LinkedIn profiles, Naukri/Resdex resumes, private groups or student portals.
 
-The demo workbook's column patterns resemble outputs from Apify B2B contact-finder actors. This resemblance is a lead for source investigation, not proof of which actor produced the workbook. The currently inspected `code_crafter/leads-finder` actor describes itself as B2B prospecting; `pipelinelabs/lead-scraper-apollo-zoominfo-lusha` explicitly says B2B prospecting only. Do not use these outputs for consumer/student MBA marketing unless the provider gives written permission for that exact purpose and client sharing. See [Demo source review](docs/DEMO_SOURCE_REVIEW.md).
+The academic crawler's first seed set is limited to BCU and Bangalore University official public pages. Add further official domains only after checking their terms and robots policy.
 
-For a direct student-lead source, IndiaStudyChannel describes voluntarily submitted, course-specific higher-education leads, including MBA, and says it exposes APIs to approved educational agencies/institutions. Its published rules limit use to admissions for the institute represented and prohibit onward sharing. The client must qualify as the represented institute or obtain written approval for the actual data flow; this is not a generic resale feed.
+The contact importer accepts only datasets whose documented rights permit MBA marketing and transfer to the named client, plus record-level consent for the relevant contact channels. A syntactically valid email or mobile number is not ownership verification.
 
 ## Install (Windows PowerShell)
 
 ```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
+py -3.11 -m venv .venv
+.\\.venv\\Scripts\\Activate.ps1
 py -m pip install -r requirements.txt
 Copy-Item .env.example .env
 Copy-Item config/source_registry.example.json config/source_registry.json
 ```
 
-Edit the local `config/source_registry.json` only after checking the source contract/consent and sharing rights. Keep API tokens in `.env` or a deployment secret manager, never in Git.
+Keep real API keys and data in local `.env`, `config/source_registry.json`, `inputs/exports/` and `output/`. These are ignored by Git.
 
-## Configure a source
+## Run public academic metadata discovery
 
-Each source is disabled by default. To enable one, the local registry entry must include all of:
-
-- `enabled: true`
-- `is_authorized: true`
-- `allowed_purposes` containing `mba_marketing`
-- `share_with_client: true` only where the contract/notice permits sharing with the named client
-- a permission reference, evidence reference, reviewer and review date
-
-For LinkedIn, map exact `field_question_ids` and `consent_ids` from the client's own form. Do not assume consent. The form must tell people who collects the data, the MBA purpose and which organisation receives it.
-
-For Apify, set `dataset_id` only after the specific Actor, data provenance, downstream use and client-sharing rights have been reviewed. The two B2B actors identified during demo research are not approved student-marketing sources by default.
-
-## Run
+Deterministic extraction works without Groq:
 
 ```powershell
-$env:LINKEDIN_ACCESS_TOKEN = "<client-authorised-token>"
-$env:LINKEDIN_VERSION = "202610"
-$env:APIFY_API_TOKEN = "<apify-token>"
+py -m prospect_engine.crawler_cli --seeds config/source_seeds.csv --output-dir output/academic_research --max-pages 80 --max-depth 2
+```
+
+Optional Groq classification:
+
+```powershell
+$env:GROQ_API_KEY = "your-key"
+$env:GROQ_MODEL = "openai/gpt-oss-20b"
+py -m prospect_engine.crawler_cli --use-groq
+```
+
+Groq is optional. Use a model available to your account; free-tier availability and quotas are controlled by Groq and may change. When the API is absent, rate-limited or fails, deterministic extraction continues.
+
+## Run an authorised contact-data import
+
+1. Copy `config/source_registry.example.json` to `config/source_registry.json`.
+2. Configure a source only after verifying its licence/consent and client-sharing rights.
+3. Put the authorised CSV under `inputs/exports/` and map its path in the registry.
+4. Ensure each row contains MBA-marketing consent, separate email/phone channel consent, consent timestamp, wording version and a consent-evidence reference.
+5. Run:
+
+```powershell
 py -m prospect_engine.cli --registry config/source_registry.json --base-dir . --output-dir output/prospect_engine
 ```
 
-Only credentials for configured source types are required. Do not copy credentials into the JSON registry.
+The engine will fail closed when source permission is incomplete. It will not guess missing consent or generate email/phone details.
 
-## Output files
+## Duplicate and conflict rules
 
-- `master_records.csv`: cumulative exact-deduplicated master.
-- `new_records.csv`: unique records added on this run.
-- `student_candidates.csv`: rows explicitly carrying degree, college, university and graduation year, and passing the MBA-purpose source and record checks.
-- `mba_marketing_candidates.csv`: rows whose source permission, client-sharing right and record-level MBA consent are present; unconsented channel values are blanked.
-- `fully_verified_candidates.csv`: subset with consent for both channels and explicit owner-verification flags for both email and mobile.
-- `duplicates.csv`: exact email/phone duplicate audit.
-- `quarantine.csv`: rows that cannot be treated as usable MBA-marketing prospects.
-- `run_report.json`: source-level counts, blocked-source reasons and data-quality totals.
+- Exact normalised email or Indian mobile match: update the existing master record; do not create a second lead.
+- Email and phone matching different existing records: quarantine as an identity conflict.
+- Same academic profile but no shared contact identifier: quarantine for review; do not auto-merge based on name alone.
+- Generic mailboxes such as `admissions@`, `info@`, `placement@` and `office@`: reject as student email addresses.
+- A contact present in the suppression ledger: quarantine it on every later refresh.
+- Suppression stores only a SHA-256 fingerprint, not the raw email or phone.
 
-## Quality definitions
+Add a suppression entry (the raw value is not written to the ledger):
 
-- Email syntax and Indian mobile-number shape are formatting checks only.
-- Provider values such as `deliverable`, `validated` or `verified` remain in separate provider-status columns. They are never promoted to ownership verification.
-- A person is classified as a `student` only if degree, college, university and graduation year are all present explicitly. An intern/entry-level job title does not establish current student status.
-- Invalid email and Indian mobile formats are removed from client-facing contact fields and recorded in quality flags.
-- Exact email/phone matching is used for dedupe. Similar names are not merged without a reliable identifier.
+```powershell
+py -m prospect_engine.cli --suppress-email "person@example.org" --suppression-reason "opt_out"
+py -m prospect_engine.cli --suppress-phone "9876543210" --suppression-reason "opt_out"
+```
 
-## Legacy code
+## Outputs
 
-`lead_acquisition/` (the BCU/BU-branded registration/outreach app) and `v10_7_engine/` (the older monolithic importer) are retained temporarily for migration/reference but are **not** the canonical pipeline. New functionality belongs in `prospect_engine/`. They can be removed after any existing deployment or data dependency has been confirmed migrated.
+Academic crawler:
+- `academic_sources.csv`: source URL, institution hint, document type, degree programmes, academic years, fetch timestamp, content hash and status.
+- `run_report.json`: crawl counts. The crawler records zero individual names/contact details.
 
-## Security and operations
+Authorised contact importer:
+- `master_records.csv`: cumulative unique master.
+- `new_records.csv`: only new unique people.
+- `updated_records.csv`: existing people refreshed from another authorised source.
+- `student_candidates.csv`: explicit academic profiles.
+- `mba_marketing_candidates.csv`: eligible records with documented MBA consent and authorised sharing.
+- `complete_contact_candidates.csv`: eligible records containing both email and mobile.
+- `fully_verified_candidates.csv`: subset with genuine owner-verification flags for both channels.
+- `duplicates.csv`, `identity_conflicts.csv`, `quarantine.csv`, `suppression.csv`, `run_report.json`.
 
-- Never commit contact exports, raw student records, databases, `.env`, provider credentials or permission evidence.
-- Make the GitHub repository private before keeping production-derived data in its history; deleting a file from the latest tree does not remove previous commits, forks, caches or clones.
-- Rotate any credential that was ever committed to the public repository.
-- Do not describe a dataset as student leads unless the education fields support that classification.
+All outputs are local and Git-ignored.
+
+## Tests
+
+```powershell
+py -m unittest discover -s tests -v
+```
+
+## Repository structure
+
+```
+prospect_engine/
+  academic_crawler.py
+  crawler_cli.py
+  engine.py
+  identity.py
+  normalization.py
+  groq_extractor.py
+  apify_dataset.py
+  linkedin_lead_sync.py
+config/
+  source_seeds.csv
+  source_registry.example.json
+inputs/
+  authorized_contacts_template.csv
+tests/
+```
+
+Legacy BCU/BU registration, outreach, versioned V10 pipelines and one-off scratch scripts have been retired from this branch. Their history remains in Git; removing them from the current tree does not rewrite previous commits.

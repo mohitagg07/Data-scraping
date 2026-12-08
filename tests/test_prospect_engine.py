@@ -1,182 +1,168 @@
+import csv
 import json
 from pathlib import Path
 import tempfile
 import unittest
 
-from prospect_engine.engine import normalize_record, approved_source, run_pipeline
-from prospect_engine.linkedin_lead_sync import to_raw_record, LinkedInLeadSyncClient
-from prospect_engine.apify_dataset import ApifyDatasetClient
+from prospect_engine.engine import (
+    add_suppression, approved_source, normalize_record, run_pipeline,
+)
 
 
 class ProspectEngineTests(unittest.TestCase):
     def setUp(self):
         self.source = {
-            "source_id": "approved_test_source",
+            "source_id": "authorised_test_source",
+            "type": "csv",
             "enabled": True,
             "is_authorized": True,
             "allowed_purposes": ["mba_marketing"],
             "share_with_client": True,
-            "permission_reference": "CONTRACT-001",
-            "evidence_reference": "vault://evidence-001",
-            "reviewed_by": "reviewer",
-            "reviewed_at": "2026-12-07",
+            "permission_reference": "TEST-CONTRACT-1",
+            "evidence_reference": "vault://source-approval-1",
+            "reviewed_by": "qa",
+            "reviewed_at": "2026-12-08",
+            "source_url": "https://provider.example.test/export",
+        }
+        self.good = {
+            "full_name": "A Student",
+            "email": "a.student@example.org",
+            "mobile_number": "9876543210",
+            "degree": "BCA",
+            "college_name": "City College",
+            "university": "City University",
+            "graduation_year": "2027",
+            "marketing_consent": "true",
+            "email_consent": "true",
+            "phone_consent": "true",
+            "email_owner_verified": "false",
+            "phone_owner_verified": "false",
+            "consent_captured_at": "2026-12-08T10:00:00+05:30",
+            "consent_version": "MBA-MARKETING-V1",
+            "consent_evidence_reference": "form-response-1",
         }
 
     def test_source_registry_fails_closed(self):
-        source = dict(self.source, is_authorized=False)
-        ok, reasons = approved_source(source)
+        blocked = dict(self.source, is_authorized=False)
+        ok, reasons = approved_source(blocked)
         self.assertFalse(ok)
         self.assertIn("source_not_explicitly_authorized", reasons)
 
-    def test_student_requires_explicit_education_fields(self):
-        raw = {
-            "name": "A. Student", "email": "a@example.org", "mobile": "+91 98765 43210",
-            "job_title": "Intern", "email_consent": "yes", "phone_consent": "yes",
-            "marketing_consent": "yes",
-        }
-        row = normalize_record(raw, self.source, now="2026-12-07T00:00:00+00:00")
-        self.assertEqual(row["record_type"], "professional")
-        self.assertEqual(row["email"], "a@example.org")
-        self.assertEqual(row["mobile_number"], "9876543210")
-        self.assertFalse(row["email_owner_verified"])
+    def test_student_requires_explicit_academic_fields(self):
+        row = normalize_record(self.good, self.source, now="2026-12-08T00:00:00+00:00")
+        self.assertEqual(row["record_type"], "student")
+        self.assertEqual(row["graduation_year"], "2027")
+        self.assertEqual(row["email"], "a.student@example.org")
 
-    def test_invalid_contact_formats_are_not_exported(self):
-        raw = {
-            "full_name": "Bad Data", "email": "not-an-email", "mobile_number": "12345",
-            "marketing_consent": True, "email_consent": True, "phone_consent": True,
-        }
-        row = normalize_record(raw, self.source)
+        incomplete = dict(self.good, university="")
+        row2 = normalize_record(incomplete, self.source)
+        self.assertNotEqual(row2["record_type"], "student")
+
+    def test_role_mailbox_is_never_a_student_email(self):
+        row = normalize_record(dict(self.good, email="admissions@college.edu"), self.source)
+        self.assertEqual(row["email"], "")
+        self.assertIn("institutional_or_role_email_rejected", row["quality_flags"])
+
+    def test_missing_consent_evidence_blanks_contacts(self):
+        row = normalize_record(dict(self.good, consent_version="", consent_evidence_reference=""), self.source)
         self.assertEqual(row["email"], "")
         self.assertEqual(row["mobile_number"], "")
-        self.assertIn("invalid_email_syntax", row["quality_flags"])
-        self.assertIn("invalid_indian_mobile_format", row["quality_flags"])
 
-    def test_student_requires_degree_college_university_and_year(self):
-        raw = {
-            "full_name": "B. Student", "email": "b@example.org", "email_consent": True,
-            "marketing_consent": True, "degree": "B.Com", "college_name": "City College",
-            "university": "Example University", "graduation_year": "2026",
-        }
-        self.assertEqual(normalize_record(raw, self.source)["record_type"], "student")
-
-    def test_unconsented_channel_is_removed(self):
-        raw = {
-            "full_name": "C", "email": "c@example.org", "mobile_number": "9876543210",
-            "marketing_consent": True, "email_consent": True, "phone_consent": False,
-        }
-        row = normalize_record(raw, self.source)
-        self.assertEqual(row["email"], "c@example.org")
-        self.assertEqual(row["mobile_number"], "")
-
-    def test_pipeline_deduplicates_and_refresh_is_idempotent(self):
+    def test_pipeline_detects_duplicates_and_refreshes_one_master_record(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            (root / "inputs").mkdir()
-            (root / "inputs" / "leads.csv").write_text(
-                "full_name,email,mobile_number,degree,college_name,university,graduation_year,marketing_consent,email_consent,phone_consent\n"
-                "D One,d@example.org,9876543211,BBA,ABC College,Example University,2026,yes,yes,yes\n"
-                "D Duplicate,d@example.org,9876543212,BBA,ABC College,Example University,2026,yes,yes,yes\n",
-                encoding="utf-8",
+            inputs = root / "inputs"
+            inputs.mkdir()
+            rows = [dict(self.good), dict(self.good, source_record_id="duplicate-2", source_updated_at="later")]
+            with (inputs / "leads.csv").open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
+                writer.writeheader()
+                writer.writerows(rows)
+            registry = {"sources": [dict(self.source, path="inputs/leads.csv")]}
+            registry_path = root / "registry.json"
+            registry_path.write_text(json.dumps(registry), encoding="utf-8")
+
+            first = run_pipeline(registry_path, root, root / "output")
+            self.assertEqual(first["new_unique_records_this_run"], 1)
+            self.assertEqual(first["duplicates_detected_this_run"], 1)
+            self.assertEqual(first["master_records_total"], 1)
+
+            second = run_pipeline(registry_path, root, root / "output")
+            self.assertEqual(second["new_unique_records_this_run"], 0)
+            self.assertEqual(second["master_records_total"], 1)
+            self.assertGreaterEqual(second["updated_existing_records_this_run"], 1)
+
+    def test_email_and_phone_pointing_to_different_records_is_quarantined(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            output = root / "output"
+            output.mkdir()
+            master_path = output / "master_records.csv"
+            columns = list(normalize_record(self.good, self.source).keys())
+            record_a = normalize_record(self.good, dict(self.source, source_id="a"))
+            record_b = normalize_record(
+                dict(self.good, full_name="B Student", email="b@example.org", mobile_number="9876543211"),
+                dict(self.source, source_id="b"),
             )
-            registry = {"sources": [dict(self.source, type="csv", path="inputs/leads.csv")]}
-            reg_path = root / "registry.json"
-            reg_path.write_text(json.dumps(registry), encoding="utf-8")
-            report = run_pipeline(reg_path, root, root / "output")
-            self.assertEqual(report["new_unique_records"], 1)
-            self.assertEqual(report["student_candidates_this_run"], 1)
-            self.assertEqual(report["duplicates_this_run"], 1)
-            refresh = run_pipeline(reg_path, root, root / "output")
-            self.assertEqual(refresh["new_unique_records"], 0)
-            self.assertEqual(refresh["master_records_total"], 1)
-            self.assertEqual(refresh["student_candidates_total"], 1)
+            with master_path.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=columns)
+                writer.writeheader()
+                writer.writerows([record_a, record_b])
+            incoming = dict(self.good, full_name="C Student", mobile_number="9876543211")
+            input_dir = root / "inputs"
+            input_dir.mkdir()
+            with (input_dir / "leads.csv").open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(incoming.keys()))
+                writer.writeheader()
+                writer.writerow(incoming)
+            registry = {"sources": [dict(self.source, path="inputs/leads.csv")]}
+            path = root / "registry.json"
+            path.write_text(json.dumps(registry), encoding="utf-8")
+            result = run_pipeline(path, root, output)
+            self.assertEqual(result["identity_conflicts_this_run"], 1)
+            self.assertEqual(result["new_unique_records_this_run"], 0)
 
-    def test_apify_dataset_paginates_with_bearer_auth(self):
-        class FakeResponse:
-            def __init__(self, payload):
-                self.payload = payload
-                self.status_code = 200
-            def raise_for_status(self):
-                return None
-            def json(self):
-                return self.payload
+    def test_shared_existing_phone_removes_both_records_from_client_output(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            output = root / "output"
+            output.mkdir()
+            master_path = output / "master_records.csv"
+            first = normalize_record(self.good, dict(self.source, source_id="first"))
+            second = normalize_record(
+                dict(self.good, full_name="Different Student", email="other@example.org"),
+                dict(self.source, source_id="second"),
+            )
+            with master_path.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(first.keys()))
+                writer.writeheader()
+                writer.writerows([first, second])
+            path = root / "registry.json"
+            path.write_text(json.dumps({"sources": []}), encoding="utf-8")
+            result = run_pipeline(path, root, output)
+            self.assertEqual(result["mba_marketing_candidates_total"], 0)
+            self.assertEqual(result["suppression_entries_total"], 1)
+            master = list(csv.DictReader(master_path.open("r", encoding="utf-8-sig", newline="")))
+            self.assertTrue(all(not row["mobile_number"] for row in master))
+            self.assertTrue(all("identity_review_required" in row["quality_flags"] for row in master))
 
-        class FakeSession:
-            def __init__(self):
-                self.calls = []
-            def get(self, url, headers, params, timeout):
-                self.calls.append((url, headers, params, timeout))
-                return FakeResponse([{"name": "A"}, {"name": "B"}] if len(self.calls) == 1 else [{"name": "C"}])
-
-        fake = FakeSession()
-        rows = list(ApifyDatasetClient("secret", session=fake).iter_items("dataset123", page_size=2))
-        self.assertEqual([r["name"] for r in rows], ["A", "B", "C"])
-        self.assertEqual(fake.calls[0][1]["Authorization"], "Bearer secret")
-        self.assertEqual(fake.calls[1][2]["offset"], 2)
-
-    def test_linkedin_response_mapping_uses_consent_flags(self):
-        source = {
-            "field_question_ids": {
-                "full_name": "1", "email": "2", "mobile_number": "3", "degree": "4",
-                "college_name": "5", "university": "6", "graduation_year": "7",
-            },
-            "consent_ids": {"mba_marketing": "10", "email": "11", "phone": "12"},
-        }
-        response = {
-            "id": "lead-1", "submittedAt": 1765065600000, "testLead": False,
-            "formResponse": {
-                "answers": [
-                    {"questionId": 1, "answerDetails": {"textQuestionAnswer": {"answer": "E. Student"}}},
-                    {"questionId": 2, "answerDetails": {"textQuestionAnswer": {"answer": "e@example.org"}}},
-                    {"questionId": 3, "answerDetails": {"textQuestionAnswer": {"answer": "9876543213"}}},
-                    {"questionId": 4, "answerDetails": {"textQuestionAnswer": {"answer": "BCA"}}},
-                    {"questionId": 5, "answerDetails": {"textQuestionAnswer": {"answer": "ABC College"}}},
-                    {"questionId": 6, "answerDetails": {"textQuestionAnswer": {"answer": "Example University"}}},
-                    {"questionId": 7, "answerDetails": {"textQuestionAnswer": {"answer": "2026"}}},
-                ],
-                "consentResponses": [
-                    {"consentId": 10, "accepted": True},
-                    {"consentId": 11, "accepted": True},
-                    {"consentId": 12, "accepted": False},
-                ],
-            },
-        }
-        row = to_raw_record(response, source)
-        self.assertTrue(row["mba_marketing_consent"])
-        self.assertTrue(row["email_consent"])
-        self.assertFalse(row["phone_consent"])
-        self.assertEqual(row["degree"], "BCA")
-
-    def test_linkedin_client_excludes_test_leads_and_paginates(self):
-        class FakeResponse:
-            def __init__(self, payload):
-                self.payload = payload
-                self.status_code = 200
-            def raise_for_status(self):
-                return None
-            def json(self):
-                return self.payload
-
-        class FakeSession:
-            def __init__(self):
-                self.calls = []
-            def get(self, url, headers, params, timeout):
-                self.calls.append((url, headers, params, timeout))
-                if len(self.calls) == 1:
-                    return FakeResponse({
-                        "elements": [{"id": "real", "testLead": False}, {"id": "test", "testLead": True}],
-                        "paging": {"start": 0, "count": 2, "total": 3},
-                    })
-                return FakeResponse({
-                    "elements": [{"id": "real-2", "testLead": False}],
-                    "paging": {"start": 2, "count": 1, "total": 3},
-                })
-
-        fake = FakeSession()
-        client = LinkedInLeadSyncClient("token", "202610", session=fake)
-        rows = list(client.iter_responses("urn:li:sponsoredAccount:123", "SPONSORED", page_size=2))
-        self.assertEqual([r["id"] for r in rows], ["real", "real-2"])
-        self.assertEqual(len(fake.calls), 2)
-        self.assertEqual(fake.calls[0][1]["X-Restli-Protocol-Version"], "2.0.0")
+    def test_persistent_suppression_blocks_future_import(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            output = root / "output"
+            add_suppression(output, "email", self.good["email"], "opt_out")
+            inputs = root / "inputs"
+            inputs.mkdir()
+            with (inputs / "leads.csv").open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(self.good.keys()))
+                writer.writeheader()
+                writer.writerow(self.good)
+            registry = {"sources": [dict(self.source, path="inputs/leads.csv")]}
+            path = root / "registry.json"
+            path.write_text(json.dumps(registry), encoding="utf-8")
+            result = run_pipeline(path, root, output)
+            self.assertEqual(result["quarantined_this_run"], 1)
+            self.assertEqual(result["master_records_total"], 0)
 
 
 if __name__ == "__main__":

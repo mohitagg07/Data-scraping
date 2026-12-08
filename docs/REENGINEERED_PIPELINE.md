@@ -1,46 +1,56 @@
-# Re-engineered prospect data pipeline
+# Prospect Engine V11 architecture
 
-## Purpose
+## Scope
 
-Keep the active acquisition system data-only. It ingests already-submitted lead-form responses and permitted provider/institution exports; standardises, deduplicates and quality-checks the records; and writes reproducible local outputs. It does not send email/SMS, manage sales campaigns, scrape social profiles or scrape recruiter-only databases.
+One maintained code path has two separate jobs:
 
-## Canonical architecture
+1. Public academic-source discovery: crawl configured official college/university pages and academic catalogue PDFs for non-personal metadata (institution, degree programmes, academic year, source URL and content hash).
+2. Authorised prospect ingestion: process student-submitted or otherwise permitted datasets only after source-level sharing rights and record-level MBA/channel consent are explicit.
 
-- `prospect_engine/engine.py`: source registry, normalisation, explicit student/professional classification, exact deduplication, quarantine and reports.
-- `prospect_engine/linkedin_lead_sync.py`: LinkedIn Lead Sync response retrieval and form answer/consent mapping.
-- `prospect_engine/apify_dataset.py`: read-only retrieval of an existing Apify dataset. It does not start Actors.
-- `prospect_engine/cli.py`: stable command-line entry point.
-- `config/source_registry.example.json`: disabled-by-default source definitions.
-- `output/prospect_engine/`: generated local outputs (gitignored).
+The academic crawler does not collect student names, personal contact details, roll numbers or individual result rows. It skips pages and PDFs that look like individual merit/result/candidate lists.
 
-The prior `lead_acquisition/` FastAPI registration/outreach portal and `v10_7_engine/` importer are legacy paths during migration and are not the canonical pipeline.
+## Modules
 
-## Supported sources
+- `academic_crawler.py`: robots-aware crawler, domain allowlist, SSRF/private-network block, size/depth limits, HTML/PDF metadata extraction.
+- `groq_extractor.py`: optional Groq classification using only page title, headings and deterministic academic tokens; it never receives complete page/PDF text or personal data.
+- `crawler_cli.py`: command line for configured public academic sources.
+- `engine.py`: fail-closed CSV/JSONL, Apify and LinkedIn Lead Sync import.
+- `normalization.py`: normalises permitted email/mobile values and detects generic institutional email mailboxes.
+- `identity.py`: exact contact-key resolution, cross-record conflict detection and review-only academic profile matches.
+- `apify_dataset.py`: read-only retrieval of an already-created dataset; source terms must independently permit use.
+- `linkedin_lead_sync.py`: reads responses already submitted to an authorised client-owned LinkedIn lead form; not a profile search/scraper.
 
-1. CSV and JSONL exports where the provider's actual contract permits MBA marketing and sharing with the named client.
-2. LinkedIn Lead Sync responses submitted by people through authorised client forms, subject to separate programme approval and access scope.
-3. Apify Dataset Items from an already-created, authorised dataset, subject to exact Actor/provider terms and the downstream use licence.
+## Identity rules
 
-The Apify Actor schema alone does not prove source provenance or permission. The two B2B actors identified from the demo's column pattern state B2B-only use, so they are not approved sources for consumer/student MBA promotion under their published terms.
+1. Normalised email and mobile identifiers are exact keys.
+2. If email and phone resolve to different master records, quarantine the incoming record.
+3. If the identifier matches but the person's name or academic attributes conflict, quarantine for review.
+4. If the full academic profile matches but no contact identifier is shared, quarantine for review; never auto-merge by name alone.
+5. Exact identifier matches update the existing record's last-seen/source-reference fields; they never create a second master record.
+6. Generic role mailboxes (admissions, office, placement, info, etc.) are not accepted as student email addresses.
+7. Suppression is persistent across refresh runs. The ledger stores SHA-256 fingerprints, not raw contacts.
 
-## Fail-closed source gating
+## Source permissions
 
-A source must explicitly set `enabled: true`, `is_authorized: true`, `allowed_purposes` containing `mba_marketing`, and `share_with_client: true`, plus a permission reference, evidence reference, reviewer and review date. Even then, the individual record must carry affirmative MBA-marketing consent and separate channel consents. The registry example defaults every source to disabled/unapproved.
+Every enabled source requires:
+- explicit `is_authorized: true`;
+- `allowed_purposes` including `mba_marketing`;
+- `share_with_client: true`;
+- permission/evidence references and review metadata.
 
-## Refresh behaviour
+Each record requires MBA-marketing consent, separate email and phone consent, consent timestamp, consent wording version and a record-level evidence reference. Unconsented channel values are not retained for export. Owner verification is recorded only when a real verification event exists.
 
-Each run scans all enabled sources, normalises contacts, and compares exact normalized email/mobile keys against the persistent `master_records.csv`. New unique rows are appended, duplicates are logged separately, and cumulative outputs are rebuilt. A refresh does not create new source data; it retrieves newly submitted or newly exported source records. Without an authorised source token/export, the run correctly returns zero new leads.
+## Current academic seeds
 
-## Classification and verification
+The first seed registry covers BCU and Bangalore University official portals, affiliated-college directories and affiliation/programme documents. Merit lists, result pages, convocation lists and third-party examination portals were removed from the seed set. Broader India coverage requires additional verified official-domain seeds.
 
-Student classification requires explicit degree, college, university and graduation year. Entry-level job titles are not education records. Email syntax and Indian mobile formatting are not identity or ownership checks. Provider `deliverable`/`validated` labels remain separate metadata. The fully verified output requires explicit record-level owner-verification flags for both channels, plus consent for both.
+## Run
 
-## Deployment prerequisites
+```powershell
+py -m prospect_engine.crawler_cli --seeds config/source_seeds.csv --output-dir output/academic_research
+py -m prospect_engine.cli --registry config/source_registry.json --base-dir . --output-dir output/prospect_engine
+```
 
-- A verified source contract / consent notice and transfer rights.
-- API token or export from the approved source.
-- Exact LinkedIn form question and consent IDs where Lead Sync is used.
-- Local `.env` or deployment secrets; no credentials in Git.
-- A private repository and a clean data-retention process before production datasets are stored.
+## Validation
 
-See [Demo source review](DEMO_SOURCE_REVIEW.md) for current vendor/source findings.
+Run `py -m unittest discover -s tests -v`. Tests cover normalisation, duplicate detection, email/phone conflicts, review-only academic matches, role mailbox rejection, suppression, public-source parsing and URL allowlisting.
