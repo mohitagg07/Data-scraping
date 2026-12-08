@@ -24,21 +24,34 @@ def _slug(value: str) -> str:
 
 
 def _round_robin_institutions(entries):
-    """Deduplicate by official host and interleave states for fair site coverage."""
+    """Deduplicate canonical site URLs and interleave states fairly.
+
+    Some universities host multiple constituent-college pages on one domain.
+    Those pages must remain distinct; only www/protocol/trailing-slash variants
+    of the same host+path are collapsed.
+    """
     by_state = defaultdict(list)
-    seen_hosts = set()
+    seen_site_urls = set()
     for entry in entries:
         parsed = urlparse(entry.college_url)
         host = (parsed.hostname or "").lower().removeprefix("www.").rstrip(".")
+        path = parsed.path.rstrip("/").casefold() or "/"
         if not host:
             continue
-        if host in seen_hosts:
+        site_key = (host, path, parsed.query)
+        if site_key in seen_site_urls:
             continue
-        seen_hosts.add(host)
+        seen_site_urls.add(site_key)
         by_state[entry.state or "unspecified"].append((host, entry))
 
     for state in by_state:
-        by_state[state].sort(key=lambda item: (item[1].college_name.casefold(), item[0]))
+        by_state[state].sort(
+            key=lambda item: (
+                item[1].college_name.casefold(),
+                item[0],
+                urlparse(item[1].college_url).path.casefold(),
+            )
+        )
 
     selected = []
     states = sorted(by_state)
