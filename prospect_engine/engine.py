@@ -76,11 +76,18 @@ ROLE_CONTACT_TYPES = {
 ROLE_CONTACT_PATTERN = re.compile(
     r"\b(?:institution|office|college|campus|switchboard|department|admissions?|"
     r"placement|placements|tpo|admin|reception|front desk|general enquiries?|"
-    r"enquiry desk|help desk)\b",
+    r"enquiry desk|help desk|registrar|principal|dean|student affairs)\b",
+    re.IGNORECASE,
+)
+# Apply a narrower role pattern to job titles so ordinary roles such as Office Manager
+# are not mistaken for a college switchboard/admissions mailbox.
+INSTITUTION_ROLE_JOB_TITLE_PATTERN = re.compile(
+    r"\b(?:placement|placements|admissions?|tpo|registrar|principal|dean|"
+    r"campus director|student affairs|front desk|switchboard|reception)\b",
     re.IGNORECASE,
 )
 FINAL_YEAR_VALUES = {"final", "final year", "final-year", "last year", "last-year", "year 4", "4th year", "4th"}
-BACHELOR_LEVEL_VALUES = {"bachelor", "bachelors", "bachelor's", "undergraduate", "under-graduate", "ug"}
+
 
 
 def utc_now() -> str:
@@ -145,7 +152,12 @@ def normalize_record(raw: dict[str, Any], source: dict[str, Any], now: str | Non
     degree_level = " ".join(str(pick(raw, "degree_level") or "").strip().casefold().split())
     student_status = " ".join(str(pick(raw, "student_status") or "").strip().casefold().split())
     current_year_of_study = " ".join(str(pick(raw, "current_year_of_study") or "").strip().casefold().split())
-    final_year_value = truthy(pick(raw, "final_year_student")) or current_year_of_study in FINAL_YEAR_VALUES
+    final_year_raw = " ".join(str(pick(raw, "final_year_student") or "").strip().casefold().split())
+    final_year_value = (
+        truthy(final_year_raw)
+        or final_year_raw in FINAL_YEAR_VALUES
+        or current_year_of_study in FINAL_YEAR_VALUES
+    )
     academic_evidence_reference = str(pick(raw, "academic_evidence_reference") or "").strip()
     job_title = " ".join(str(pick(raw, "job_title") or "").split())
     company_name = " ".join(str(pick(raw, "company_name") or "").split())
@@ -178,8 +190,11 @@ def normalize_record(raw: dict[str, Any], source: dict[str, Any], now: str | Non
         flags.append("institutional_or_role_email_rejected")
     if pick(raw, "mobile_number") and phone_consent and not mobile:
         flags.append("invalid_indian_mobile")
-    role_signature = " ".join(part for part in (role_type, job_title.casefold()) if part)
-    if role_type in ROLE_CONTACT_TYPES or ROLE_CONTACT_PATTERN.search(role_signature):
+    if (
+        role_type in ROLE_CONTACT_TYPES
+        or ROLE_CONTACT_PATTERN.search(role_type)
+        or INSTITUTION_ROLE_JOB_TITLE_PATTERN.search(job_title)
+    ):
         email = ""
         mobile = ""
         flags.append("institutional_contact_role_rejected")
@@ -588,7 +603,11 @@ def run_pipeline(registry_path: Path, base_dir: Path, output_dir: Path) -> dict[
         r for r in fully_verified
         if r.get("record_type") == "student"
         and bool(r.get("final_year_student"))
-        and r.get("degree_level", "").casefold() in BACHELOR_LEVEL_VALUES
+        and bool(re.search(
+            r"\b(?:bachelor'?s?|undergraduate|under-graduate|ug)\b",
+            r.get("degree_level", ""),
+            re.IGNORECASE,
+        ))
         and bool(r.get("academic_evidence_reference"))
         and r.get("student_status", "") in {"enrolled", "current student", "currently enrolled", "studying"}
     ]
