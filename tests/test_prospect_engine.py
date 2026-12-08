@@ -104,10 +104,10 @@ class ProspectEngineTests(unittest.TestCase):
                 self.good,
                 email_owner_verified="true",
                 phone_owner_verified="true",
-                degree_level="bachelor",
+                degree_level="Bachelor's Degree",
                 student_status="enrolled",
-                current_year_of_study="final year",
-                final_year_student="true",
+                current_year_of_study="4th year",
+                final_year_student="Final Year",
                 academic_evidence_reference="https://university.example.edu/academic-record",
             )
             not_verified = dict(
