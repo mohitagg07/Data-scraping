@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from .academic_crawler import AcademicCrawler, load_seeds, write_results
@@ -30,7 +31,12 @@ def main(argv: list[str] | None = None) -> int:
     grouped = load_seeds(seed_path)
     results = []
     for source_id, source in grouped.items():
-        logging.info("Crawling %s (%d seeds, domains=%s)", source_id, len(source["seed_urls"]), ",".join(source["allowed_domains"]))
+        logging.info(
+            "Crawling %s (%d seeds, domains=%s)",
+            source_id,
+            len(source["seed_urls"]),
+            ",".join(source["allowed_domains"]),
+        )
         crawler = AcademicCrawler(
             source,
             max_pages=args.max_pages,
@@ -43,11 +49,23 @@ def main(argv: list[str] | None = None) -> int:
     output_dir.mkdir(parents=True, exist_ok=True)
     write_results(output_dir / "academic_sources.csv", results)
 
+    status_counts = Counter(result.status for result in results)
+    source_counts: dict[str, Counter] = defaultdict(Counter)
+    for result in results:
+        source_counts[result.source_id][result.status] += 1
+
     summary = {
         "sources_configured": len(grouped),
-        "pages_seen": len(results),
-        "metadata_extracted": sum(r.status == "metadata_extracted" for r in results),
-        "skipped_or_unavailable": sum(r.status != "metadata_extracted" for r in results),
+        "urls_considered": len(results),
+        "pages_fetched": status_counts["metadata_extracted"] + status_counts["fetched_no_relevant_metadata"],
+        "metadata_extracted": status_counts["metadata_extracted"],
+        "fetched_without_relevant_metadata": status_counts["fetched_no_relevant_metadata"],
+        "skipped_or_unavailable": status_counts["skipped_or_unavailable"],
+        "skipped_non_document_assets": status_counts["skipped_non_document_asset"],
+        "by_source": {
+            source_id: dict(counts)
+            for source_id, counts in sorted(source_counts.items())
+        },
         "personal_names_contacts_or_student_identifiers_collected": 0,
         "output": str(output_dir / "academic_sources.csv"),
     }
