@@ -204,8 +204,10 @@ AFFILIATED_DIRECTORY_CONTEXT_RE = re.compile(
 GENERIC_DIRECTORY_LINKS = {
     "home", "about", "about us", "contact", "contact us", "login", "logout",
     "read more", "click here", "view more", "more", "next", "previous",
-    "search", "download", "website", "official website", "affiliated colleges",
-    "list of affiliated colleges", "college directory",
+    "search", "download", "website", "official website", "college official website",
+    "official college website", "visit college website",
+    "click the link to visit respective college website", "affiliated colleges",
+    "list of affiliated colleges", "college directory", "constituent colleges",
 }
 
 
