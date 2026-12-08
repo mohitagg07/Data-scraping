@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 from typing import Any, Iterator
+from datetime import datetime, timezone
 
 import requests
 
@@ -121,6 +122,15 @@ def to_raw_record(response: dict[str, Any], source: dict[str, Any]) -> dict[str,
     full_name = answer("full_name") or " ".join(
         part for part in (answer("first_name"), answer("last_name")) if part
     )
+    submitted_at = response.get("submittedAt", "")
+    try:
+        # LinkedIn Lead Sync timestamps are Unix milliseconds.
+        consent_captured_at = datetime.fromtimestamp(
+            int(submitted_at) / 1000, tz=timezone.utc
+        ).isoformat(timespec="seconds")
+    except (TypeError, ValueError, OSError):
+        consent_captured_at = ""
+    lead_id = str(response.get("id", ""))
     return {
         "full_name": full_name,
         "email": answer("email"),
@@ -137,8 +147,11 @@ def to_raw_record(response: dict[str, Any], source: dict[str, Any]) -> dict[str,
         "phone_owner_verified": False,
         "provider_email_status": "submitted_in_linkedin_lead_form",
         "provider_phone_status": "submitted_in_linkedin_lead_form",
-        "source_record_id": str(response.get("id", "")),
-        "source_updated_at": str(response.get("submittedAt", "")),
+        "source_record_id": lead_id,
+        "source_updated_at": str(submitted_at),
+        "consent_captured_at": consent_captured_at,
+        "consent_version": str(source.get("consent_version", "")),
+        "consent_evidence_reference": f"linkedin_lead_response:{lead_id}" if lead_id else "",
     }
 
 
