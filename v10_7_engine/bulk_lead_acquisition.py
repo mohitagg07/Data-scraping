@@ -231,7 +231,7 @@ class MultiSourceLeadPipeline:
     @staticmethod
     def _is_contact_suppressed(email: str, mobile: str, suppression_list: Set[str]) -> bool:
         email_key = normalize_text(email).casefold()
-        mobile_digits = re.sub(r"\\D+", "", normalize_text(mobile))
+        mobile_digits = re.sub(r"\D+", "", normalize_text(mobile))
         candidates = {email_key, normalize_text(mobile).casefold(), mobile_digits}
         if len(mobile_digits) == 10:
             candidates.update({f"91{mobile_digits}", f"+91{mobile_digits}"})
