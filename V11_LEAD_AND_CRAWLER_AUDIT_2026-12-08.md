@@ -46,6 +46,10 @@ The uploaded workbook contains five tabs:
 
 The workbook itself does not contain the V11 source-authorization declaration or record-level marketing/email/phone consent fields required by the importer. The phone tab also lacks the fields required to identify a student. Its entries must not be exported as final-year student leads merely because it has names, emails and phone numbers.
 
+The tracked `clean_bachelors_master.csv` is a separate 14.5 MB file. Its schema includes email, sample mobile and passing-year fields; the first rows show missing mobile/passing-year values and notes that email ownership is unverified. The first displayed records are from Bengaluru North University, while the README's stated research scope is BCU and Bangalore University. I inspected the file header and initial rows only, not the whole dataset or a representative aggregate sample, so the complete university mix and usable-contact count remain unverified.
+
+The actual local SQLite database (`data/leads.db`), runtime `config/source_registry.json`, `inputs/exports/` and ignored output files are not tracked in the public branch and were not uploaded in this conversation. Their row-level contents and the exact runtime source configuration could not be audited here.
+
 ## Additional qualification gap
 
 V11 currently calls a record a `student` when degree, college, university and graduation year are all present. It calls a record a `professional` when a job title is present but the complete academic profile is absent. That is a useful minimum data classification, but it is not yet a strict proof that a person is currently in the final year of a bachelor's degree. A final-year segment should require explicit degree level (bachelor's), current enrolment/year or semester, expected completion cohort, and source evidence URL/reference. Keep working professionals in a separate segment based on a source-backed current role/seniority field.
