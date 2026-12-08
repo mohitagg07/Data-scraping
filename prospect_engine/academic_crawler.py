@@ -243,7 +243,13 @@ def _document_type(url: str, context_text: str, programmes: list[str], years: li
 def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> dict[str, Any] | None:
     soup = BeautifulSoup(html, "html.parser")
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
-    meta = soup.find("meta", attrs={"name": re.compile("description", re.I)})
+    meta = next(
+        (
+            node for node in soup.find_all("meta")
+            if _safe_node_attribute(node, "name").casefold() == "description"
+        ),
+        None,
+    )
     description = _safe_node_attribute(meta, "content") if meta else ""
 
     # Prefer semantic/main-content containers; otherwise use the body after
@@ -256,23 +262,37 @@ def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> di
             scope = candidate
             break
     if scope is None:
-        scope = soup.select_one('[role="main"]')
+        for candidate in soup.find_all(True):
+            if _safe_node_attribute(candidate, "role").casefold() == "main":
+                scope = candidate
+                break
     if scope is None:
-        scope = soup.select_one("#main-content, #content, .main-content, .page-content, .content-area")
+        target_ids = {"main-content", "content"}
+        target_classes = {"main-content", "page-content", "content-area"}
+        for candidate in soup.find_all(True):
+            node_id = _safe_node_attribute(candidate, "id").casefold()
+            node_classes = set(_safe_node_attribute(candidate, "class").casefold().split())
+            if node_id in target_ids or node_classes.intersection(target_classes):
+                scope = candidate
+                break
     if scope is None:
         scope = soup.body if soup.body is not None else soup
 
     content_soup = BeautifulSoup(str(scope), "html.parser")
     for node in content_soup.find_all(["nav", "header", "footer", "aside", "script", "style", "noscript", "form"]):
         node.decompose()
-    for node in content_soup.select('[role="navigation"], [aria-label*="navigation" i]'):
-        node.decompose()
     for node in list(content_soup.find_all(True)):
+        role = _safe_node_attribute(node, "role").casefold()
+        aria_label = _safe_node_attribute(node, "aria-label").casefold()
         marker = " ".join([
             _safe_node_attribute(node, "id"),
             _safe_node_attribute(node, "class"),
         ]).lower()
-        if re.search(r"(?:^|[-_ ])(?:breadcrumb|sidebar|main-nav|primary-nav|navigation|mega-menu)(?:$|[-_ ])", marker):
+        if (
+            role == "navigation"
+            or "navigation" in aria_label
+            or re.search(r"(?:^|[-_ ])(?:breadcrumb|sidebar|main-nav|primary-nav|navigation|mega-menu)(?:$|[-_ ])", marker)
+        ):
             node.decompose()
 
     headings = [
@@ -284,9 +304,9 @@ def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> di
     # headings. Inspect bounded labels only inside the page's main content.
     link_labels = [
         node.get_text(" ", strip=True)
-        for node in content_soup.find_all("a", href=True)[:300]
-        if node.get_text(" ", strip=True)
-    ]
+        for node in content_soup.find_all("a")
+        if _safe_node_attribute(node, "href") and node.get_text(" ", strip=True)
+    ][:300]
     core_context = " ".join([title, description, *headings])
     structural_text = " ".join([core_context, *link_labels])
     if _blocked_document(url, structural_text):
@@ -497,7 +517,9 @@ class AcademicCrawler:
         if not AFFILIATED_DIRECTORY_CONTEXT_RE.search(context):
             return
 
-        for anchor in soup.find_all("a", href=True):
+        for anchor in soup.find_all("a"):
+            if not _safe_node_attribute(anchor, "href"):
+                continue
             label = _safe_text(anchor.get_text(" ", strip=True))
             if not label or len(label) < 5 or label.casefold() in GENERIC_DIRECTORY_LINKS:
                 continue
@@ -655,8 +677,11 @@ class AcademicCrawler:
                 continue
 
             soup = BeautifulSoup(content, "html.parser")
-            for anchor in soup.find_all("a", href=True):
-                child = urldefrag(urljoin(final_url, anchor["href"]))[0]
+            for anchor in soup.find_all("a"):
+                href = _safe_node_attribute(anchor, "href")
+                if not href:
+                    continue
+                child = urldefrag(urljoin(final_url, href))[0]
                 label = anchor.get_text(" ", strip=True)
                 if BLOCKED_PATH.search(child) or BLOCKED_CONTENT.search(label) or _is_ignored_asset(child):
                     continue
