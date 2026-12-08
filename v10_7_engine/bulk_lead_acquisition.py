@@ -45,6 +45,12 @@ COLLEGE_MASTER_PATH = BASE_DIR / "output" / "college_master.csv"
 # Exact 5 client-required columns
 CLIENT_COLUMNS = ["name", "email", "mobile_number", "college_name", "passing_year"]
 
+# Purpose named in the V10.7 student registration consent notice.
+TARGET_MARKETING_PURPOSE = (
+    "Educational course counseling, skill development masterclasses, and certified career updates."
+)
+GRANTED_VALUES = {"granted", "true", "1"}
+
 # Synthetic / test exclusion patterns
 TEST_PATTERNS = re.compile(r"(test|audit|sample|mock|dummy|synthetic|candidate)", re.IGNORECASE)
 TEST_EMAILS = re.compile(r"(@example\.com|@sample\.com|test|mock|dummy)", re.IGNORECASE)
@@ -163,7 +169,15 @@ class MultiSourceLeadPipeline:
         "passing_year": ["passing_year", "graduation_year", "batch_year", "year_of_completion", "passing year", "year"],
         "university": ["university", "university_affiliation", "board", "institution_parent"],
         "permission_basis": ["permission_basis", "consent_basis", "permission_type", "authorization_type"],
-        "permission_reference": ["permission_reference", "mou_reference", "contract_reference", "consent_reference", "opt_in_id"]
+        "permission_reference": ["permission_reference", "mou_reference", "contract_reference", "consent_reference", "opt_in_id"],
+        "email_consent": ["email_consent", "email_marketing_consent"],
+        "phone_or_messaging_consent": ["phone_or_messaging_consent", "phone_consent", "sms_consent"],
+        "email_verification_status": ["email_verification_status"],
+        "phone_verification_status": ["phone_verification_status"],
+        "purpose": ["purpose", "consent_purpose", "allowed_purpose"],
+        "consent_timestamp": ["consent_timestamp"],
+        "consent_text_version": ["consent_text_version"],
+        "opt_out_status": ["opt_out_status"]
     }
 
     def __init__(
@@ -228,14 +242,27 @@ class MultiSourceLeadPipeline:
                     if suffix in [".csv", ".xlsx", ".xls", ".db"] and not fname.startswith("."):
                         meta = manifest.get(fname, {})
                         source_type = meta.get("source_type") or self._infer_source_type(fname)
-                        perm_ref = meta.get("permission_reference") or meta.get("permission_basis") or self._infer_permission_ref(fname)
+                        perm_ref = normalize_text(meta.get("permission_reference"))
+                        allowed_purpose = normalize_text(meta.get("allowed_purpose"))
+                        # A filename or arbitrary row reference is not proof of authorization.
+                        # Require an explicit manifest decision, evidence reference, target purpose,
+                        # student-consent confirmation, and contact verification assertion.
+                        manifest_authorized = (
+                            meta.get("is_authorized") is True
+                            and bool(perm_ref)
+                            and allowed_purpose.casefold() == TARGET_MARKETING_PURPOSE.casefold()
+                            and meta.get("student_consent_confirmed") is True
+                            and meta.get("contacts_verified") is True
+                        )
                         sources.append({
                             "source_name": fname,
                             "source_type": source_type,
                             "file_path": fp,
                             "file_type": suffix[1:],
                             "permission_reference": perm_ref,
-                            "is_authorized": bool(perm_ref or meta.get("is_authorized", False))
+                            "allowed_purpose": allowed_purpose,
+                            "authorized_sheets": meta.get("authorized_sheets", []),
+                            "is_authorized": manifest_authorized
                         })
 
         # 2. Check voluntary registration database (data/leads.db)
@@ -245,8 +272,10 @@ class MultiSourceLeadPipeline:
                 "source_type": "voluntary_student_opt_in",
                 "file_path": self.db_path,
                 "file_type": "sqlite",
-                "permission_reference": "STUDENT_VOLUNTARY_FORM_OPT_IN",
-                "is_authorized": True
+                "permission_reference": "",
+                "allowed_purpose": TARGET_MARKETING_PURPOSE,
+                "authorization_mode": "ROW_LEVEL_VERIFIED_OPT_IN",
+                "is_authorized": False
             })
 
         return sources
@@ -265,15 +294,24 @@ class MultiSourceLeadPipeline:
             return "public_academic_registry"
         return "external_import_dataset"
 
-    def _infer_permission_ref(self, filename: str) -> str:
-        fn = filename.lower()
-        if "tpo" in fn or "placement" in fn or "college_partner" in fn:
-            return "COLLEGE_TPO_PARTNERSHIP_AGREEMENT"
-        if "authorized_contacts" in fn and "sample" not in fn and "template" not in fn:
-            return "DOCUMENTED_STUDENT_CONSENT_MOU"
-        if "licensed" in fn:
-            return "COMMERCIAL_PROVIDER_DATA_LICENSE"
-        return ""
+    def _direct_opt_in_is_authorized(self, record: Dict[str, Any]) -> bool:
+        """Require purpose-specific, two-channel consent and completed ownership checks."""
+        email_consent = normalize_text(record.get("email_consent")).casefold()
+        phone_consent = normalize_text(record.get("phone_or_messaging_consent")).casefold()
+        email_status = normalize_text(record.get("email_verification_status")).casefold()
+        phone_status = normalize_text(record.get("phone_verification_status")).casefold()
+        purpose = normalize_text(record.get("purpose")).casefold()
+        consent_timestamp = normalize_text(record.get("consent_timestamp"))
+        consent_version = normalize_text(record.get("consent_text_version"))
+        return (
+            email_consent in GRANTED_VALUES
+            and phone_consent in GRANTED_VALUES
+            and email_status == "verified_token_confirmed"
+            and phone_status == "verified_otp_confirmed"
+            and purpose == TARGET_MARKETING_PURPOSE.casefold()
+            and bool(consent_timestamp)
+            and bool(consent_version)
+        )
 
     def read_records_from_source(self, source: Dict[str, Any]) -> List[Dict[str, Any]]:
         """Read and map raw records from a discovered source file."""
@@ -286,14 +324,28 @@ class MultiSourceLeadPipeline:
                 df = pd.read_csv(fp, low_memory=False)
                 raw_records = self._df_to_raw_records(df, source)
             elif ftype in ("xlsx", "xls"):
-                # Handle headerless sample sheets
-                df_test = pd.read_excel(fp, nrows=5)
-                has_header = any("name" in str(c).lower() or "college" in str(c).lower() for c in df_test.columns)
-                if has_header:
-                    df = pd.read_excel(fp)
-                else:
-                    df = pd.read_excel(fp, header=None)
-                raw_records = self._df_to_raw_records(df, source)
+                # Read every worksheet. A workbook is not a single-sheet data source.
+                workbook = pd.read_excel(fp, sheet_name=None)
+                for sheet_name, sheet_df in workbook.items():
+                    if sheet_df.empty and len(sheet_df.columns) == 0:
+                        continue
+                    has_header = any(
+                        "name" in str(col).lower() or "college" in str(col).lower()
+                        for col in sheet_df.columns
+                    )
+                    if not has_header:
+                        sheet_df = pd.read_excel(fp, sheet_name=sheet_name, header=None)
+                    # For multi-sheet workbooks, only specifically approved sheets inherit
+                    # the manifest's authorization. Unlisted sheets remain untrusted.
+                    sheet_source = {
+                        **source,
+                        "sheet_name": sheet_name,
+                        "is_authorized": bool(
+                            source.get("is_authorized")
+                            and sheet_name in (source.get("authorized_sheets") or [])
+                        )
+                    }
+                    raw_records.extend(self._df_to_raw_records(sheet_df, sheet_source))
             elif ftype == "sqlite":
                 conn = sqlite3.connect(fp)
                 conn.row_factory = sqlite3.Row
@@ -334,7 +386,17 @@ class MultiSourceLeadPipeline:
                 "raw_passing_year": row.get(mapping.get("passing_year")),
                 "raw_university": row.get(mapping.get("university")),
                 "permission_basis": perm_val,
-                "source_row_index": idx + 1
+                "source_row_index": idx + 1,
+                "source_sheet_name": source.get("sheet_name", ""),
+                "source_is_authorized": bool(source.get("is_authorized", False)),
+                "email_consent": row.get(mapping.get("email_consent")),
+                "phone_or_messaging_consent": row.get(mapping.get("phone_or_messaging_consent")),
+                "email_verification_status": row.get(mapping.get("email_verification_status")),
+                "phone_verification_status": row.get(mapping.get("phone_verification_status")),
+                "purpose": row.get(mapping.get("purpose")),
+                "consent_timestamp": row.get(mapping.get("consent_timestamp")),
+                "consent_text_version": row.get(mapping.get("consent_text_version")),
+                "opt_out_status": row.get(mapping.get("opt_out_status"))
             }
             records.append(rec)
         return records
@@ -423,7 +485,9 @@ class MultiSourceLeadPipeline:
                 passing_year, year_valid, year_note = normalize_passing_year(raw_y)
 
                 # Opt out / test pattern check
-                opt_out = str(rec.get("opt_out_status", "")).strip().lower() == "opted_out"
+                opt_out = str(rec.get("opt_out_status", "")).strip().lower() in {
+                    "opted_out", "erased_deleted", "suppressed", "deleted"
+                }
                 is_test_record = bool(
                     TEST_PATTERNS.search(name) or
                     TEST_EMAILS.search(email) or
@@ -438,16 +502,24 @@ class MultiSourceLeadPipeline:
                 if not college: missing_fields.append("college_name")
                 if not passing_year: missing_fields.append("passing_year")
 
-                # Row permission
-                row_perm = str(rec.get("permission_basis") or src_perm or "").strip()
-                if row_perm.lower() in ("nan", "none", "null", ""):
-                    row_perm = ""
-                is_row_authorized = bool(is_authorized or row_perm)
+                # Authorization must come from an approved manifest or a verified direct opt-in.
+                # A non-empty permission_basis/reference inside an arbitrary file is not enough.
+                source_sheet_name = normalize_text(rec.get("source_sheet_name"))
+                record_source_name = (
+                    f"{src_name}::{source_sheet_name}" if source_sheet_name else src_name
+                )
+                row_perm = normalize_text(src_perm)
+                if src_type == "voluntary_student_opt_in":
+                    is_row_authorized = self._direct_opt_in_is_authorized(rec)
+                    if is_row_authorized:
+                        row_perm = normalize_text(rec.get("consent_text_version")) or "VERIFIED_STUDENT_OPT_IN"
+                else:
+                    is_row_authorized = bool(rec.get("source_is_authorized", is_authorized))
 
                 # Build base provenance row
                 prov_entry = {
                     "lead_id": lead_id,
-                    "source_name": src_name,
+                    "source_name": record_source_name,
                     "source_type": src_type,
                     "source_url_or_file": str(src.get("file_path", src_name)),
                     "collected_at": utc_now_iso(),
@@ -469,7 +541,7 @@ class MultiSourceLeadPipeline:
                         "college_name": college,
                         "passing_year": passing_year,
                         "rejection_reason": "OPTED_OUT" if opt_out else "TEST_DATA_FIXTURE",
-                        "source_name": src_name,
+                        "source_name": record_source_name,
                         "source_file": str(src.get("file_path", src_name))
                     })
                     provenance_records.append(prov_entry)
@@ -487,7 +559,7 @@ class MultiSourceLeadPipeline:
                         "college_name": college,
                         "passing_year": passing_year,
                         "rejection_reason": rej_reason,
-                        "source_name": src_name,
+                        "source_name": record_source_name,
                         "source_file": str(src.get("file_path", src_name))
                     })
                     provenance_records.append(prov_entry)
@@ -504,7 +576,7 @@ class MultiSourceLeadPipeline:
                         "college_name": college,
                         "passing_year": passing_year,
                         "missing_fields": "; ".join(missing_fields),
-                        "source_name": src_name,
+                        "source_name": record_source_name,
                         "source_file": str(src.get("file_path", src_name))
                     })
                     provenance_records.append(prov_entry)
@@ -529,7 +601,7 @@ class MultiSourceLeadPipeline:
                         "passing_year": passing_year,
                         "duplicate_of_lead_id": dup_of,
                         "duplicate_match_key": dup_reason,
-                        "source_name": src_name
+                        "source_name": record_source_name
                     })
                     provenance_records.append(prov_entry)
                     continue
@@ -550,7 +622,7 @@ class MultiSourceLeadPipeline:
                         "college_name": college,
                         "passing_year": passing_year,
                         "quarantine_reason": "NO_DOCUMENTED_PERMISSION_OR_REDISTRIBUTION_RIGHTS",
-                        "source_name": src_name,
+                        "source_name": record_source_name,
                         "source_file": str(src.get("file_path", src_name))
                     })
                     provenance_records.append(prov_entry)
