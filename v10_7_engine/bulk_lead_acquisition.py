@@ -201,6 +201,44 @@ class MultiSourceLeadPipeline:
         self.quarantined_records_csv = self.output_dir / "quarantined_records.csv"
         self.rejected_records_csv = self.output_dir / "rejected_records.csv"
 
+    def _load_suppression_list(self) -> Set[str]:
+        """Read normalized opt-out identifiers from the registration database."""
+        suppressed: Set[str] = set()
+        if not self.db_path.exists():
+            return suppressed
+        conn = None
+        try:
+            conn = sqlite3.connect(self.db_path)
+            table = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='opt_outs'"
+            ).fetchone()
+            if table:
+                rows = conn.execute(
+                    "SELECT identifier_normalized FROM opt_outs"
+                ).fetchall()
+                suppressed = {
+                    normalize_text(row[0]).casefold()
+                    for row in rows
+                    if normalize_text(row[0])
+                }
+        except sqlite3.Error as exc:
+            logger.warning("Could not load opt-out registry: %s", exc)
+        finally:
+            if conn is not None:
+                conn.close()
+        return suppressed
+
+    @staticmethod
+    def _is_contact_suppressed(email: str, mobile: str, suppression_list: Set[str]) -> bool:
+        email_key = normalize_text(email).casefold()
+        mobile_digits = re.sub(r"\\D+", "", normalize_text(mobile))
+        candidates = {email_key, normalize_text(mobile).casefold(), mobile_digits}
+        if len(mobile_digits) == 10:
+            candidates.update({f"91{mobile_digits}", f"+91{mobile_digits}"})
+        elif len(mobile_digits) == 12 and mobile_digits.startswith("91"):
+            candidates.update({mobile_digits[2:], f"+{mobile_digits}"})
+        return any(candidate and candidate in suppression_list for candidate in candidates)
+
     def map_columns(self, df_cols: List[str]) -> Dict[str, str]:
         """Map raw columns to standardized field names using aliases."""
         mapping: Dict[str, str] = {}
@@ -418,6 +456,7 @@ class MultiSourceLeadPipeline:
         sources = self.discover_input_sources()
         if additional_sources:
             sources.extend(additional_sources)
+        suppression_list = self._load_suppression_list()
 
         # Tracking registries
         seen_contacts: Dict[str, str] = {} # contact_key -> lead_id
@@ -432,6 +471,8 @@ class MultiSourceLeadPipeline:
                     for _, r in df_prev.iterrows():
                         em = str(r.get("email", "")).strip().lower()
                         mob = str(r.get("mobile_number", "")).strip()
+                        if self._is_contact_suppressed(em, mob, suppression_list):
+                            continue
                         if em:
                             seen_contacts[f"em:{em}"] = "PREVIOUSLY_DELIVERED"
                         if mob:
@@ -484,10 +525,11 @@ class MultiSourceLeadPipeline:
                 college = normalize_text(raw_c)
                 passing_year, year_valid, year_note = normalize_passing_year(raw_y)
 
-                # Opt out / test pattern check
+                # Opt out / suppression / test pattern check
                 opt_out = str(rec.get("opt_out_status", "")).strip().lower() in {
                     "opted_out", "erased_deleted", "suppressed", "deleted"
                 }
+                contact_suppressed = self._is_contact_suppressed(email, mobile, suppression_list)
                 is_test_record = bool(
                     TEST_PATTERNS.search(name) or
                     TEST_EMAILS.search(email) or
@@ -530,7 +572,7 @@ class MultiSourceLeadPipeline:
                 }
 
                 # 1. Check Rejection: Test data or opted out or malformed
-                if opt_out or is_test_record:
+                if opt_out or contact_suppressed or is_test_record:
                     src_rejected += 1
                     prov_entry["quality_status"] = "REJECTED_TEST_OR_OPT_OUT"
                     rejected_records.append({
@@ -540,7 +582,10 @@ class MultiSourceLeadPipeline:
                         "mobile_number": mobile,
                         "college_name": college,
                         "passing_year": passing_year,
-                        "rejection_reason": "OPTED_OUT" if opt_out else "TEST_DATA_FIXTURE",
+                        "rejection_reason": (
+                            "OPTED_OUT_OR_SUPPRESSED" if (opt_out or contact_suppressed)
+                            else "TEST_DATA_FIXTURE"
+                        ),
                         "source_name": record_source_name,
                         "source_file": str(src.get("file_path", src_name))
                     })
