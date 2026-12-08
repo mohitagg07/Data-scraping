@@ -43,10 +43,10 @@ Keep real API keys and data in local \`.env\`, \`config/source_registry.json\`, 
 Deterministic extraction works without Groq:
 
 \`\`\`powershell
-py -m prospect_engine.crawler_cli --seeds config/source_seeds.csv --output-dir output/academic_research --max-pages 40 --max-total-pages 1800 --max-depth 2
+py -m prospect_engine.crawler_cli --seeds config/source_seeds.csv --output-dir output/academic_research --max-pages 40 --max-total-pages 1800 --max-college-sites 200 --max-college-pages 2 --max-college-total-pages 400 --max-depth 2
 \`\`\`
 
-The report distinguishes URLs considered, pages fetched, pages with extracted metadata, fetched pages without relevant metadata, parser errors, skipped/unavailable URLs and ignored static assets, broken down by state and university. The crawler also writes `institution_directory.csv` with college names and official website links found on affiliated-college directory pages. That file does not contain personal contacts. A generic university homepage is not counted as an academic metadata extraction. The default `--max-total-pages 1800` budget is shared evenly across configured university sources; raise it deliberately for a broader crawl.
+The report distinguishes URLs considered, pages fetched, pages with extracted metadata, fetched pages without relevant metadata, parser errors, skipped/unavailable URLs and ignored static assets, broken down by state and university. The crawler writes `institution_directory.csv` with college names and official website links found on affiliated-college directory pages. By default, it then crawls up to 200 of those official college sites, fairly interleaved across states, with up to 2 pages per site and a separate 400-page budget. Each college site has its own host allowlist, DNS/private-network checks, robots policy, request limits and depth cap. Set `--max-college-sites 0` to disable this second pass, or adjust the three `--max-college-*` budgets. This second pass extracts academic metadata only; it does not collect personal names, emails or phone numbers. The `--max-total-pages 1800` budget is shared evenly across university sources; the college-site page budget is separate.
 
 Optional Groq classification:
 
@@ -71,6 +71,15 @@ py -m prospect_engine.cli --registry config/source_registry.json --base-dir . --
 \`\`\`
 
 The engine will fail closed when source permission is incomplete. It will not guess missing consent or generate email/phone details.
+
+### Client-ready contact rules
+
+- A syntactically valid 10-digit Indian mobile is not considered a verified personal number.
+- Personal mobile numbers are client-ready only when the row includes phone consent and an explicit owner-verification result.
+- A final-year bachelor's student requires explicit bachelor/undergraduate level, current enrolment, a final-year marker and an academic evidence reference. Passing year alone is not enough.
+- A working-professional lead requires a current job title, employer and employment status, plus the same consent/owner-verification checks.
+- Office, switchboard, placement, admissions, reception and other institution-role contacts are excluded from person-level exports.
+- Shared phone/email identifiers that point to different people are quarantined, not guessed or attached by name.
 
 ## Duplicate and conflict rules
 
@@ -103,6 +112,9 @@ Authorised contact importer:
 - \`mba_marketing_candidates.csv\`: eligible records with documented MBA consent and authorised sharing.
 - \`complete_contact_candidates.csv\`: eligible records containing both email and mobile.
 - \`fully_verified_candidates.csv\`: subset with genuine owner-verification flags for both channels.
+- \`client_ready_leads.csv\`: only records with explicit source permissions, separate email/phone consent and owner verification for both personal channels; students and professionals are separately labeled.
+- \`client_ready_student_leads.csv\`: only currently enrolled bachelor's students with an explicit final-year marker and academic evidence reference, plus verified email/mobile ownership.
+- \`client_ready_professional_leads.csv\`: only working professionals with a supplied role, employer and employment status, plus verified email/mobile ownership.
 - \`duplicates.csv\`, \`identity_conflicts.csv\`, \`quarantine.csv\`, \`suppression.csv\`, \`run_report.json\`.
 
 All outputs are local and Git-ignored.
