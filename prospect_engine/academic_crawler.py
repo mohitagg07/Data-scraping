@@ -177,7 +177,15 @@ def extract_html_metadata(html: str, url: str, institution_hint: str = "") -> di
         for node in soup.find_all(["h1", "h2", "h3"])[:30]
         if node.get_text(" ", strip=True)
     ]
-    structural_text = " ".join([title, description, *headings])
+    # University syllabus indexes often expose degree names as link labels,
+    # not headings. Inspect a bounded number of labels; only canonical
+    # programme/year tokens are retained in output.
+    link_labels = [
+        node.get_text(" ", strip=True)
+        for node in soup.find_all("a", href=True)[:300]
+        if node.get_text(" ", strip=True)
+    ]
+    structural_text = " ".join([title, description, *headings, *link_labels])
     if _blocked_document(url, structural_text):
         return None
 
