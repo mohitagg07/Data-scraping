@@ -31,7 +31,7 @@ ALIASES = {
     "college_name": ("college_name", "college", "institution", "university_college"),
     "university": ("university", "university_name", "awarding_university", "affiliating_university"),
     "graduation_year": ("graduation_year", "passing_year", "year_of_completion", "completion_year", "batch_year"),
-    "job_title": ("job_title", "title", "current_title", "designation", "headline"),
+    "job_title": ("job_title", "title", "current_title", "designation", "headline", "position"),
     "contact_type": ("contact_type", "contact_kind", "contact_role"),
     "marketing_consent": ("mba_marketing_consent", "marketing_consent", "consent_for_mba_marketing"),
     "email_consent": ("email_consent", "email_marketing_consent", "consent_email"),
@@ -68,11 +68,25 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def _column_key(value: Any) -> str:
+    """Normalise column names across snake_case, camelCase, spaces and punctuation."""
+    return "".join(char for char in str(value).casefold() if char.isalnum())
+
+
 def pick(row: dict[str, Any], field: str) -> Any:
-    values = {str(k).strip().lower(): v for k, v in row.items()}
+    values = {_column_key(key): value for key, value in row.items()}
     for alias in ALIASES.get(field, (field,)):
-        if alias in values and values[alias] not in (None, ""):
-            return values[alias]
+        value = values.get(_column_key(alias))
+        if value is not None and str(value).strip() != "":
+            return value
+
+    # Some exports split a person's name into given/family name columns.
+    if field == "full_name":
+        first = values.get("firstname") or values.get("givenname") or ""
+        last = values.get("lastname") or values.get("familyname") or ""
+        combined = " ".join(str(part).strip() for part in (first, last) if str(part).strip())
+        if combined:
+            return combined
     return ""
 
 
