@@ -202,16 +202,16 @@ AFFILIATED_DIRECTORY_CONTEXT_RE = re.compile(
     re.I,
 )
 INSTITUTION_LABEL_RE = re.compile(
-    r"\\b(?:college|institute|polytechnic|academy|school|campus)\\b",
+    r"\b(?:college|institute|polytechnic|academy|school|campus)\b",
     re.I,
 )
 DOMAIN_LABEL_RE = re.compile(
-    r"^(?:https?://)?(?:www\\.)?[a-z0-9][a-z0-9.-]*\\.[a-z]{2,}(?:/.*)?$",
+    r"^(?:https?://)?(?:www\.)?[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(?:/.*)?$",
     re.I,
 )
 NAV_CHROME_RE = re.compile(
-    r"(?:^|[-_\\s])(?:nav|navbar|navigation|menu|sidebar|breadcrumb|"
-    r"topbar|footer|header|social|share|accessibility|quicklinks|quick-links|utility)(?:$|[-_\\s])",
+    r"(?:^|[-_\s])(?:nav|navbar|navigation|menu|sidebar|breadcrumb|"
+    r"topbar|footer|header|social|share|accessibility|quicklinks|quick-links|utility)(?:$|[-_\s])",
     re.I,
 )
 NON_INSTITUTION_HOSTS = {
@@ -623,19 +623,20 @@ class AcademicCrawler:
             for _ in range(5):
                 if current is None:
                     break
-                headings_in_card = current.find_all(["h2", "h3", "h4", "h5"], limit=5)
-                for heading in headings_in_card:
-                    candidate = _safe_text(heading.get_text(" ", strip=True))
-                    if candidate.casefold() != direct.casefold() and looks_specific(candidate):
-                        return candidate[:180]
                 classes = _safe_node_attribute(current, "class")
                 node_id = _safe_node_attribute(current, "id")
                 card_like = bool(re.search(
-                    r"(?:card|college|institution|views-row|list-item|campus|institute)",
+                    r"(?:card|college|institution|views-row|list-item|campus|institute|col-(?:xs|sm|md|lg|xl))",
                     f"{classes} {node_id}",
                     re.I,
                 ))
-                if card_like:
+                item_like = getattr(current, "name", "") in {"tr", "li", "article"}
+                if card_like or item_like:
+                    headings_in_card = current.find_all(["h2", "h3", "h4", "h5"], limit=5)
+                    for heading in headings_in_card:
+                        candidate = _safe_text(heading.get_text(" ", strip=True))
+                        if candidate.casefold() != direct.casefold() and looks_specific(candidate):
+                            return candidate[:180]
                     container_text = _safe_text(current.get_text(" ", strip=True))
                     container_text = re.sub(re.escape(direct), " ", container_text, flags=re.I)
                     container_text = re.sub(
