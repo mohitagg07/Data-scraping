@@ -6,9 +6,11 @@ on:
       - main
       - "refactor/**"
       - "security/**"
+      - "fix/**"
   pull_request:
     branches:
       - main
+      - "refactor/**"
 
 jobs:
   unit-tests:
