@@ -115,6 +115,51 @@ class AcademicCrawlerTests(unittest.TestCase):
             "Example University"
         ))
 
+    def test_ignores_global_navigation_when_extracting_academic_metadata(self):
+        html = """
+        <html><head><title>Internal Quality Assurance Cell</title></head><body>
+        <nav><a href="/ug-syllabus">Under Graduate Syllabus</a>
+             <a href="/academic-calendar">Academic Calendar</a></nav>
+        <main><h1>Internal Quality Assurance Cell</h1>
+        <h2>AQAR Reports</h2>
+        <a href="/aqar-2016.pdf">AQAR 2016-17</a>
+        <a href="/aqar-2020.pdf">AQAR 2020-21</a></main>
+        </body></html>
+        """
+        self.assertIsNone(extract_html_metadata(
+            html, "https://university.example.edu/392/internal-quality-assurance-cell/en",
+            "Example University"
+        ))
+
+    def test_academic_calendar_spelling_variant_is_classified_correctly(self):
+        html = """
+        <html><head><title>Academic Calender</title></head><body>
+        <main><h1>PG Calendar of Events</h1>
+        <a href="/mba.pdf">Calendar of Events for MBA Programme for the Academic year 2022-23</a>
+        </main></body></html>
+        """
+        row = extract_html_metadata(
+            html, "https://university.example.edu/456/academic-calender/en", "Example University"
+        )
+        self.assertIsNotNone(row)
+        self.assertEqual(row["academic_years"], ["2022-2023"])
+        self.assertEqual(row["document_type"], "postgraduate_academic_calendar")
+
+    def test_syllabus_link_labels_inside_main_are_retained(self):
+        html = """
+        <html><head><title>UG Syllabus</title></head><body>
+        <nav><a href="/menu">BCA menu item</a></nav>
+        <main><h1>Under Graduate Syllabus</h1>
+        <a href="/bcom.pdf">B.Com Regular UG Syllabus SEP</a>
+        <a href="/bba.pdf">BBA Regular UG Syllabus SEP</a></main>
+        </body></html>
+        """
+        row = extract_html_metadata(
+            html, "https://university.example.edu/462/under-graduate-syllabus/en", "Example University"
+        )
+        self.assertIsNotNone(row)
+        self.assertEqual(row["programmes"], ["BBA", "BCom"])
+
     def test_does_not_persist_personal_link_labels(self):
         html = """
         <html><head><title>UG Syllabus</title></head><body>
