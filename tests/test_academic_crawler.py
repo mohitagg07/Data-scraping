@@ -52,6 +52,69 @@ class AcademicCrawlerTests(unittest.TestCase):
         self.assertEqual(row["academic_years"], ["2025-2026"])
         self.assertEqual(row["document_type"], "programme_catalogue")
 
+    def test_syllabus_page_is_not_misclassified_as_affiliated_college_directory(self):
+        html = """
+        <html><head><title>UG Syllabus</title>
+        <meta name="description" content="Affiliated colleges and undergraduate degree programmes"></head>
+        <body><h1>U.G Syllabus</h1>
+        <a href="/bcom.pdf">B.Com Regular UG Syllabus SEP</a>
+        <a href="/bba.pdf">BBA Regular UG Syllabus SEP</a>
+        <h2>SEP Syllabus from Academic Year 2024-2025 onwards</h2>
+        </body></html>
+        """
+        row = extract_html_metadata(
+            html, "https://university.example.edu/index.php/academics/ug_syllabus", "Example University"
+        )
+        self.assertIsNotNone(row)
+        self.assertEqual(row["document_type"], "programme_catalogue")
+        self.assertEqual(row["academic_years"], ["2024-2025"])
+
+    def test_annual_budget_and_disclosure_years_are_not_academic_years(self):
+        budget = """
+        <html><head><title>Annual Budget 2024-25</title></head>
+        <body><h1>University Annual Budget</h1>
+        <a href="/budget-2024.pdf">2024-25</a></body></html>
+        """
+        disclosure = """
+        <html><head><title>Mandatory Disclosure</title></head>
+        <body><h1>Mandatory Disclosure</h1>
+        <a href="/report-2023.pdf">2023-24</a>
+        <a href="/report-2026.pdf">2026-27</a></body></html>
+        """
+        self.assertIsNone(extract_html_metadata(
+            budget, "https://university.example.edu/340/annual-budget/en", "Example University"
+        ))
+        self.assertIsNone(extract_html_metadata(
+            disclosure, "https://university.example.edu/administration/mandatory_disclosure",
+            "Example University"
+        ))
+
+    def test_academic_calendar_can_use_bare_year_link_labels(self):
+        html = """
+        <html><head><title>Academic Calendar</title></head><body>
+        <h1>Academic Calendar</h1>
+        <a href="/calendar-2022.pdf">2022-23</a>
+        <a href="/calendar-2023.pdf">2023-24</a>
+        </body></html>
+        """
+        row = extract_html_metadata(
+            html, "https://university.example.edu/456/academic-calendar/en", "Example University"
+        )
+        self.assertIsNotNone(row)
+        self.assertEqual(row["document_type"], "academic_calendar")
+        self.assertEqual(row["academic_years"], ["2022-2023", "2023-2024"])
+
+    def test_law_college_page_is_not_misclassified_as_affiliated_directory(self):
+        html = """
+        <html><head><title>University Law College</title></head>
+        <body><h1>University Law College</h1>
+        <p>Annual report 2024-25</p></body></html>
+        """
+        self.assertIsNone(extract_html_metadata(
+            html, "https://university.example.edu/291/university-law-college/en",
+            "Example University"
+        ))
+
     def test_does_not_persist_personal_link_labels(self):
         html = """
         <html><head><title>UG Syllabus</title></head><body>
