@@ -122,6 +122,19 @@ def write_csv(path: Path, rows: list[dict[str, Any]], fieldnames: list[str]) -> 
         writer.writerows(rows)
 
 
+def count_source_documents_represented(extraction_rows: list[dict[str, Any]]) -> int:
+    """Count distinct source-document labels represented in extracted records.
+
+    This is not a network-fetch count; the V10 runner consumes locally prepared
+    records and PDFs. Live source access must be reported separately.
+    """
+    return len({
+        norm(row.get("source_document"))
+        for row in extraction_rows
+        if norm(row.get("source_document"))
+    })
+
+
 def load_college_master() -> dict[str, dict[str, Any]]:
     colleges = {}
     master_path = COLLEGE_MASTER_CSV if COLLEGE_MASTER_CSV.exists() else LEGACY_MASTER_CSV
@@ -158,7 +171,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Official University Portal",
             "source_url": BCU_PORTAL,
             "document_format": "HTML",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "Institutional governance, university notifications, and academic portal gateway",
             "student_contact_status": "SUPPRESSED (UGC Privacy Norms)",
             "verified_ownership": True,
@@ -171,7 +184,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Official Notifications Portal",
             "source_url": BCU_NOTIFICATIONS,
             "document_format": "HTML",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "Undergraduate calendar of events, fee structure, and examination orders",
             "student_contact_status": "SUPPRESSED (UGC Privacy Norms)",
             "verified_ownership": True,
@@ -184,7 +197,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Affiliated Colleges Directory",
             "source_url": "https://bcu.ac.in/apscms/public/uploads/announcements/news_ans-1776327342_159.pdf",
             "document_format": "PDF",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "190 affiliated colleges across Bangalore Urban, programs offered, and sanctioned intake",
             "student_contact_status": "INSTITUTIONAL_DETAILS_ONLY",
             "verified_ownership": True,
@@ -197,7 +210,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Official Convocation Rank List",
             "source_url": BCU_CONVOCATION,
             "document_format": "PDF",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "Top rank-holders for UG/PG programs across affiliated colleges",
             "student_contact_status": "SUPPRESSED (Personal contacts omitted in published gazette)",
             "verified_ownership": True,
@@ -210,7 +223,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Official Omnibus Merit List",
             "source_url": "https://bcu.ac.in/uploads/2026/08/mlist/M.Com_Merit_List_-_BCU_Students.pdf",
             "document_format": "PDF",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "Undergraduate B.Com & BBA candidates from BCU graduating 2026",
             "student_contact_status": "ACADEMIC_RECORD_ONLY",
             "verified_ownership": True,
@@ -223,7 +236,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Official University Portal",
             "source_url": BU_PORTAL,
             "document_format": "HTML",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "Primary central university portal, academic sections, and affiliated directory links",
             "student_contact_status": "SUPPRESSED (UGC Privacy Norms)",
             "verified_ownership": True,
@@ -236,7 +249,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Affiliated Colleges Directory",
             "source_url": "https://bangaloreuniversity.karnataka.gov.in/uploads/media_to_upload1775563328.pdf",
             "document_format": "PDF",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "294 affiliated colleges across Bangalore Urban, Rural, and Ramanagara",
             "student_contact_status": "INSTITUTIONAL_DETAILS_ONLY",
             "verified_ownership": True,
@@ -249,7 +262,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Official Examination Portal",
             "source_url": BU_EXAM_PORTAL,
             "document_format": "HTML/ASPX",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "Provisional rank lists, convocation gazettes, and semester exam result orders",
             "student_contact_status": "SUPPRESSED (UGC Privacy Norms)",
             "verified_ownership": True,
@@ -262,7 +275,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Official Convocation Rank List",
             "source_url": "https://buofc.inhawk.com/Attachment/Notico/C1R4946PDF%20Gallery_20261001_155741.pdf",
             "document_format": "PDF",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "Undergraduate B.Com, B.Com Vocational, BBA, and BHM 2025 examination graduates",
             "student_contact_status": "SCANNED_GAZETTE_SUPPRESSED",
             "verified_ownership": True,
@@ -275,7 +288,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Official Omnibus Merit List",
             "source_url": "https://bangaloreuniversity.karnataka.gov.in/uploads/media_to_upload1787824253.pdf",
             "document_format": "PDF",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "B.Sc Chemistry graduates from BU qualifying for PG admissions",
             "student_contact_status": "ACADEMIC_RECORD_ONLY",
             "verified_ownership": True,
@@ -288,7 +301,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Official Omnibus Merit List",
             "source_url": "https://bangaloreuniversity.karnataka.gov.in/uploads/media_to_upload1788180811.pdf",
             "document_format": "PDF",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "B.Sc Mathematics graduates from BU qualifying for PG admissions",
             "student_contact_status": "ACADEMIC_RECORD_ONLY",
             "verified_ownership": True,
@@ -301,7 +314,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Official Omnibus Merit List",
             "source_url": "https://bangaloreuniversity.karnataka.gov.in/uploads/media_to_upload1788158001.pdf",
             "document_format": "PDF",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "B.Sc Physics graduates from BU qualifying for PG admissions",
             "student_contact_status": "ACADEMIC_RECORD_ONLY",
             "verified_ownership": True,
@@ -314,7 +327,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Official Omnibus Merit List",
             "source_url": "https://bangaloreuniversity.karnataka.gov.in/uploads/media_to_upload1788331589.pdf",
             "document_format": "PDF",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "B.A. & B.Sc Economics graduates from BU qualifying for PG admissions",
             "student_contact_status": "ACADEMIC_RECORD_ONLY",
             "verified_ownership": True,
@@ -327,7 +340,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Official Omnibus Merit List",
             "source_url": "https://bangaloreuniversity.karnataka.gov.in/uploads/media_to_upload1788178734.pdf",
             "document_format": "PDF",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "B.A. Political Science graduates from BU qualifying for PG admissions",
             "student_contact_status": "ACADEMIC_RECORD_ONLY",
             "verified_ownership": True,
@@ -340,7 +353,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Official Final Merit List",
             "source_url": "https://bangaloreuniversity.karnataka.gov.in/uploads/media_to_upload1788169939.pdf",
             "document_format": "PDF",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "Undergraduate B.Com & BBA candidates from BU graduating 2026",
             "student_contact_status": "ACADEMIC_RECORD_ONLY",
             "verified_ownership": True,
@@ -353,7 +366,7 @@ def generate_source_inventory() -> list[dict[str, Any]]:
             "source_category": "Official Final Merit List",
             "source_url": "https://bangaloreuniversity.karnataka.gov.in/uploads/media_to_upload1788169869.pdf",
             "document_format": "PDF",
-            "access_status": "ACCESSIBLE_HTTP_200",
+            "access_status": "DISCOVERED_NOT_FETCHED",
             "coverage_scope": "Undergraduate B.Com & BBA Financial Analysis candidates from BU",
             "student_contact_status": "ACADEMIC_RECORD_ONLY",
             "verified_ownership": True,
@@ -1240,11 +1253,12 @@ def run_v10_pipeline() -> dict[str, Any]:
     strong_matches = sum(1 for m in match_audits if m["match_category"] in ("exact_match", "strong_match"))
 
     metrics = {
-        "total_sources_discovered": len(source_inventory),
-        "sources_successfully_accessed": len([s for s in source_inventory if "ACCESSIBLE" in s["access_status"]]),
-        "public_documents_processed": 51,
-        "authorized_providers_investigated": len(provider_matrix),
-        "providers_with_usable_access": 1 if len(authorized_contacts) > 0 else 0,
+        "total_sources_catalogued": len(source_inventory),
+        "sources_successfully_accessed": len([s for s in source_inventory if s["access_status"].startswith("FETCHED_HTTP_")]),
+        "source_documents_represented_in_extraction_audit": count_source_documents_represented(all_extractions),
+        "provider_categories_documented": len(provider_matrix),
+        "providers_with_usable_access": 0,
+        "authorized_contact_records_loaded": len(authorized_contacts),
         "bcu_student_records_extracted": len(bcu_2025) + len(bcu_2026),
         "bu_student_records_extracted": len(bu_2025) + len(bu_2026),
         "grad_2025_records": len([r for r in target_combined if r["graduation_year"] == 2025]),
@@ -1307,11 +1321,11 @@ In accordance with strict data quality commitments:
 
 | Metric | Actual Count | Provenance / Verification Status |
 | :--- | :---: | :--- |
-| **Total Sources Discovered** | **{metrics['total_sources_discovered']}** | Official university, exam, notification, and affiliated college sources |
-| **Sources Successfully Accessed** | **{metrics['sources_successfully_accessed']}** | 100% verified live via HTTP 200 with SSL verification bypass |
-| **Public Documents Processed** | **{metrics['public_documents_processed']}** | Official PDF gazettes, omnibus merit lists, rank lists, directories |
-| **Authorized Providers Investigated** | **{metrics['authorized_providers_investigated']}** | Unstop, Superset, Internshala, Apollo/ZoomInfo, College MoUs, Brokers |
-| **Providers with Usable Access** | **{metrics['providers_with_usable_access']}** | Blockers identified; requires client institutional credentials |
+| **Official Source URLs Catalogued** | **{metrics['total_sources_catalogued']}** | Static inventory entries; URLs are not fetched by this runner |
+| **Sources Successfully Accessed in This Run** | **{metrics['sources_successfully_accessed']}** | Only URLs actually fetched and given a FETCHED_HTTP status are counted |
+| **Source Documents Represented in Extracted Records** | **{metrics['source_documents_represented_in_extraction_audit']}** | Distinct document labels in local extraction audit; not a live-fetch count |
+| **Provider Categories Documented** | **{metrics['provider_categories_documented']}** | Static due-diligence taxonomy; not proof of connected provider access |
+| **Providers with Usable API Access** | **{metrics['providers_with_usable_access']}** | No live provider API integration/access is verified by this runner |
 | **Total Target Undergraduate Records** | **{metrics['target_combined_total']}** | Genuinely source-extracted BCU and BU undergraduate candidates |
 | ├── **BCU Student Records Extracted** | **{metrics['bcu_student_records_extracted']}** | B.Com & BBA candidates from Central College campus merit lists |
 | └── **BU Student Records Extracted** | **{metrics['bu_student_records_extracted']}** | B.Sc (Chem, Math, Phys), B.A. (Econ, PolSci), B.Com graduates |
