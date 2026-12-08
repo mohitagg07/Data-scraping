@@ -18,7 +18,7 @@ GENERIC_MAILBOXES = {
     "hr", "info", "mail", "office", "placement", "placements",
     "principal", "registrar", "support", "tpo", "webmaster", "noreply",
     "no-reply", "do-not-reply",
-)
+}
 
 
 def truthy(value: Any) -> bool:
