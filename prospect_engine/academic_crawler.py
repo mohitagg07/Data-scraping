@@ -162,8 +162,9 @@ ACADEMIC_YEAR_CONTEXT_RE = re.compile(
     re.I,
 )
 SYLLABUS_PAGE_RE = re.compile(
-    r"(?:ug[-_/ ]?syllabus|under[-_/ ]?graduate|syllabus|curriculum|"
-    r"under[-_/ ]?graduate[-_/ ]?courses|ug[-_/ ]?courses|"
+    r"(?:ug[-_/ ]?(?:syllabus|programmes?|courses?)|"
+    r"under[-_/ ]?graduate(?:[-_/ ]?(?:programmes?|courses?|syllabus))?|"
+    r"syllabus|curriculum|(?:^|[/_-])programmes?(?:[/_-]|$)|"
     r"(?:^|[/_-])courses?(?:[/_-]|$))",
     re.I,
 )
