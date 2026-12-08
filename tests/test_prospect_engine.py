@@ -124,7 +124,21 @@ class ProspectEngineTests(unittest.TestCase):
                 final_year_student="true",
                 academic_evidence_reference="https://university.example.edu/record-b",
             )
-            rows = [good, not_verified]
+            not_final = dict(
+                self.good,
+                full_name="C Student",
+                email="c.student@example.org",
+                mobile_number="9876543212",
+                source_record_id="c-3",
+                email_owner_verified="true",
+                phone_owner_verified="true",
+                degree_level="Bachelor's Degree",
+                student_status="enrolled",
+                current_year_of_study="third year",
+                final_year_student="false",
+                academic_evidence_reference="https://university.example.edu/record-c",
+            )
+            rows = [good, not_verified, not_final]
             fields = sorted({key for row in rows for key in row})
             with (inputs / "leads.csv").open("w", encoding="utf-8", newline="") as handle:
                 writer = csv.DictWriter(handle, fieldnames=fields)
@@ -145,6 +159,10 @@ class ProspectEngineTests(unittest.TestCase):
             self.assertEqual(delivered[0]["mobile_number"], "9876543210")
             self.assertEqual(delivered[0]["lead_type"], "final_year_bachelors_student")
 
+            # Re-running after CSV persistence must not turn the string "False" into True.
+            repeated = run_pipeline(registry_path, root, output)
+            self.assertEqual(repeated["client_ready_final_year_bachelors_students_total"], 1)
+
     def test_working_professional_requires_job_title_company_and_verified_contacts(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -156,10 +174,12 @@ class ProspectEngineTests(unittest.TestCase):
                 full_name="C Professional",
                 email="c.professional@example.org",
                 mobile_number="9876543212",
-                degree="",
-                college_name="",
-                university="",
-                graduation_year="",
+                degree="BCA",
+                college_name="Example College",
+                university="Example University",
+                graduation_year="2023",
+                degree_level="bachelor's degree",
+                student_status="graduate",
                 job_title="Junior Data Analyst",
                 company_name="Example Analytics Ltd",
                 employment_status="employed",
