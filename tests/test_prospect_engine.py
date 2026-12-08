@@ -58,6 +58,28 @@ class ProspectEngineTests(unittest.TestCase):
         row2 = normalize_record(incomplete, self.source)
         self.assertNotEqual(row2["record_type"], "student")
 
+    def test_camel_case_name_and_position_columns_are_mapped_as_professional(self):
+        raw = {
+            "fullName": "Meera Rao",
+            "email": "meera.rao@example.org",
+            "phone": "+91 98765 43210",
+            "position": "Junior Software Engineer",
+        }
+        row = normalize_record(raw, self.source)
+        self.assertEqual(row["full_name"], "Meera Rao")
+        self.assertEqual(row["job_title"], "Junior Software Engineer")
+        self.assertEqual(row["record_type"], "professional")
+        # Imported field mapping is not permission to use the contacts.
+        self.assertEqual(row["email"], "")
+        self.assertEqual(row["mobile_number"], "")
+
+    def test_split_first_and_last_name_columns_are_combined(self):
+        raw = dict(self.good)
+        raw.pop("full_name")
+        raw.update({"firstName": "Ria", "lastName": "Sharma"})
+        row = normalize_record(raw, self.source)
+        self.assertEqual(row["full_name"], "Ria Sharma")
+
     def test_role_mailbox_is_never_a_student_email(self):
         row = normalize_record(dict(self.good, email="admissions@college.edu"), self.source)
         self.assertEqual(row["email"], "")
