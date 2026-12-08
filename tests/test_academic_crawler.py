@@ -1,12 +1,75 @@
+import csv
+from pathlib import Path
+import tempfile
 import unittest
 
 from prospect_engine.academic_crawler import (
     AcademicCrawler, extract_html_metadata, extract_pdf_metadata, validate_url,
-    extract_programmes, extract_years,
+    extract_programmes, extract_years, load_seeds,
 )
 
 
 class AcademicCrawlerTests(unittest.TestCase):
+    def test_load_seeds_groups_by_state_and_university_and_normalizes_www_domain(self):
+        with tempfile.TemporaryDirectory() as temp:
+            seed_path = Path(temp) / "seeds.csv"
+            with seed_path.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(
+                    handle,
+                    fieldnames=["state", "university", "title", "url", "enabled"],
+                )
+                writer.writeheader()
+                writer.writerows([
+                    {
+                        "state": "Karnataka",
+                        "university": "Bengaluru North University",
+                        "title": "University home",
+                        "url": "https://www.bnu.ac.in/",
+                        "enabled": "true",
+                    },
+                    {
+                        "state": "Karnataka",
+                        "university": "Bengaluru North University",
+                        "title": "Programmes",
+                        "url": "https://bnu.ac.in/academics",
+                        "enabled": "true",
+                    },
+                    {
+                        "state": "Tamil Nadu",
+                        "university": "University of Madras",
+                        "title": "University home",
+                        "url": "https://www.unom.ac.in/",
+                        "enabled": "true",
+                    },
+                ])
+
+            grouped = load_seeds(seed_path)
+
+        self.assertEqual(
+            set(grouped),
+            {"karnataka_bengaluru_north_university", "tamil_nadu_university_of_madras"},
+        )
+        karnataka = grouped["karnataka_bengaluru_north_university"]
+        self.assertEqual(karnataka["state"], "Karnataka")
+        self.assertEqual(karnataka["institution"], "Bengaluru North University")
+        self.assertEqual(karnataka["allowed_domains"], ["bnu.ac.in"])
+        self.assertEqual(len(karnataka["seed_urls"]), 2)
+
+    def test_load_seeds_remains_compatible_with_legacy_four_column_csv(self):
+        with tempfile.TemporaryDirectory() as temp:
+            seed_path = Path(temp) / "legacy.csv"
+            seed_path.write_text(
+                "university,title,url,enabled\\n"
+                "BCU,Official portal,https://bcu.ac.in/,true\\n",
+                encoding="utf-8",
+            )
+            grouped = load_seeds(seed_path)
+
+        source = grouped["bcu"]
+        self.assertEqual(source["state"], "")
+        self.assertEqual(source["institution"], "BCU")
+        self.assertEqual(source["allowed_domains"], ["bcu.ac.in"])
+
     def test_extracts_only_programme_and_academic_year_metadata(self):
         html = """
         <html><head><title>City University UG Programmes</title>
