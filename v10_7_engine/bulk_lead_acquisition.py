@@ -349,6 +349,8 @@ class MultiSourceLeadPipeline:
             and purpose == TARGET_MARKETING_PURPOSE.casefold()
             and bool(consent_timestamp)
             and bool(consent_version)
+            and bool((record.get("_real_verification") or {}).get("email_real_dispatched"))
+            and bool((record.get("_real_verification") or {}).get("mobile_real_dispatched"))
         )
 
     def read_records_from_source(self, source: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -388,8 +390,15 @@ class MultiSourceLeadPipeline:
                 conn = sqlite3.connect(fp)
                 conn.row_factory = sqlite3.Row
                 rows = conn.execute("SELECT * FROM leads ORDER BY created_at ASC").fetchall()
+                # Reuse the strict provider-audit verifier; DB status fields alone are not enough.
+                from v10_7_engine.lead_acquisition import LeadAcquisitionEngineV10_7
+                real_verifications = LeadAcquisitionEngineV10_7.get_real_verification_records(conn)
                 for r in rows:
-                    raw_records.append(dict(r))
+                    record = dict(r)
+                    record["_real_verification"] = real_verifications.get(
+                        str(record.get("lead_id") or ""), {}
+                    )
+                    raw_records.append(record)
                 conn.close()
         except Exception as e:
             logger.error(f"Error reading source {fp}: {e}")
