@@ -198,9 +198,29 @@ AFFILIATED_DIRECTORY_RE = re.compile(r"(?:affiliated[-_/ ]colleges?)", re.I)
 AFFILIATED_DIRECTORY_CONTEXT_RE = re.compile(
     r"(?:affiliated[-_/ ]+colleges?|constituent[-_/ ]+colleges?|college[-_/ ]+(?:list|directory)|"
     r"list[-_/ ]+of[-_/ ]+(?:affiliated[-_/ ]+|constituent[-_/ ]+)?colleges?|"
-    r"affiliated[-_/ ]+institutions|college\s+development\s+council)",
+    r"affiliated[-_/ ]+institutions|our[-_/ ]+colleges)",
     re.I,
 )
+INSTITUTION_LABEL_RE = re.compile(
+    r"\\b(?:college|institute|polytechnic|academy|school|campus)\\b",
+    re.I,
+)
+DOMAIN_LABEL_RE = re.compile(
+    r"^(?:https?://)?(?:www\\.)?[a-z0-9][a-z0-9.-]*\\.[a-z]{2,}(?:/.*)?$",
+    re.I,
+)
+NAV_CHROME_RE = re.compile(
+    r"(?:^|[-_\\s])(?:nav|navbar|navigation|menu|sidebar|breadcrumb|"
+    r"topbar|footer|header|social|share|accessibility|quicklinks|quick-links|utility)(?:$|[-_\\s])",
+    re.I,
+)
+NON_INSTITUTION_HOSTS = {
+    "youtube.com", "youtu.be", "facebook.com", "instagram.com", "twitter.com",
+    "x.com", "linkedin.com", "whatsapp.com", "play.google.com", "google.com",
+    "microsoft.com", "adobe.com", "digilocker.gov.in", "nad.gov.in",
+    "shodhganga.inflibnet.ac.in", "shodhgangotri.inflibnet.ac.in",
+    "antiragging.in", "ugc.ac.in",
+}
 GENERIC_DIRECTORY_LINKS = {
     "home", "about", "about us", "contact", "contact us", "login", "logout",
     "read more", "click here", "view more", "more", "next", "previous",
@@ -505,41 +525,189 @@ class AcademicCrawler:
         return None
 
     def _collect_institution_links(self, html: bytes, url: str) -> None:
-        """Capture institution names and official URLs from public affiliation directories only.
+        """Capture college websites from the actual directory content, not site navigation.
 
-        This intentionally does not collect personal names, email addresses or phone numbers.
-        External college sites are recorded as links, not fetched automatically.
+        This intentionally does not collect personal names, email addresses or phone
+        numbers. Directory detection is based on the page URL/title/content after
+        removing navigation chrome. Only named institution links, or domain-only
+        links published on a formal affiliation directory, are retained.
         """
         soup = BeautifulSoup(html, "html.parser")
+        scope = soup.find("main") or soup.find("article")
+        if scope is None:
+            scope = next(
+                (
+                    node for node in soup.find_all(True)
+                    if _safe_node_attribute(node, "role").casefold() == "main"
+                ),
+                None,
+            )
+        if scope is None:
+            for candidate in soup.find_all(True):
+                node_id = _safe_node_attribute(candidate, "id").casefold()
+                classes = _safe_node_attribute(candidate, "class").casefold().split()
+                if node_id in {"main-content", "content"} or {
+                    "main-content", "page-content", "content-area"
+                }.intersection(classes):
+                    scope = candidate
+                    break
+        if scope is None:
+            scope = soup.body if soup.body is not None else soup
+
+        content_soup = BeautifulSoup(str(scope), "html.parser")
+        for node in content_soup.find_all([
+            "nav", "header", "footer", "aside", "script", "style",
+            "noscript", "form",
+        ]):
+            node.decompose()
+        for node in list(content_soup.find_all(True)):
+            node_id = _safe_node_attribute(node, "id")
+            classes = _safe_node_attribute(node, "class")
+            role = _safe_node_attribute(node, "role")
+            aria_label = _safe_node_attribute(node, "aria-label")
+            if (
+                role.casefold() == "navigation"
+                or NAV_CHROME_RE.search(f"{node_id} {classes}")
+                or NAV_CHROME_RE.search(aria_label)
+            ):
+                node.decompose()
+
         title = soup.title.get_text(" ", strip=True) if soup.title else ""
         headings = " ".join(
-            node.get_text(" ", strip=True)
-            for node in soup.find_all(["h1", "h2", "h3"])[:12]
+            _safe_text(node.get_text(" ", strip=True))
+            for node in content_soup.find_all(["h1", "h2", "h3", "h4"])[:30]
         )
-        context = _safe_text(" ".join([url, title, headings]))
-        if not AFFILIATED_DIRECTORY_CONTEXT_RE.search(context):
+        page_context = _safe_text(" ".join([url, title, headings]))
+        if not AFFILIATED_DIRECTORY_CONTEXT_RE.search(page_context):
             return
 
-        for anchor in soup.find_all("a"):
-            if not _safe_node_attribute(anchor, "href"):
-                continue
-            label = _safe_text(anchor.get_text(" ", strip=True))
-            if not label or len(label) < 5 or label.casefold() in GENERIC_DIRECTORY_LINKS:
-                continue
+        source = urlparse(url)
+        source_host = (source.hostname or "").lower().removeprefix("www.")
+        source_path = source.path.rstrip("/") or "/"
+
+        def normalise_label(value: str) -> str:
+            return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
+
+        def looks_specific(value: str) -> bool:
+            label_key = normalise_label(value)
+            if not value or len(value) < 5 or label_key in {
+                normalise_label(item) for item in GENERIC_DIRECTORY_LINKS
+            }:
+                return False
+            if re.search(
+                r"\b(?:download|apply now|know more|read more|click here|view all|"
+                r"view more|visit website|contact|login|sign in|register|search|"
+                r"results|tender|notification|annual report|syllabus|calendar)\b",
+                value,
+                re.I,
+            ):
+                return False
+            return bool(INSTITUTION_LABEL_RE.search(value))
+
+        def contextual_institution_label(anchor) -> str:
+            direct = _safe_text(anchor.get_text(" ", strip=True))
+            if looks_specific(direct):
+                return direct[:180]
+
+            # Many institution directories use a generic "Know More" link inside
+            # a card whose heading is the actual college name.
+            row = anchor.find_parent("tr")
+            if row is not None:
+                cells = row.find_all(["th", "td"], recursive=False)
+                for cell in cells:
+                    candidate = _safe_text(cell.get_text(" ", strip=True))
+                    if candidate and candidate.casefold() != direct.casefold() and looks_specific(candidate):
+                        return candidate[:180]
+
+            current = anchor.parent
+            for _ in range(5):
+                if current is None:
+                    break
+                headings_in_card = current.find_all(["h2", "h3", "h4", "h5"], limit=5)
+                for heading in headings_in_card:
+                    candidate = _safe_text(heading.get_text(" ", strip=True))
+                    if candidate.casefold() != direct.casefold() and looks_specific(candidate):
+                        return candidate[:180]
+                classes = _safe_node_attribute(current, "class")
+                node_id = _safe_node_attribute(current, "id")
+                card_like = bool(re.search(
+                    r"(?:card|college|institution|views-row|list-item|campus|institute)",
+                    f"{classes} {node_id}",
+                    re.I,
+                ))
+                if card_like:
+                    container_text = _safe_text(current.get_text(" ", strip=True))
+                    container_text = re.sub(re.escape(direct), " ", container_text, flags=re.I)
+                    container_text = re.sub(
+                        r"\b(?:know more|read more|view details|visit website)\b.*$",
+                        "",
+                        container_text,
+                        flags=re.I,
+                    ).strip(" :-|>")
+                    if looks_specific(container_text):
+                        return container_text[:180]
+                current = current.parent
+
+            return direct[:180]
+
+        for anchor in content_soup.find_all("a"):
             href = _safe_node_attribute(anchor, "href").strip()
+            if not href:
+                continue
+            label = contextual_institution_label(anchor)
+            if not looks_specific(label):
+                # Some formal affiliation registers publish a website address
+                # as the visible link text instead of the institution name.
+                label_text = _safe_text(anchor.get_text(" ", strip=True))
+                target_preview = urljoin(url, href)
+                preview_host = (urlparse(target_preview).hostname or "").lower().removeprefix("www.")
+                is_domain_label = bool(DOMAIN_LABEL_RE.match(label_text))
+                label_host = re.sub(r"^https?://", "", label_text, flags=re.I).split("/", 1)[0].lower().removeprefix("www.")
+                formal_directory_url = bool(re.search(
+                    r"(?:affiliat|constituent|college[-_/ ]+(?:list|directory))",
+                    source.path,
+                    re.I,
+                ))
+                if not (
+                    formal_directory_url
+                    and is_domain_label
+                    and label_host == preview_host
+                    and preview_host
+                ):
+                    continue
+                label = label_text[:180]
+
             target = urljoin(url, href)
             parsed = urlparse(target)
             if parsed.scheme not in {"http", "https"} or not parsed.hostname:
                 continue
-            if parsed.hostname.lower() in DISALLOWED_DOMAINS:
+            host = parsed.hostname.lower().removeprefix("www.").rstrip(".")
+            if (
+                host in DISALLOWED_DOMAINS
+                or any(host.endswith("." + domain) for domain in DISALLOWED_DOMAINS)
+                or host in NON_INSTITUTION_HOSTS
+                or any(host.endswith("." + domain) for domain in NON_INSTITUTION_HOSTS)
+            ):
                 continue
             if BLOCKED_PATH.search(target) or _is_ignored_asset(target):
                 continue
-            # Exclude labels that are really contact data or list controls.
-            if EMAIL_RE.search(label) or PHONE_RE.search(label):
+            if parsed.path.lower().endswith((".pdf", ".zip", ".rar", ".7z")):
+                continue
+            # Do not emit links back to the directory page itself, including
+            # language switches and fragment-only navigation.
+            target_path = parsed.path.rstrip("/") or "/"
+            if host == source_host and target_path == source_path:
                 continue
 
-            key = (label.casefold(), target.rstrip("/").casefold())
+            # Avoid generic labels, contact data and personal details even when
+            # a surrounding card/table contains a college name.
+            raw_anchor_label = _safe_text(anchor.get_text(" ", strip=True))
+            if EMAIL_RE.search(raw_anchor_label) or PHONE_RE.search(raw_anchor_label):
+                continue
+            if "[redacted-" in raw_anchor_label.casefold():
+                continue
+
+            key = (normalise_label(label), f"{parsed.scheme.lower()}://{host}{target_path}".casefold())
             if key in self._institution_link_keys:
                 continue
             self._institution_link_keys.add(key)
