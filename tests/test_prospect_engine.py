@@ -74,8 +74,9 @@ class ProspectEngineTests(unittest.TestCase):
             inputs = root / "inputs"
             inputs.mkdir()
             rows = [dict(self.good), dict(self.good, source_record_id="duplicate-2", source_updated_at="later")]
+            fieldnames = sorted({key for row in rows for key in row})
             with (inputs / "leads.csv").open("w", encoding="utf-8", newline="") as handle:
-                writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
+                writer = csv.DictWriter(handle, fieldnames=fieldnames)
                 writer.writeheader()
                 writer.writerows(rows)
             registry = {"sources": [dict(self.source, path="inputs/leads.csv")]}
@@ -142,7 +143,8 @@ class ProspectEngineTests(unittest.TestCase):
             result = run_pipeline(path, root, output)
             self.assertEqual(result["mba_marketing_candidates_total"], 0)
             self.assertEqual(result["suppression_entries_total"], 1)
-            master = list(csv.DictReader(master_path.open("r", encoding="utf-8-sig", newline="")))
+            with master_path.open("r", encoding="utf-8-sig", newline="") as handle:
+                master = list(csv.DictReader(handle))
             self.assertTrue(all(not row["mobile_number"] for row in master))
             self.assertTrue(all("identity_review_required" in row["quality_flags"] for row in master))
 
