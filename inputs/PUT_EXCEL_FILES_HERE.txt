@@ -1,6 +1,0 @@
-Copy the four existing XLSX files into this folder only if you need to run bcu_bu_source_audit.py. The ZIP intentionally does not include your student's personal data.
-Expected examples:
-- without contact bang north university 2026.xlsx
-- without contact bang central degree 2026.xlsx
-- sample Bang North university 2026.xlsx
-- sample bang central university 2026.xlsx

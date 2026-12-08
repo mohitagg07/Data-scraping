@@ -1,0 +1,61 @@
+{
+  "sources": [
+    {
+      "source_id": "approved_provider_csv",
+      "type": "csv",
+      "enabled": false,
+      "path": "inputs/exports/provider_export.csv",
+      "is_authorized": false,
+      "allowed_purposes": [],
+      "share_with_client": false,
+      "permission_reference": "",
+      "evidence_reference": "",
+      "reviewed_by": "",
+      "reviewed_at": ""
+    },
+    {
+      "source_id": "client_owned_linkedin_lead_form",
+      "type": "linkedin_lead_sync",
+      "enabled": false,
+      "owner_urn": "urn:li:sponsoredAccount:<CLIENT_AD_ACCOUNT_ID>",
+      "lead_type": "SPONSORED",
+      "is_authorized": false,
+      "allowed_purposes": [],
+      "share_with_client": false,
+      "permission_reference": "",
+      "evidence_reference": "",
+      "reviewed_by": "",
+      "reviewed_at": "",
+      "consent_version": "",
+      "field_question_ids": {
+        "full_name": "<question-id>",
+        "email": "<question-id>",
+        "mobile_number": "<question-id>",
+        "degree": "<question-id>",
+        "college_name": "<question-id>",
+        "university": "<question-id>",
+        "graduation_year": "<question-id>"
+      },
+      "consent_ids": {
+        "mba_marketing": "<consent-id>",
+        "email": "<consent-id>",
+        "phone": "<consent-id>"
+      }
+    },
+    {
+      "source_id": "licensed_apify_dataset",
+      "type": "apify_dataset",
+      "enabled": false,
+      "dataset_id": "<APIFY_DATASET_ID>",
+      "page_size": 1000,
+      "record_id_field": "id",
+      "is_authorized": false,
+      "allowed_purposes": [],
+      "share_with_client": false,
+      "permission_reference": "",
+      "evidence_reference": "",
+      "reviewed_by": "",
+      "reviewed_at": ""
+    }
+  ]
+}

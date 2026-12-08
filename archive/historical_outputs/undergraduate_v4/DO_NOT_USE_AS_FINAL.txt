@@ -1,5 +1,0 @@
-ARCHIVED HISTORICAL SNAPSHOT — NOT THE FINAL DATASET
-
-This undergraduate_v4 output was superseded by output/undergraduate_v5/.
-Use only output/undergraduate_v5/ for current exports. Historical reports in this folder may contain stale counts, weaker QA claims, or parser issues corrected in V5.
-The V5 pipeline preserves numeric ranks, filters the distinct WK section out of BCU/BU target totals, flags repeated name strings, and does not run contact enrichment.

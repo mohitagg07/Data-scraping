@@ -1,3 +1,0 @@
-﻿student_record_id,contact_record_id,contact_type,contact_value,source_name,source_url,entity_nature,status,audit_notes
-GLOBAL_FORENSIC_EVALUATION,CAND-CONTACT-01,EMAIL_AND_PHONE,registrar@bcu.ac.in | 080-22131234,Official BCU University Contact Page (bcu.ac.in),Official Public University Portal,INSTITUTIONAL_ADMINISTRATIVE_SWITCHBOARD,REJECTED_ZERO_ATTACHMENT,Forensically audited against all 546 students. Zero matches approved for attachment.
-GLOBAL_FORENSIC_EVALUATION,CAND-CONTACT-02,EMAIL_AND_PHONE,kiran.kumar.sample@example.com | 9876500102,Campus Career Fest Registration (Legacy Fixture),Quarantined Fixture,QUARANTINED_DUMMY_SAMPLE_FIXTURE,REJECTED_ZERO_ATTACHMENT,Forensically audited against all 546 students. Zero matches approved for attachment.

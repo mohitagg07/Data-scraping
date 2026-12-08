@@ -1,210 +1,148 @@
-# BCU + Bangalore University Automated Lead Acquisition & Research Pipeline
+# Prospect Engine V11
 
-This repository automates compliant student lead acquisition, official academic research, and college outreach for:
-1. **Bengaluru City University (BCU)** (Central College campus)
-2. **Bangalore University (BU)**, Jnana Bharathi campus
+A small, auditable Python project for public academic-source discovery and authorised student-prospect imports.
 
-It upgrades the previous academic research scraper into an end-to-end, privacy-compliant lead acquisition, verification, and college outreach pipeline strictly respecting India's **Digital Personal Data Protection (DPDP) Act, 2023** and **TRAI Telecom Commercial Communications Customer Preference Regulations (TCCCPR), 2018**.
+## What this project does
 
----
+- Crawls configured public university/college pages and PDFs for **non-personal academic metadata**.
+- Obeys \`robots.txt\`, stays inside configured host allowlists, blocks private-network URLs and limits request size/depth.
+- Skips pages that look like individual student result, merit, rank, roll-number or candidate lists.
+- Skips static assets and archive/font files rather than treating them as academic pages.
+- Counts a page as \`metadata_extracted\` only when a degree programme or academic-year token is actually found; generic university landing pages are recorded separately.
+- Records fetched pages with no relevant metadata and unavailable pages separately, with source URLs and reasons.
+- Extracts institution, degree-programme and academic-year metadata with deterministic Python rules.
+- Optionally asks Groq to classify already-extracted page headings. It never sends full page/PDF text, student names or contact details to Groq.
+- Imports CSV/JSONL, approved Apify dataset exports and authorised LinkedIn Lead Gen form responses only when source permissions and record-level consents are explicit.
+- Normalises permitted contacts, rejects generic institutional email mailboxes, detects exact email/phone duplicates, flags cross-record conflicts and keeps a hash-only suppression ledger.
+- Refreshes matching records in place and keeps source provenance.
 
-## Key System Features
+## Important limits
 
-1. **Official Institutional Source Discovery:**
-   - Catalogues 484 accredited affiliated colleges (294 BU colleges, 190 BCU colleges) across Bengaluru Urban, Bengaluru Rural, and Ramanagara districts.
-   - Segregates confirmed institutional attributes from unverified direct contacts in [`output/college_master_audited.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/college_master_audited.csv) and [`output/unresolved_college_contacts.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/unresolved_college_contacts.csv).
-   - Maintains a verified official source inventory across authoritative government and university portals.
-2. **Source-Backed Academic Record Discovery:**
-   - Extracts undergraduate candidate records from official university omnibus merit lists and admission records.
-   - Assigns explicit provenance statuses (`affiliation_confirmed`, `graduation_year_confirmed`, `source_extracted`, `manual_review_required`).
-   - Keeps Within Karnataka (WK) candidates segregated from target BU/BCU totals.
-3. **Student Opt-In Registration Portal (FastAPI):**
-   - Modern, responsive web portal for voluntary student registrations (`/register`).
-   - Captures required fields: full name, university, college, course, graduation year, email, mobile number, and course interest.
-   - Features autocomplete datalist for the 484 colleges.
-   - Features statutory DPDP Act 2023 notice and **separate, unchecked affirmative consent checkboxes** for Email and Phone/WhatsApp communications.
-   - Dynamic QR code generator (`/qr`) enforcing public HTTPS URLs (strictly rejecting localhost for student-facing codes).
-   - Rate limiting (10 req/min per IP) and duplicate collision protection.
-4. **Contact Verification Engine:**
-   - Single-use, cryptographically secure email verification tokens (`/verify-email?token=...`).
-   - 6-digit numeric SMS/WhatsApp OTP verification (`/api/verify-otp`).
-   - **Real Service Integrations:** Live SMTP email dispatch and live SMS HTTP gateway dispatch implemented.
-   - **Zero Contact Fabrication Guarantee:** Operates in documented development mode when production SMTP/SMS gateways are unconfigured, marking contacts as `pending_verification_unverified`. Contacts are never falsely labeled verified.
-   - **Persistent Storage:** Tokens and OTPs persisted in SQLite `verification_tokens` table.
-   - **Statutory Rights:** Self-service opt-out endpoint (`/api/opt-out`) and DPDP Section 12 Right to Erasure (`/api/delete-lead`).
-5. **College Outreach Automation:**
-   - Prepares professional, reviewable outreach email drafts addressed to College Principals and TPOs in [`output/college_outreach_queue.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/college_outreach_queue.csv).
-   - 20-column schema tracking campaign IDs, college-specific links, QR codes, `delivery_status`, `reply_status`, and registered lead counts.
-   - Default is strictly **review-before-send** (`DRAFT_REVIEWABLE_OPERATOR_APPROVAL_REQUIRED`).
-   - Preview drafts via `/admin/outreach/preview?college_code=...`.
-   - Controlled dispatch via `/admin/outreach/dispatch` (requires explicit operator approval).
+The academic crawler is **not a personal-contact scraper**. It does not extract student names, personal email addresses, mobile numbers, roll numbers or individual result records from public pages/PDFs. It also does not scrape LinkedIn profiles, Naukri/Resdex resumes, private groups or student portals.
 
----
+The academic crawler's seed registry currently contains 118 official university/state-directory URLs across four southern states: Karnataka (34), Tamil Nadu (28), Kerala (23), and Andhra Pradesh (33). The 118 seed URLs include official university portals, state directories, undergraduate syllabus/course pages, and selected affiliated/constituent-college directories. The crawl then discovers official college-site links from those directory pages and can visit a capped, state-balanced sample of them. These are seed URLs, not a claim that every institution in each state has been exhaustively indexed. The registry includes state university directories, university homepages, undergraduate syllabus/course pages, and selected affiliated-college directory pages. It follows only configured institution domains, respects `robots.txt`, and applies a fair global page budget so early sources cannot consume the entire crawl. It excludes global navigation when extracting page evidence, identifies postgraduate calendars separately, and does not interpret AQAR/IQAC reporting periods as graduate years. Add further official sources only after checking their terms and robots policy.
 
-## Windows Commands Guide
+The regional seed list is informed by official sources including the [Government of Karnataka university links directory](https://padakanaja.karnataka.gov.in/major_links), [Tamil Nadu Lok Bhavan state-university list](https://lokbhavan.tn.gov.in/univerisites-in-tamil-nadu/), [Kerala Higher Education Department university directory](https://highereducation.kerala.gov.in/index.php/universities), [University of Kerala affiliated-college directory](https://www.keralauniversity.ac.in/affiliated-colleges), [University of Calicut affiliated-college list](https://www.cuonline.uoc.ac.in/college-list), and [Andhra Pradesh Department of Technical Education](https://dteapengg.in/).
 
-### 1. Install Dependencies
-```cmd
-python -m pip install -r requirements.txt
-```
+The contact importer accepts only datasets whose documented rights permit MBA marketing and transfer to the named client, plus record-level consent for the relevant contact channels. A syntactically valid email or mobile number is not ownership verification.
 
-### 2. Run Full Regression & Integration Test Suite (99 Tests)
-Executes all 99 unit and end-to-end integration tests:
-```cmd
-run_tests.bat
-```
-*Or directly via Python:*
-```cmd
-python -m unittest discover -s tests -v
-```
+## Install (Windows PowerShell)
 
-### 3. Run Lead Acquisition & Outreach Pipeline
-Executes official college discovery, academic extraction, deduplication, and outreach generation:
-```cmd
-run_lead_acquisition.bat
-```
-*Or via Python directly:*
-```cmd
-python -m lead_acquisition.pipeline
-```
+\`\`\`powershell
+py -3.11 -m venv .venv
+.\\.venv\\Scripts\\Activate.ps1
+py -m pip install -r requirements.txt
+Copy-Item .env.example .env
+Copy-Item config/source_registry.example.json config/source_registry.json
+\`\`\`
 
-### 4. Start the Student Opt-In Web Application
-Starts the FastAPI web server on `http://127.0.0.1:8000`:
-```cmd
-run_app.bat
-```
-*Or via Uvicorn directly:*
-```cmd
-python -m uvicorn lead_acquisition.app:app --host 127.0.0.1 --port 8000 --reload
-```
-- **Registration Web UI:** [http://127.0.0.1:8000/register](http://127.0.0.1:8000/register)
-- **Interactive API Documentation:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-- **Dynamic QR Code Generator:** [http://127.0.0.1:8000/qr?campaign=CAMP2026](http://127.0.0.1:8000/qr?campaign=CAMP2026)
+Keep real API keys and data in local \`.env\`, \`config/source_registry.json\`, \`inputs/exports/\` and \`output/\`. These are ignored by Git.
 
-### 5. Test Email & Phone Verification
-- **Email Verification:** When a student registers, open the verification link with the generated token:
-  ```
-  http://127.0.0.1:8000/verify-email?token=<TOKEN>
-  ```
-- **Phone OTP Verification:** Send a POST request to `/api/verify-otp`:
-  ```cmd
-  curl -X POST "http://127.0.0.1:8000/api/verify-otp" -H "Content-Type: application/json" -d "{\"lead_id\": \"LEAD-OPT-XXXX\", \"otp\": \"123456\"}"
-  ```
+## Run public academic metadata discovery
 
-### 6. Export Verified Sourced Leads (Secured via Admin API Key)
-```cmd
-curl -H "X-Admin-API-Key: bcu_bu_admin_secret_2026" -o output/student_opt_in_leads.csv "http://127.0.0.1:8000/admin/export-csv"
-```
+Deterministic extraction works without Groq:
 
-### 7. Preview College Outreach Email Draft
-```cmd
-curl -H "X-Admin-API-Key: bcu_bu_admin_secret_2026" "http://127.0.0.1:8000/admin/outreach/preview?college_code=A20GAV0020"
-```
+\`\`\`powershell
+py -m prospect_engine.crawler_cli --seeds config/source_seeds.csv --output-dir output/academic_research --max-pages 40 --max-total-pages 1800 --max-college-sites 200 --max-college-pages 2 --max-college-total-pages 400 --max-depth 2
+\`\`\`
 
-### 8. Exercise DPDP Act Section 12 Right to Erasure
-Permanently redacts personal identifiers from the lead database and logs an opt-out tombstone:
-```cmd
-curl -X POST "http://127.0.0.1:8000/api/delete-lead" -H "Content-Type: application/json" -d "{\"identifier\": \"student@example.com\", \"reason\": \"Data Principal requested deletion under Section 12\"}"
-```
+The report distinguishes URLs considered, pages fetched, pages with extracted metadata, fetched pages without relevant metadata, parser errors, skipped/unavailable URLs and ignored static assets, broken down by state and university. The crawler writes `institution_directory.csv` with college names and official website links found on affiliated-college directory pages. By default, it then crawls up to 200 of those official college sites, fairly interleaved across states, with up to 2 pages per site and a separate 400-page budget. Each college site has its own host allowlist, DNS/private-network checks, robots policy, request limits and depth cap. Set `--max-college-sites 0` to disable this second pass, or adjust the three `--max-college-*` budgets. This second pass extracts academic metadata only; it does not collect personal names, emails or phone numbers. The `--max-total-pages 1800` budget is shared evenly across university sources; the college-site page budget is separate.
 
-### 9. Audit College Master Records
-Audits all 484 college records and generates audited and unresolved contact lists:
-```cmd
-python scratch/audit_college_master.py
-```
+Optional Groq classification:
 
-### 10. Run V10 Automated Student Contact Discovery & Extraction Pipeline
-Executes the comprehensive V10 upstream data acquisition and extraction pipeline across BCU and BU for all undergraduate disciplines (2025 & 2026 batches):
-```cmd
-run_v10_pipeline.bat
-```
-*Or directly via Python:*
-```cmd
-python bcu_bu_v10_pipeline.py
-```
-*Run V10 Automated Regression & Quality Test Suite:*
-```cmd
-python -m unittest tests/test_v10_pipeline.py -v
-```
+\`\`\`powershell
+$env:GROQ_API_KEY = "your-key"
+$env:GROQ_MODEL = "openai/gpt-oss-20b"
+py -m prospect_engine.crawler_cli --use-groq
+\`\`\`
 
----
+Groq is optional. Use a model available to your account; free-tier availability and quotas are controlled by Groq and may change. When the API is absent, rate-limited or fails, deterministic extraction continues.
 
-## Deliverables & Documentation Map
+## Run an authorised contact-data import
 
-### V10 Deliverables (`output/v10/`)
+1. Copy \`config/source_registry.example.json\` to \`config/source_registry.json\`.
+2. Configure a source only after verifying its licence/consent and client-sharing rights.
+3. Put the authorised CSV under \`inputs/exports/\` and map its path in the registry.
+4. Ensure each row contains MBA-marketing consent, separate email/phone channel consent, consent timestamp, wording version and a consent-evidence reference.
+5. Run:
 
-| Deliverable | Description |
-|---|---|
-| [`output/v10/bcu_contacts_2025.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/bcu_contacts_2025.csv) | BCU undergraduate 2025 graduates with source provenance (17 columns). |
-| [`output/v10/bcu_contacts_2026.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/bcu_contacts_2026.csv) | BCU undergraduate 2026 graduates with source provenance (17 columns). |
-| [`output/v10/bu_contacts_2025.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/bu_contacts_2025.csv) | BU undergraduate 2025 graduates with source provenance (17 columns). |
-| [`output/v10/bu_contacts_2026.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/bu_contacts_2026.csv) | BU undergraduate 2026 graduates with source provenance (17 columns). |
-| [`output/v10/combined_bcu_bu_contacts.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/combined_bcu_bu_contacts.csv) | Combined master of 546 verified BCU + BU undergraduate candidates across BA, B.Sc, B.Com, BBA. |
-| [`output/v10/source_inventory.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/source_inventory.csv) | 16 verified official university portals, notification URLs, and directory sources. |
-| [`output/v10/provider_coverage_matrix.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/provider_coverage_matrix.csv) | Due diligence audit of 6 provider categories (Unstop, Superset, Internshala, Apollo, MoUs, Brokers). |
-| [`output/v10/extraction_audit.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/extraction_audit.csv) | Row-level extraction provenance for all 558 raw extracted student candidate records. |
-| [`output/v10/identity_match_audit.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/identity_match_audit.csv) | Identity matching results across candidates and authorized inputs. |
-| [`output/v10/contact_quality_report.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/contact_quality_report.csv) | Syntax, domain, numbering plan, and tier quality separation audit. |
-| [`output/v10/duplicate_contacts.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/duplicate_contacts.csv) | Cross-department duplicate application ID audit log. |
-| [`output/v10/ambiguous_records.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/ambiguous_records.csv) | Isolated potential candidate name collisions preserved without merging. |
-| [`output/v10/rejected_records.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/rejected_records.csv) | Non-target university candidates segregated from target pool. |
-| [`output/v10/V10_FINAL_REPORT.md`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/v10/V10_FINAL_REPORT.md) | Exhaustive technical report detailing methodology, actual counts, and regulatory findings. |
+\`\`\`powershell
+py -m prospect_engine.cli --registry config/source_registry.json --base-dir . --output-dir output/prospect_engine
+\`\`\`
 
-### System & Architecture Documentation
+The engine will fail closed when source permission is incomplete. It will not guess missing consent or generate email/phone details.
 
-| Document | Purpose & Content Highlights |
-|---|---|
-| [`IMPLEMENTATION_AUDIT.md`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/IMPLEMENTATION_AUDIT.md) | Exhaustive audit of all modules, college master, database status, and enhancements. |
-| [`PRODUCTION_READINESS_REPORT.md`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/PRODUCTION_READINESS_REPORT.md) | Production scorecard, deployment requirements, secrets management, and checklist. |
-| [`MISSING_FEATURES.md`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/MISSING_FEATURES.md) | Granular inventory of completed features, external credentials required, and roadmap. |
-| [`TEST_RESULTS.md`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/TEST_RESULTS.md) | Detailed report of 99 passed unit and integration tests (100% pass rate). |
-| [`output/college_master_audited.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/college_master_audited.csv) | Audited directory separating confirmed affiliations from unverified contact slugs. |
-| [`output/unresolved_college_contacts.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/unresolved_college_contacts.csv) | List of colleges where source documents do not publish direct contact landlines/emails. |
-| [`output/college_outreach_queue.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/college_outreach_queue.csv) | 20-column reviewable institutional outreach queue with public QR and tracking links. |
-| [`output/student_opt_in_leads.csv`](file:///c:/Users/mohit/Desktop/BCU_BU_Research_Scraper/output/student_opt_in_leads.csv) | Clean, deduplicated 21-column student lead master with DPDP consent timestamps. |
+### Client-ready contact rules
 
----
+- A syntactically valid 10-digit Indian mobile is not considered a verified personal number.
+- Personal mobile numbers are client-ready only when the row includes phone consent and an explicit owner-verification result.
+- A final-year bachelor's student requires explicit bachelor/undergraduate level, current enrolment, a final-year marker and an academic evidence reference. Passing year alone is not enough.
+- A working-professional lead requires a current job title, employer and employment status, plus the same consent/owner-verification checks.
+- Office, switchboard, placement, admissions, reception and other institution-role contacts are excluded from person-level exports.
+- Shared phone/email identifiers that point to different people are quarantined, not guessed or attached by name.
 
-## Environment Configuration (`.env`)
+## Duplicate and conflict rules
 
-See `.env.example` for available configuration parameters:
+- Exact normalised email or Indian mobile match: update the existing master record; do not create a second lead.
+- Email and phone matching different existing records: quarantine as an identity conflict.
+- Same academic profile but no shared contact identifier: quarantine for review; do not auto-merge based on name alone.
+- Generic mailboxes such as \`admissions@\`, \`info@\`, \`placement@\` and \`office@\`: reject as student email addresses.
+- A contact present in the suppression ledger: quarantine it on every later refresh.
+- Suppression stores only a SHA-256 fingerprint, not the raw email or phone.
 
-```bash
-# Web Application Settings
-APP_HOST=127.0.0.1
-APP_PORT=8000
-APP_BASE_URL=http://127.0.0.1:8000
+Add a suppression entry (the raw value is not written to the ledger):
 
-# Public Accessible Domain for Student-Facing QR Codes & Email Links
-# In production, replace with your verified live public domain.
-PUBLIC_BASE_URL=https://admissions.educationinitiative.org.in
+\`\`\`powershell
+py -m prospect_engine.cli --suppress-email "person@example.org" --suppression-reason "opt_out"
+py -m prospect_engine.cli --suppress-phone "9876543210" --suppression-reason "opt_out"
+\`\`\`
 
-# Administrative Authentication Key (Required for /admin/* endpoints)
-ADMIN_API_KEY=bcu_bu_admin_secret_2026
+## Outputs
 
-# Email Verification (SMTP)
-# Leave blank to run in development mode (tokens logged to DB, status pending_verification)
-SMTP_HOST=
-SMTP_PORT=587
-SMTP_USER=
-SMTP_PASS=
-SMTP_FROM_EMAIL=admissions@educationinitiative.org.in
-SMTP_USE_TLS=true
+Academic crawler:
+- `academic_sources.csv`: source state, university, source URL, document type, degree programmes, academic years, fetch timestamp, content hash, status and a status explanation.
+- `institution_directory.csv`: college/institution name, official website URL and the official university directory page that published the link. No private contact details are included.
+- `run_report.json`: counts for URLs considered, successful fetches, meaningful metadata extractions, parser errors, unavailable URLs, skipped static assets, per-state results and institution links discovered. The academic crawler records zero individual student names, personal contacts or student identifiers.
 
-# SMS / WhatsApp OTP Verification Gateway
-# Leave blank to run in development mode (OTPs logged to DB, status pending_verification)
-SMS_GATEWAY_URL=
-SMS_API_KEY=
-SMS_SENDER_ID=EDUINI
-```
+Authorised contact importer:
+- \`master_records.csv\`: cumulative unique master.
+- \`new_records.csv\`: only new unique people.
+- \`updated_records.csv\`: existing people refreshed from another authorised source.
+- \`student_candidates.csv\`: explicit academic profiles.
+- \`mba_marketing_candidates.csv\`: eligible records with documented MBA consent and authorised sharing.
+- \`complete_contact_candidates.csv\`: eligible records containing both email and mobile.
+- \`fully_verified_candidates.csv\`: subset with genuine owner-verification flags for both channels.
+- \`client_ready_leads.csv\`: only records with explicit source permissions, separate email/phone consent and owner verification for both personal channels; students and professionals are separately labeled.
+- \`client_ready_student_leads.csv\`: only currently enrolled bachelor's students with an explicit final-year marker and academic evidence reference, plus verified email/mobile ownership.
+- \`client_ready_professional_leads.csv\`: only working professionals with a supplied role, employer and employment status, plus verified email/mobile ownership.
+- \`duplicates.csv\`, \`identity_conflicts.csv\`, \`quarantine.csv\`, \`suppression.csv\`, \`run_report.json\`.
 
-When credentials are not set, the pipeline operates safely in **development mode**, logging verification tokens and OTPs to SQLite without making false verification claims.
+All outputs are local and Git-ignored.
 
----
+## Tests
 
-## Data Privacy & Legal Principles
+\`\`\`powershell
+py -m unittest discover -s tests -v
+\`\`\`
 
-- **DPDP Act 2023 Compliance:** Personal contacts are collected only through explicit, voluntary affirmative opt-in with full statutory notice.
-- **No Scraping of Personal Contacts:** Universities do not publish unmasked student contact details; the pipeline never scrapes personal numbers or emails from arbitrary websites.
-- **Strict Disqualification of Grey-Market Datasets:** Bulk lists from commercial telemarketing brokers are disqualified due to statutory penalties up to INR 250 Crores under Section 6 of the DPDP Act.
-- **Suppression & Erasure Assurance:** Students can revoke consent via `/api/opt-out` or request complete erasure via `/api/delete-lead`.
+## Repository structure
+
+\`\`\`
+prospect_engine/
+  academic_crawler.py
+  crawler_cli.py
+  engine.py
+  identity.py
+  normalization.py
+  groq_extractor.py
+  apify_dataset.py
+  linkedin_lead_sync.py
+config/
+  source_seeds.csv
+  source_registry.example.json
+inputs/
+  authorized_contacts_template.csv
+tests/
+\`\`\`
+
+Legacy BCU/BU registration, outreach, versioned V10 pipelines and one-off scratch scripts have been retired from this branch. Their history remains in Git; removing them from the current tree does not rewrite previous commits.

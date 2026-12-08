@@ -1,11 +1,119 @@
-university,title,url,enabled
-BCU,BCU official portal,https://bcu.karnataka.gov.in/,true
-BCU,BCU affiliated colleges directory,https://bcu.karnataka.gov.in/26/affiliated-colleges/en,true
-BCU,BCU affiliated colleges and programmes 2025-26,https://bcu.ac.in/apscms/public/uploads/announcements/news_ans-1776327342_159.pdf,true
-BCU,BCU convocation,https://bcu.ac.in/index.php/home/convocation,true
-BU,Bangalore University official portal,https://bangaloreuniversity.karnataka.gov.in/,true
-BU,Bangalore University affiliated colleges directory,https://bangaloreuniversity.karnataka.gov.in/312/affiliated-colleges/en,true
-BU,Bangalore University affiliated colleges 2025-26,https://bangaloreuniversity.karnataka.gov.in/uploads/media_to_upload1775563328.pdf,true
-BU,Bangalore University omnibus merit lists 2026-27,https://bangaloreuniversity.karnataka.gov.in/646/omnibus-merit-list-2026-27/en,true
-BU,Bangalore University convocation,https://bangaloreuniversity.karnataka.gov.in/76/convocation/en,true
-BU,Bangalore University examination notifications,https://buofc.inhawk.com/Views/Notifications.aspx,true
+state,university,title,url,enabled
+"Karnataka","Karnataka State University Directory","Government of Karnataka major university links","https://padakanaja.karnataka.gov.in/major_links",true
+"Karnataka","Bengaluru City University","Official UG syllabus index","https://www.bcu.ac.in/index.php/academics/ug_syllabus",true
+"Karnataka","Bengaluru City University","Official university portal","https://bcu.karnataka.gov.in/",true
+"Karnataka","Bengaluru City University","Affiliated colleges directory","https://bcu.karnataka.gov.in/26/affiliated-colleges/en",true
+"Karnataka","Bengaluru City University","Affiliated colleges and programmes 2025-26","https://bcu.ac.in/apscms/public/uploads/announcements/news_ans-1776327342_159.pdf",true
+"Karnataka","Bangalore University","Official university portal","https://bangaloreuniversity.karnataka.gov.in/",true
+"Karnataka","Bangalore University","Undergraduate syllabus index","https://bangaloreuniversity.karnataka.gov.in/462/under-graduate-syllabus/en",true
+"Karnataka","Bangalore University","Undergraduate courses page","https://bangaloreuniversity.karnataka.gov.in/410/under-graduate-courses/en",true
+"Karnataka","Bangalore University","Affiliated colleges directory","https://bangaloreuniversity.karnataka.gov.in/312/affiliated-colleges/en",true
+"Karnataka","Bangalore University","Affiliated colleges list 2025-26","https://bangaloreuniversity.karnataka.gov.in/uploads/media_to_upload1775563328.pdf",true
+"Karnataka","Bengaluru North University","Official university portal","https://bnu.ac.in/",true
+"Karnataka","University of Mysore","Official university portal","https://uni-mysore.ac.in/",true
+"Karnataka","University of Mysore","Affiliated colleges and courses directory","https://uni-mysore.ac.in/english-version/content.php?id=431",true
+"Karnataka","University of Mysore","College Development Council directory","https://uni-mysore.ac.in/english-version/cdc_cell.php?ids=182",true
+"Karnataka","Karnataka University Dharwad","Official university portal","https://www.kud.ac.in/",true
+"Karnataka","Kuvempu University","Official university portal","https://www.kuvempu.ac.in/eng/index.php",true
+"Karnataka","Mangalore University","Official university portal","https://mangaloreuniversity.ac.in/",true
+"Karnataka","Gulbarga University","Official university portal","https://gug.ac.in/",true
+"Karnataka","Rani Channamma University","Official university portal","https://rcub.ac.in/",true
+"Karnataka","Davangere University","Official university portal","https://davangereuniversity.ac.in/",true
+"Karnataka","Tumkur University","Official university portal","https://tumkuruniversity.ac.in/",true
+"Karnataka","Vijayanagara Sri Krishnadevaraya University","Official university portal","https://vskub.ac.in/",true
+"Karnataka","Karnataka State Akkamahadevi Women's University","Official university portal","https://ka.kswu.ac.in/",true
+"Karnataka","Karnataka State Open University","Official university portal","https://ksoumysuru.ac.in/",true
+"Karnataka","Visvesvaraya Technological University","Official university portal","https://vtu.ac.in/",true
+"Karnataka","Rajiv Gandhi University of Health Sciences","Official university portal","https://rguhs.ac.in/",true
+"Karnataka","Karnataka Sanskrit University","Official university portal","https://ksu.ac.in/en/",true
+"Karnataka","Kannada University Hampi","Official university portal","https://www.kannadauniversity.org/",true
+"Karnataka","University of Agricultural Sciences Dharwad","Official university portal","https://www.uasd.edu/",true
+"Karnataka","University of Agricultural Sciences Raichur","Official university portal","https://www.uasraichur.edu.in/",true
+"Karnataka","University of Agricultural and Horticultural Sciences Shivamogga","Official university portal","https://uahs.edu.in/",true
+"Tamil Nadu","Tamil Nadu State University Directory","Lok Bhavan state universities directory","https://lokbhavan.tn.gov.in/univerisites-in-tamil-nadu/",true
+"Tamil Nadu","University of Madras","Official university portal","https://www.unom.ac.in/",true
+"Tamil Nadu","Annamalai University","Official university portal","https://www.annamalaiuniversity.ac.in/",true
+"Tamil Nadu","Madurai Kamaraj University","Official university portal","https://mkuniversity.ac.in/",true
+"Tamil Nadu","Tamil Nadu Agricultural University","Official university portal","https://tnau.ac.in/",true
+"Tamil Nadu","Anna University","Official university portal","https://www.annauniv.edu/",true
+"Tamil Nadu","Tamil University","Official university portal","https://www.tamiluniversity.ac.in/",true
+"Tamil Nadu","Bharathiar University","Official university portal","https://www.b-u.ac.in/",true
+"Tamil Nadu","Bharathidasan University","Official university portal","https://www.bdu.ac.in/",true
+"Tamil Nadu","Mother Teresa Women's University","Official university portal","https://www.motherteresawomenuniv.ac.in/",true
+"Tamil Nadu","Alagappa University","Official university portal","https://alagappauniversity.ac.in/",true
+"Tamil Nadu","Tamil Nadu Dr MGR Medical University","Official university portal","https://www.tnmgrmu.ac.in/",true
+"Tamil Nadu","Tamil Nadu Veterinary and Animal Sciences University","Official university portal","https://tanuvas.org.in/",true
+"Tamil Nadu","Manonmaniam Sundaranar University","Official university portal","https://www.msuniv.ac.in/",true
+"Tamil Nadu","Periyar University","Official university portal","https://www.periyaruniversity.ac.in/",true
+"Tamil Nadu","Tamil Nadu Dr Ambedkar Law University","Official university portal","https://www.tndalu.ac.in/",true
+"Tamil Nadu","Tamil Nadu Open University","Official university portal","https://tnou.ac.in/",true
+"Tamil Nadu","Thiruvalluvar University","Official university portal","https://www.tvu.edu.in/",true
+"Tamil Nadu","Tamil Nadu Physical Education and Sports University","Official university portal","https://tnpesu.org/",true
+"Tamil Nadu","Tamil Nadu Teachers Education University","Official university portal","https://tnteu.ac.in/",true
+"Tamil Nadu","Tamil Nadu Dr J Jayalalithaa Fisheries University","Official university portal","https://www.tnjfu.ac.in/",true
+"Tamil Nadu","Tamil Nadu National Law University","Official university portal","https://tnnlu.ac.in/",true
+"Tamil Nadu","Vellore Institute of Technology","Official university portal","https://vit.ac.in/",true
+"Tamil Nadu","SRM Institute of Science and Technology","Official university portal","https://www.srmist.edu.in/",true
+"Tamil Nadu","SASTRA Deemed University","Official university portal","https://www.sastra.edu/",true
+"Tamil Nadu","Amrita Vishwa Vidyapeetham","Official university portal","https://www.amrita.edu/",true
+"Kerala","Kerala Higher Education Department","Official university directory","https://highereducation.kerala.gov.in/index.php/universities",true
+"Kerala","Kerala State Higher Education Council","Official council portal","https://www.kshec.kerala.gov.in/",true
+"Kerala","University of Kerala","Official university portal","https://www.keralauniversity.ac.in/",true
+"Kerala","University of Kerala","Affiliated colleges directory","https://www.keralauniversity.ac.in/affiliated-colleges",true
+"Kerala","Mahatma Gandhi University","Official university portal","https://www.mgu.ac.in/",true
+"Kerala","Cochin University of Science and Technology","Official university portal","https://www.cusat.ac.in/",true
+"Kerala","University of Calicut","Official university portal","https://uoc.ac.in/",true
+"Kerala","University of Calicut","Affiliated colleges and programmes directory","https://www.cuonline.uoc.ac.in/college-list",true
+"Kerala","Kannur University","Official university portal","https://www.kannuruniversity.ac.in/",true
+"Kerala","APJ Abdul Kalam Technological University","Official university portal","https://ktu.edu.in/",true
+"Kerala","Kerala Agricultural University","Official university portal","https://kau.in/",true
+"Kerala","Kerala Veterinary and Animal Sciences University","Official university portal","https://www.kvasu.ac.in/",true
+"Kerala","Kerala University of Health Sciences","Official university portal","https://kuhs.ac.in/",true
+"Kerala","Kerala University of Fisheries and Ocean Studies","Official university portal","https://kufos.ac.in/",true
+"Kerala","Sree Sankaracharya University of Sanskrit","Official university portal","https://ssus.ac.in/",true
+"Kerala","Thunchath Ezhuthachan Malayalam University","Official university portal","https://malayalamuniversity.edu.in/",true
+"Kerala","National University of Advanced Legal Studies","Official university portal","https://nuals.ac.in/",true
+"Kerala","Central University of Kerala","Official university portal","https://www.cukerala.ac.in/",true
+"Kerala","Digital University Kerala","Official university portal","https://duk.ac.in/",true
+"Kerala","Sree Narayana Guru Open University","Official university portal","https://sgou.ac.in/",true
+"Kerala","Amrita Vishwa Vidyapeetham","Official university portal","https://www.amrita.edu/",true
+"Andhra Pradesh","Andhra Pradesh State Council of Higher Education","Official council portal","https://apsche.ap.gov.in/",true
+"Andhra Pradesh","Andhra Pradesh Department of Technical Education","Affiliation and engineering college information portal","https://dteapengg.in/",true
+"Andhra Pradesh","Andhra University","Official university portal","https://www.andhrauniversity.edu.in/",true
+"Andhra Pradesh","Acharya Nagarjuna University","Official university portal","https://www.nagarjunauniversity.ac.in/",true
+"Andhra Pradesh","Adikavi Nannaya University","Official university portal","https://aknu.edu.in/",true
+"Andhra Pradesh","Dr BR Ambedkar University Srikakulam","Official university portal","https://www.brau.edu.in/",true
+"Andhra Pradesh","Jawaharlal Nehru Technological University Kakinada","Official university portal","https://jntuk.edu.in/",true
+"Andhra Pradesh","Jawaharlal Nehru Technological University Anantapur","Official university portal","https://jntua.ac.in/",true
+"Andhra Pradesh","Jawaharlal Nehru Technological University Gurajada Vizianagaram","Official university portal","https://jntugv.edu.in/",true
+"Andhra Pradesh","Krishna University","Official university portal","https://kru.ac.in/",true
+"Andhra Pradesh","Rayalaseema University","Official university portal","https://ruk.ac.in/",true
+"Andhra Pradesh","Sri Venkateswara University","Official university portal","https://svuniversity.edu.in/",true
+"Andhra Pradesh","Sri Krishnadevaraya University","Official university portal","https://skuniversity.ac.in/",true
+"Andhra Pradesh","Sri Padmavati Mahila Visvavidyalayam","Official university portal","https://www.spmvv.ac.in/",true
+"Andhra Pradesh","Yogi Vemana University","Official university portal","https://yvu.edu.in/",true
+"Andhra Pradesh","Vikrama Simhapuri University","Official university portal","https://vsu.ac.in/",true
+"Andhra Pradesh","Andhra Kesari University","Official university portal","https://akuprakasam.ac.in/",true
+"Andhra Pradesh","Dravidian University","Official university portal","https://www.dravidianuniversity.ac.in/",true
+"Andhra Pradesh","Acharya N G Ranga Agricultural University","Official university portal","https://angrau.ac.in/",true
+"Andhra Pradesh","Sri Venkateswara Veterinary University","Official university portal","https://svvu.edu.in/",true
+"Andhra Pradesh","Dr YSR Horticultural University","Official university portal","https://drysrhu.edu.in/",true
+"Andhra Pradesh","Rajiv Gandhi University of Knowledge Technologies","Official university portal","https://www.rgukt.in/",true
+"Karnataka","Karnataka University Dharwad","Affiliated colleges directory","https://www.kud.ac.in/affiliated-college-main.php",true
+"Karnataka","Mangalore University","Affiliated colleges directory","https://www.mangaloreuniversity.ac.in/affiliated-colleges-0",true
+"Karnataka","Davangere University","Affiliated colleges directory","https://davangereuniversity.ac.in/affiliated-colleges/",true
+"Tamil Nadu","Bharathiar University","Affiliated colleges directory","https://b-u.ac.in/affiliated",true
+"Tamil Nadu","Periyar University","Affiliated colleges directory","https://www.periyaruniversity.ac.in/Affiliated_Colleges.php",true
+"Kerala","Mahatma Gandhi University","Affiliated colleges directory","https://www.mgu.ac.in/affiliated-colleges/",true
+"Kerala","Kannur University","Affiliated colleges directory","https://www.kannuruniversity.ac.in/en/academics/schemes_regulations/affiliated-colleges/",true
+"Andhra Pradesh","Cluster University Kurnool","Official university portal","https://cuklap.ac.in/",true
+"Andhra Pradesh","Cluster University Kurnool","Constituent colleges directory","https://cuklap.ac.in/home/Constituent_Colleges",true
+"Andhra Pradesh","Dr NTR University of Health Sciences","Official university portal","https://drntr.uhsap.in/",true
+"Andhra Pradesh","Dr YSR Architecture and Fine Arts University","Official university portal","https://www.ysrafu.ac.in/",true
+"Andhra Pradesh","Sri Venkateswara Institute of Medical Sciences","Official university portal","https://svimstpt.ap.nic.in/",true
+"Andhra Pradesh","Dr Abdul Haq Urdu University","Official university portal","https://ahuuk.ac.in/",true
+"Andhra Pradesh","Andhra Pradesh Fisheries University","Official university portal","http://www.apfu.ap.gov.in/",true
+"Andhra Pradesh","Damodaram Sanjivayya National Law University","Official university portal","https://dsnlu.ac.in/",true
+"Andhra Pradesh","Central University of Andhra Pradesh","Official university portal","https://cuap.ac.in/",true
+"Andhra Pradesh","Indian Institute of Technology Tirupati","Official institute portal","https://iittp.ac.in/",true
+"Andhra Pradesh","Indian Institute of Science Education and Research Tirupati","Official institute portal","https://www.iisertirupati.ac.in/",true

@@ -1,33 +1,25 @@
-# Authorized contact enrichment only
+# Authorised contact imports
 
-This utility does not search the web or scrape LinkedIn. It can join the sample academic records with contacts only from a source you are authorised to use, such as student opt-in registrations or an institution-authorised placement/alumni export.
+This folder contains a blank template only. It is not a source of leads.
 
-## Required input
+The canonical academic crawler intentionally does not extract individual student names, personal email addresses, mobile numbers, roll numbers or individual result records from public websites/PDFs.
 
-1. Copy `authorized_contacts_template.csv` to `authorized_contacts.csv`.
-2. Populate it only with real contacts from a suitable authorised source.
-3. Preserve the source and permission details for every contact row.
+A contact CSV can be imported only when the source has documented rights for MBA marketing and sharing with the named client. Every record must include:
+- full name and explicit education attributes;
+- the actual email/mobile value supplied by the person or authorised source;
+- affirmative MBA-marketing consent;
+- separate email and phone consent;
+- consent capture timestamp, consent wording/version and evidence reference;
+- source provenance and record ID where provided.
 
-Required columns:
-- `student_name`, `university`, `programme`
-- `mobile_number`, `email_id`
-- `contact_source`, `permission_basis`, `permission_reference`, `allowed_use`, `consent_status`
+The source registry separately requires explicit authorisation, MBA-marketing purpose, client-sharing permission, permission reference, evidence reference, reviewer and review date.
 
-`college_name`, `contact_source_url`, and `permission_expiry` are recommended where available.
+Do not fill this template using scraped LinkedIn profiles, Naukri resumes, private student groups, leaked spreadsheets or public lists that were not provided for this marketing purpose. Do not generate or guess missing emails/mobile numbers.
 
-Allowed permission_basis values:
-- `student_opt_in`
-- `institution_authorized`
-- `licensed_provider`
+Run an authorised CSV import with:
 
-`consent_status` should be `granted`, `authorized`, or `licensed` as appropriate. A permission reference must point to a real consent record, contract, authorization, or licence—not an invented label.
-
-## Run
-
-```bat
-run_authorized_enrichment.bat
+```powershell
+py -m prospect_engine.cli --registry config/source_registry.json --base-dir . --output-dir output/prospect_engine
 ```
 
-Matching uses normalized name + university + programme and requires a unique match on both sides. If the academic record's college is known and the contact file also has a college, they must match. Ambiguous matches are not attached.
-
-A phone format check does not establish ownership; an email syntax check does not establish deliverability. The resulting fields will say this explicitly.
+The engine normalises contacts, rejects generic institutional mailboxes, detects exact matches, quarantines identity conflicts, updates an existing record rather than duplicating it, and checks the local suppression ledger on every refresh.

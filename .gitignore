@@ -1,10 +1,25 @@
 .venv/
+venv/
 __pycache__/
-*.pyc
-output/
-data/pdfs/
-inputs/authorized_contacts.csv
+*.py[cod]
 .env
 *.env
-data/*.db
+.secrets/
+logs/
+output/
+data/
 *.db
+*.sqlite
+*.sqlite3
+
+# Personal-contact exports and source permissions stay local.
+inputs/exports/
+inputs/permissions/
+inputs/authorized_contacts.csv
+config/source_registry.json
+
+# Research workbooks and ad-hoc exports must not be committed.
+/clean_bachelors_master.csv
+/temp.csv
+/inputs/*.csv
+!/inputs/authorized_contacts_template.csv
