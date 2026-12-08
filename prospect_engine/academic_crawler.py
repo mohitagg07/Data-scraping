@@ -181,7 +181,8 @@ def _blocked_document(url: str, text: str) -> bool:
 
 ACADEMIC_YEAR_CONTEXT_RE = re.compile(
     r"\b(?:academic\s+(?:year|session|calendar)|academic\s+session|"
-    r"session\s+(?:year|20\d{2})|(?:odd|even)\s+semester|semester)\b",
+    r"session\s+(?:year|20\d{2})|(?:odd|even)\s+semester|semester|"
+    r"(?:course|programme)\s+(?:for\s+)?20\d{2})\b",
     re.I,
 )
 PROGRAMME_LISTING_PAGE_RE = re.compile(
