@@ -87,6 +87,15 @@ INSTITUTION_ROLE_JOB_TITLE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 FINAL_YEAR_VALUES = {"final", "final year", "final-year", "last year", "last-year", "year 4", "4th year", "4th"}
+ACTIVE_STUDENT_STATUSES = {
+    "enrolled", "current student", "currently enrolled", "studying",
+    "currently studying", "active enrolment", "active enrollment",
+}
+WORKING_STATUS_VALUES = {
+    "employed", "working", "currently employed", "currently working",
+    "self-employed", "freelancer", "working professional",
+    "intern", "internship", "full-time", "part-time",
+}
 
 
 
@@ -215,9 +224,19 @@ def normalize_record(raw: dict[str, Any], source: dict[str, Any], now: str | Non
     if mobile and not phone_owner_verified:
         flags.append("phone_owner_not_verified")
 
-    record_type = "student" if all((degree, college, university, year)) else (
-        "professional" if job_title else "unknown"
-    )
+    has_academic_profile = all((degree, college, university, year))
+    is_current_student = student_status in ACTIVE_STUDENT_STATUSES
+    is_current_professional = bool(job_title and company_name) and employment_status in WORKING_STATUS_VALUES
+    if has_academic_profile and is_current_student:
+        record_type = "student"
+    elif is_current_professional:
+        record_type = "professional"
+    elif has_academic_profile:
+        record_type = "student"
+    elif job_title:
+        record_type = "professional"
+    else:
+        record_type = "unknown"
     if record_type == "student" and not final_year_value:
         flags.append("final_year_status_unverified")
     if record_type == "student" and not academic_evidence_reference:
@@ -609,21 +628,14 @@ def run_pipeline(registry_path: Path, base_dir: Path, output_dir: Path) -> dict[
             re.IGNORECASE,
         ))
         and bool(r.get("academic_evidence_reference"))
-        and r.get("student_status", "") in {
-            "enrolled", "current student", "currently enrolled", "studying",
-            "currently studying", "active enrolment", "active enrollment",
-        }
+        and r.get("student_status", "") in ACTIVE_STUDENT_STATUSES
     ]
     working_professionals = [
         r for r in fully_verified
         if r.get("record_type") == "professional"
         and bool(r.get("job_title"))
         and bool(r.get("company_name"))
-        and r.get("employment_status", "") in {
-            "employed", "working", "currently employed", "currently working",
-            "self-employed", "freelancer", "working professional",
-            "intern", "internship", "full-time", "part-time",
-        }
+        and r.get("employment_status", "") in WORKING_STATUS_VALUES
     ]
     client_ready = final_year_students + working_professionals
     client_fields = [
