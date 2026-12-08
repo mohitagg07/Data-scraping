@@ -352,6 +352,58 @@ class AcademicCrawlerTests(unittest.TestCase):
         ])
         self.assertIn("ValueError", results[0].notes)
 
+    def test_affiliated_directory_exports_only_college_names_and_website_links(self):
+        crawler = AcademicCrawler(
+            {
+                "source_id": "kerala_university",
+                "state": "Kerala",
+                "institution": "University of Kerala",
+                "allowed_domains": ["keralauniversity.ac.in"],
+            },
+            resolve_dns=False,
+            enforce_robots=False,
+        )
+        html = b"""
+        <html><head><title>List of Affiliated Colleges</title></head><body>
+        <main><h1>Affiliated Colleges</h1>
+        <a href="https://www.example-college.ac.in/">Example College of Arts and Science</a>
+        <a href="https://www.example-institute.edu.in/">Example Institute of Management</a>
+        <a href="mailto:placement@example-college.ac.in">placement@example-college.ac.in</a>
+        <a href="/about">About</a>
+        </main></body></html>
+        """
+
+        crawler._collect_institution_links(
+            html,
+            "https://keralauniversity.ac.in/affiliated-colleges",
+        )
+
+        self.assertEqual(len(crawler.discovered_institutions), 2)
+        first = crawler.discovered_institutions[0]
+        self.assertEqual(first.state, "Kerala")
+        self.assertEqual(first.affiliating_university, "University of Kerala")
+        self.assertEqual(first.college_name, "Example College of Arts and Science")
+        self.assertEqual(first.college_url, "https://www.example-college.ac.in/")
+        self.assertFalse(hasattr(first, "email"))
+        self.assertFalse(hasattr(first, "mobile_number"))
+
+    def test_non_directory_page_does_not_emit_institution_links(self):
+        crawler = AcademicCrawler(
+            {
+                "source_id": "example",
+                "state": "Tamil Nadu",
+                "institution": "Example University",
+                "allowed_domains": ["university.example.edu"],
+            },
+            resolve_dns=False,
+            enforce_robots=False,
+        )
+        crawler._collect_institution_links(
+            b"<html><head><title>UG Courses</title></head><body><a href='https://college.edu'>College Link</a></body></html>",
+            "https://university.example.edu/ug-courses",
+        )
+        self.assertEqual(crawler.discovered_institutions, [])
+
     def test_skips_font_and_archive_assets_without_fetching(self):
         class FakeSession:
             def __init__(self):
