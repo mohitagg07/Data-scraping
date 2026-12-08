@@ -174,6 +174,23 @@ class TestV10_7MultiSourcePipeline(unittest.TestCase):
                     'ONLINE_MBA_ORGANIC', 'active', '2026-11-01T10:00:00Z'
                 )
             """)
+            conn.execute("""
+                CREATE TABLE verifications (
+                    lead_id TEXT,
+                    contact_type TEXT,
+                    provider_used TEXT,
+                    execution_mode TEXT,
+                    result_status TEXT,
+                    failure_reason TEXT
+                )
+            """)
+            conn.executemany(
+                "INSERT INTO verifications VALUES (?, ?, ?, ?, ?, ?)",
+                [
+                    ("LEAD-VOL-1", "email", "Amazon SES", "configured_provider", "verification_email_dispatched", ""),
+                    ("LEAD-VOL-1", "mobile", "Twilio", "configured_provider", "otp_dispatched", ""),
+                ],
+            )
         conn.close()
 
         res = self.pipeline.process_all_sources()
@@ -404,6 +421,44 @@ class TestV10_7MultiSourcePipeline(unittest.TestCase):
         self.assertEqual(result["quarantined_records"], 1)
         self.assertEqual(result["duplicate_records"], 0)
 
+
+    def test_12_opt_out_registry_removes_old_and_blocks_new_deliveries(self) -> None:
+        csv_file = self.inputs_dir / "tpo_approved_contacts.csv"
+        row = {
+            "student_name": "Suppressed Contact",
+            "email": "suppressed.contact@example.org",
+            "mobile_number": "9845666677",
+            "college_name": "College Z",
+            "passing_year": "2027",
+        }
+        pd.DataFrame([row]).to_csv(csv_file, index=False)
+        self.authorize_source(csv_file.name, "MOU-COLLEGE-Z-01")
+
+        # Simulate a previously exported row and a later opt-out.
+        pd.DataFrame([{
+            "name": row["student_name"],
+            "email": row["email"],
+            "mobile_number": row["mobile_number"],
+            "college_name": row["college_name"],
+            "passing_year": row["passing_year"],
+        }], columns=CLIENT_COLUMNS).to_csv(self.pipeline.client_leads_csv, index=False)
+
+        conn = sqlite3.connect(self.db_path)
+        conn.execute(
+            "CREATE TABLE opt_outs (identifier_normalized TEXT PRIMARY KEY)"
+        )
+        conn.execute(
+            "INSERT INTO opt_outs(identifier_normalized) VALUES (?)",
+            (row["email"],),
+        )
+        conn.commit()
+        conn.close()
+
+        result = self.pipeline.process_all_sources()
+        self.assertEqual(result["eligible_client_leads"], 0)
+        self.assertEqual(result["rejected_records"], 1)
+        final_rows = pd.read_csv(self.pipeline.client_leads_csv)
+        self.assertEqual(len(final_rows), 0)
 
 if __name__ == "__main__":
     unittest.main()
