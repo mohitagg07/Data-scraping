@@ -1,7 +1,8 @@
 import unittest
 
 from prospect_engine.academic_crawler import (
-    extract_html_metadata, extract_pdf_metadata, validate_url, extract_programmes, extract_years,
+    AcademicCrawler, extract_html_metadata, extract_pdf_metadata, validate_url,
+    extract_programmes, extract_years,
 )
 
 
@@ -38,6 +39,29 @@ class AcademicCrawlerTests(unittest.TestCase):
     def test_programme_and_year_rules_are_deterministic(self):
         self.assertEqual(extract_programmes("Bachelor of Commerce, BCA and B.Sc."), ["BCA", "BCom", "BSc"])
         self.assertEqual(extract_years("Academic Year 2025-26 and 2026/27"), ["2025-2026", "2026-2027"])
+
+    def test_robots_rules_are_checked_for_each_url_path(self):
+        class FakeResponse:
+            status_code = 200
+            text = "User-agent: *\\nDisallow: /private/\\nAllow: /private/public.pdf\\n"
+
+        class FakeSession:
+            def __init__(self):
+                self.calls = 0
+            def get(self, *args, **kwargs):
+                self.calls += 1
+                return FakeResponse()
+
+        session = FakeSession()
+        crawler = AcademicCrawler(
+            {"source_id": "test", "institution": "Example University",
+             "allowed_domains": ["university.example.edu"]},
+            session=session, resolve_dns=False, enforce_robots=True,
+        )
+        self.assertFalse(crawler._robots_allowed("https://university.example.edu/private/results.pdf"))
+        self.assertTrue(crawler._robots_allowed("https://university.example.edu/programmes"))
+        self.assertTrue(crawler._robots_allowed("https://university.example.edu/private/public.pdf"))
+        self.assertEqual(session.calls, 1)
 
     def test_url_allowlist_rejects_external_and_non_http_urls(self):
         self.assertTrue(validate_url("https://sub.example.edu/programmes", ["example.edu"], resolve_dns=False))
